@@ -1,0 +1,28 @@
+{
+  "name": "@loreeenzz/lorekit",
+  "version": "0.1.0",
+  "description": "A calm design system: narrow white pages, compact Geist type, pill shapes and one coral accent.",
+  "private": false,
+  "style": "tokens.css",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tailwind/theme.css": "./tailwind/theme.css",
+    "./tailwind/preset": "./tailwind/preset.cjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "tokens.css",
+    "tailwind/",
+    "DESIGN.md"
+  ],
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "tailwind",
+    "css-variables"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Loreeenzz/lorekit.git"
+  }
+}

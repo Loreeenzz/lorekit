@@ -1,0 +1,189 @@
+/*
+ * Lorekit tokens v0.1.0
+ * Light first. Dark values are defined but only apply under [data-lk-theme="dark"].
+ * Every name starts with --lk- so it never collides with a project's own variables.
+ */
+
+:root {
+  /* ---------- Raw palette ---------- */
+  --lk-white: #ffffff;
+  --lk-gray-25: #fbfbfa;
+  --lk-gray-50: #f5f5f4;
+  --lk-gray-100: #ededec;
+  --lk-gray-200: #e2e2e0;
+  --lk-gray-300: #cfcfcd;
+  --lk-gray-400: #a8a8ab;
+  --lk-gray-500: #8e8e93;
+  --lk-gray-600: #6b6b6f;
+  --lk-gray-700: #4a4a4e;
+  --lk-gray-800: #2a2a2d;
+  --lk-gray-900: #121212;
+
+  --lk-coral-50: #fff1ee;
+  --lk-coral-100: #ffe0d9;
+  --lk-coral-200: #ffc2b5;
+  --lk-coral-300: #ff9a86;
+  --lk-coral-400: #ff7a63;
+  --lk-coral-500: #f25c45;
+  --lk-coral-600: #d2412b;
+  --lk-coral-700: #c23a25;
+  --lk-coral-800: #96291a;
+
+  --lk-green-500: #22a55b;
+  --lk-green-700: #17733f;
+  --lk-amber-500: #e5a000;
+  --lk-amber-700: #8a5d00;
+  --lk-red-600: #d92d20;
+  --lk-red-700: #b42318;
+
+  /* ---------- Semantic color (use these in components) ---------- */
+  --lk-bg: var(--lk-white);
+  --lk-surface: var(--lk-white);
+  --lk-surface-muted: var(--lk-gray-50);
+  --lk-surface-sunken: var(--lk-gray-100);
+  --lk-border: var(--lk-gray-200);
+  --lk-border-strong: var(--lk-gray-300);
+
+  --lk-text: var(--lk-gray-900);          /* 18.7:1 on white */
+  --lk-text-muted: var(--lk-gray-600);    /* 5.3:1 on white, body-safe */
+  --lk-text-subtle: var(--lk-gray-500);   /* 3.3:1, placeholders and disabled only */
+  --lk-text-inverse: var(--lk-white);
+
+  --lk-ink: var(--lk-gray-900);           /* primary pill button */
+  --lk-ink-hover: var(--lk-gray-800);
+
+  --lk-accent: var(--lk-coral-500);       /* graphics only: icons, dots, tiles. 3.3:1 */
+  --lk-accent-solid: var(--lk-coral-600); /* filled buttons with white text. 4.6:1 */
+  --lk-accent-solid-hover: var(--lk-coral-700);
+  --lk-accent-text: var(--lk-coral-700);  /* links and accent text. 5.4:1 */
+  --lk-accent-soft: var(--lk-coral-50);   /* icon tiles, selected rows */
+  --lk-accent-soft-strong: var(--lk-coral-100);
+
+  --lk-success: var(--lk-green-500);
+  --lk-success-text: var(--lk-green-700);
+  --lk-warning: var(--lk-amber-500);
+  --lk-warning-text: var(--lk-amber-700);
+  --lk-danger: var(--lk-red-600);
+  --lk-danger-text: var(--lk-red-700);
+
+  --lk-focus-ring: var(--lk-coral-500);
+
+  /* ---------- Type ---------- */
+  --lk-font-sans: "Geist", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --lk-font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Small, confident scale. 15px body, about a 1.2 step. */
+  --lk-text-xs: 0.75rem;     /* 12 */
+  --lk-text-sm: 0.8125rem;   /* 13 */
+  --lk-text-base: 0.9375rem; /* 15 */
+  --lk-text-md: 1.0625rem;   /* 17 */
+  --lk-text-lg: 1.25rem;     /* 20 */
+  --lk-text-xl: 1.5rem;      /* 24 */
+  --lk-text-2xl: 2rem;       /* 32 */
+  --lk-text-3xl: 2.5rem;     /* 40 */
+
+  --lk-leading-tight: 1.15;
+  --lk-leading-snug: 1.35;
+  --lk-leading-normal: 1.6;
+
+  --lk-tracking-tight: -0.02em;
+  --lk-tracking-normal: 0;
+  --lk-tracking-wide: 0.04em;
+
+  --lk-weight-regular: 400;
+  --lk-weight-medium: 500;
+  --lk-weight-semibold: 600;
+
+  /* ---------- Space (4px base) ---------- */
+  --lk-space-0: 0;
+  --lk-space-1: 0.25rem;  /* 4 */
+  --lk-space-2: 0.5rem;   /* 8 */
+  --lk-space-3: 0.75rem;  /* 12 */
+  --lk-space-4: 1rem;     /* 16 */
+  --lk-space-5: 1.25rem;  /* 20 */
+  --lk-space-6: 1.5rem;   /* 24 */
+  --lk-space-8: 2rem;     /* 32 */
+  --lk-space-10: 2.5rem;  /* 40 */
+  --lk-space-12: 3rem;    /* 48 */
+  --lk-space-16: 4rem;    /* 64 */
+  --lk-space-20: 5rem;    /* 80 */
+  --lk-space-24: 6rem;    /* 96 */
+
+  /* ---------- Layout ---------- */
+  --lk-measure: 36rem;    /* 576px narrow reading column */
+  --lk-content: 48rem;    /* 768px column with side detail */
+  --lk-wide: 75rem;       /* 1200px full grid */
+  --lk-gutter: 1.25rem;   /* minimum side padding on phones */
+
+  /* ---------- Radius ---------- */
+  --lk-radius-xs: 0.375rem; /* 6 */
+  --lk-radius-sm: 0.5rem;   /* 8, icon tiles */
+  --lk-radius-md: 0.75rem;  /* 12, inputs, small cards */
+  --lk-radius-lg: 1rem;     /* 16, cards */
+  --lk-radius-xl: 1.5rem;   /* 24, large panels */
+  --lk-radius-pill: 999px;  /* buttons, chips */
+
+  /* ---------- Shadow (soft, low contrast) ---------- */
+  --lk-shadow-xs: 0 1px 2px rgb(18 18 18 / 0.05);
+  --lk-shadow-sm: 0 1px 2px rgb(18 18 18 / 0.04), 0 2px 6px rgb(18 18 18 / 0.05);
+  --lk-shadow-md: 0 2px 4px rgb(18 18 18 / 0.04), 0 8px 20px rgb(18 18 18 / 0.07);
+  --lk-shadow-lg: 0 4px 8px rgb(18 18 18 / 0.04), 0 20px 44px rgb(18 18 18 / 0.10);
+  --lk-shadow-ring: 0 0 0 1px var(--lk-border);
+
+  /* ---------- Motion ---------- */
+  --lk-duration-instant: 80ms;
+  --lk-duration-fast: 140ms;
+  --lk-duration-base: 220ms;
+  --lk-duration-slow: 360ms;
+
+  --lk-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);       /* most transitions */
+  --lk-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);    /* moving between places */
+  --lk-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* small playful pop */
+
+  --lk-press-scale: 0.97;
+  --lk-hover-lift: -2px;
+}
+
+/* Reduced motion: keep state changes, drop movement. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --lk-duration-instant: 0ms;
+    --lk-duration-fast: 0ms;
+    --lk-duration-base: 0ms;
+    --lk-duration-slow: 0ms;
+    --lk-press-scale: 1;
+    --lk-hover-lift: 0;
+  }
+}
+
+/* Dark: drafted, not yet polished. Opt in with data-lk-theme="dark" on any ancestor. */
+[data-lk-theme="dark"] {
+  --lk-bg: #111113;
+  --lk-surface: #18181b;
+  --lk-surface-muted: #1f1f23;
+  --lk-surface-sunken: #0b0b0c;
+  --lk-border: #2c2c31;
+  --lk-border-strong: #3d3d43;
+
+  --lk-text: #f2f2f2;
+  --lk-text-muted: #a1a1a6;
+  --lk-text-subtle: #76767c;
+  --lk-text-inverse: #111113;
+
+  --lk-ink: #f2f2f2;
+  --lk-ink-hover: #ffffff;
+
+  --lk-accent: var(--lk-coral-400);
+  --lk-accent-solid: var(--lk-coral-400);
+  --lk-accent-solid-hover: var(--lk-coral-300);
+  --lk-accent-text: var(--lk-coral-300);
+  --lk-accent-soft: rgb(255 122 99 / 0.12);
+  --lk-accent-soft-strong: rgb(255 122 99 / 0.2);
+
+  --lk-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --lk-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 6px rgb(0 0 0 / 0.3);
+  --lk-shadow-md: 0 2px 4px rgb(0 0 0 / 0.4), 0 8px 20px rgb(0 0 0 / 0.35);
+  --lk-shadow-lg: 0 4px 8px rgb(0 0 0 / 0.4), 0 20px 44px rgb(0 0 0 / 0.45);
+
+  color-scheme: dark;
+}

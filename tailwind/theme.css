@@ -1,0 +1,64 @@
+/*
+ * Lorekit for Tailwind CSS v4.
+ * Usage in your main CSS:
+ *   @import "tailwindcss";
+ *   @import "@loreeenzz/lorekit/tailwind/theme.css";
+ * Then use classes such as bg-surface-muted, text-muted, bg-ink, rounded-pill, shadow-sm, font-sans.
+ */
+@import "../tokens.css";
+
+@theme inline {
+  --color-bg: var(--lk-bg);
+  --color-surface: var(--lk-surface);
+  --color-surface-muted: var(--lk-surface-muted);
+  --color-surface-sunken: var(--lk-surface-sunken);
+  --color-border: var(--lk-border);
+  --color-border-strong: var(--lk-border-strong);
+  --color-fg: var(--lk-text);
+  --color-muted: var(--lk-text-muted);
+  --color-subtle: var(--lk-text-subtle);
+  --color-inverse: var(--lk-text-inverse);
+  --color-ink: var(--lk-ink);
+  --color-ink-hover: var(--lk-ink-hover);
+  --color-accent: var(--lk-accent);
+  --color-accent-solid: var(--lk-accent-solid);
+  --color-accent-solid-hover: var(--lk-accent-solid-hover);
+  --color-accent-text: var(--lk-accent-text);
+  --color-accent-soft: var(--lk-accent-soft);
+  --color-accent-soft-strong: var(--lk-accent-soft-strong);
+  --color-success: var(--lk-success);
+  --color-warning: var(--lk-warning);
+  --color-danger: var(--lk-danger);
+
+  --font-sans: var(--lk-font-sans);
+  --font-mono: var(--lk-font-mono);
+
+  --text-xs: var(--lk-text-xs);
+  --text-sm: var(--lk-text-sm);
+  --text-base: var(--lk-text-base);
+  --text-md: var(--lk-text-md);
+  --text-lg: var(--lk-text-lg);
+  --text-xl: var(--lk-text-xl);
+  --text-2xl: var(--lk-text-2xl);
+  --text-3xl: var(--lk-text-3xl);
+
+  --radius-xs: var(--lk-radius-xs);
+  --radius-sm: var(--lk-radius-sm);
+  --radius-md: var(--lk-radius-md);
+  --radius-lg: var(--lk-radius-lg);
+  --radius-xl: var(--lk-radius-xl);
+  --radius-pill: var(--lk-radius-pill);
+
+  --shadow-xs: var(--lk-shadow-xs);
+  --shadow-sm: var(--lk-shadow-sm);
+  --shadow-md: var(--lk-shadow-md);
+  --shadow-lg: var(--lk-shadow-lg);
+
+  --container-measure: var(--lk-measure);
+  --container-content: var(--lk-content);
+  --container-wide: var(--lk-wide);
+
+  --ease-out: var(--lk-ease-out);
+  --ease-in-out: var(--lk-ease-in-out);
+  --ease-spring: var(--lk-ease-spring);
+}
