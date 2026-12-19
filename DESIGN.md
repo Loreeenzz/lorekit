@@ -36,7 +36,9 @@ Sentence pattern: `<b>Key phrase.</b> The rest of the sentence in muted, with an
 
 ## Type
 
-- **Geist** 500 for all text, 600 for titles and section labels. **Geist Mono** for code, same 15px.
+- **Inter**, loading only the Medium (500) file. All text is 500. Titles and section labels are set to 600, which the browser thickens from Medium; do not load a real 600, it looks sharper and different.
+- Code uses the system monospace (`ui-monospace`, SF Mono on Apple), 15px, tracking `-0.01em`. No web font for code.
+- Leave font smoothing at the browser default. Do not set `-webkit-font-smoothing: antialiased`; it makes the text thinner.
 - Size `--lk-size` (15px) everywhere. `--lk-size-caption` (13px) only for captions under figures. `--lk-size-figure` (24px) only for a single big number such as a price.
 - Tracking `-0.03em` on text, `-0.02em` on buttons.
 - Line height 1.45 for single lines and controls, 1.625 for paragraphs.

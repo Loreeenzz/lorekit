@@ -49,9 +49,12 @@
   --lk-success-text: #15803d;
   --lk-danger-text: #b42318;
 
-  /* ---------- Type: one size ---------- */
-  --lk-font: "Geist", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --lk-font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* ---------- Type: one size, one font file ----------
+   * Load ONLY Inter Medium (500). Titles at 600 are thickened by the browser
+   * from Medium (font synthesis), which is part of the look. Do not load a real 600.
+   * Leave font smoothing at the browser default (no -webkit-font-smoothing: antialiased). */
+  --lk-font: "Inter", -apple-system, system-ui, sans-serif;
+  --lk-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; /* system mono, no web font */
 
   --lk-size: 0.9375rem;            /* 15px: titles, copy, buttons, everything */
   --lk-size-caption: 0.8125rem;    /* 13px: captions under figures only */
@@ -62,6 +65,7 @@
 
   --lk-tracking: -0.03em;          /* text */
   --lk-tracking-control: -0.02em;  /* buttons and chips */
+  --lk-tracking-code: -0.01em;     /* code */
 
   --lk-leading-ui: 1.45;           /* single lines, titles, buttons */
   --lk-leading-copy: 1.625;        /* paragraphs */

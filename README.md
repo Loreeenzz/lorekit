@@ -12,7 +12,7 @@ A quiet design system for my projects: one 15px text size, hierarchy from grey, 
 npm install github:Loreeenzz/lorekit#v0.2.0
 ```
 
-Load the fonts once (Geist and Geist Mono), for example from Google Fonts or the `geist` npm package.
+Load only Inter Medium (500), for example `https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap`. Titles at 600 are thickened from it by the browser. Code uses the system monospace.
 
 ### Plain CSS
 
