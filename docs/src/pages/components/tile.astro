@@ -1,0 +1,39 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Example from "../../components/Example.astro";
+import DoDont from "../../components/DoDont.astro";
+import Classes from "../../components/Classes.astro";
+---
+<Docs title="Tile and avatar" lead="<b>Small square homes for icons and faces.</b> Tiles are soft squircles; avatars are 12px rounded squares.">
+  <section aria-labelledby="tile">
+    <div class="lk-section-head"><h2 id="tile">Tile</h2><span>44px</span></div>
+    <Example code={`
+      <span class="lk-tile lk-tint lk-tint--coral"><i data-lucide="heart"></i></span>
+      <span class="lk-tile lk-tint lk-tint--sky"><i data-lucide="cloud"></i></span>
+      <span class="lk-tile"><i data-lucide="terminal"></i></span>
+      <span class="lk-tile lk-tile--lg lk-tint lk-tint--violet"><i data-lucide="sparkles"></i></span>
+      <span class="lk-tile lk-tile--sm lk-tint lk-tint--lime"><i data-lucide="leaf"></i></span>`} />
+  </section>
+  <section aria-labelledby="buttons">
+    <div class="lk-section-head"><h2 id="buttons">Pressable tiles</h2></div>
+    <Example code={`
+      <button class="lk-tile lk-tint lk-tint--amber" type="button" aria-label="Favourite"><i data-lucide="star"></i></button>
+      <button class="lk-tile lk-tint lk-tint--teal" type="button" aria-label="Copy"><i data-lucide="copy"></i></button>
+      <button class="lk-tile lk-tint lk-tint--pink" type="button" aria-label="Share"><i data-lucide="send"></i></button>`} />
+  </section>
+  <section aria-labelledby="avatar">
+    <div class="lk-section-head"><h2 id="avatar">Avatar</h2></div>
+    <Example on="tile" code={`
+      <span class="lk-avatar">BL</span>
+      <span class="lk-avatar lk-tint lk-tint--indigo"><i data-lucide="user"></i></span>
+      <span class="lk-avatar lk-avatar--sm">BL</span>`} />
+  </section>
+  <section aria-labelledby="classes">
+    <div class="lk-section-head"><h2 id="classes">Classes</h2></div>
+    <Classes rows={[["lk-tile", "44px squircle; grey on a page, white in a card"], ["--sm / --lg", "40px or 64px"], ["lk-tint --teal…", "Two-tone icon color, see Icons"], ["lk-avatar", "44px, 12px corners; --sm is 32px"]]} />
+  </section>
+  <section aria-labelledby="rules">
+    <div class="lk-section-head"><h2 id="rules">Rules</h2></div>
+    <DoDont dos={["Give pressable tiles an aria-label.", "Keep one tint per thing."]} donts={["Color the tile background.", "Put text longer than initials in an avatar."]} />
+  </section>
+</Docs>

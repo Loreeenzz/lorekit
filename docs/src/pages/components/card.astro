@@ -1,0 +1,74 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Example from "../../components/Example.astro";
+import DoDont from "../../components/DoDont.astro";
+import Classes from "../../components/Classes.astro";
+---
+<Docs title="Card" lead="<b>A grey tile that holds related things.</b> 22px corners, 20px padding, no border, no shadow. Fields and rows inside turn white.">
+  <section aria-labelledby="basic">
+    <div class="lk-section-head"><h2 id="basic">Card</h2></div>
+    <Example stack code={`
+      <div class="lk-card">
+        <div class="lk-card__head">
+          <div>
+            <p class="lk-card__title">git-commit-message</p>
+            <p class="lk-card__meta">Writing</p>
+          </div>
+          <span class="lk-avatar lk-tint lk-tint--teal"><i data-lucide="git-commit-horizontal"></i></span>
+        </div>
+        <p class="lk-card__text">Turns your changes into one clear commit message without staging anything.</p>
+        <div class="lk-card__footer">
+          <button class="lk-button lk-button--sm" type="button">Copy skill</button>
+          <a class="lk-link lk-link--quiet" href="#basic">View files</a>
+        </div>
+      </div>`} />
+  </section>
+  <section aria-labelledby="link">
+    <div class="lk-section-head"><h2 id="link">Linked cards in a grid</h2></div>
+    <Example stack code={`
+      <div class="lk-grid lk-grid--2">
+        <a class="lk-card" href="#link">
+          <span class="lk-card__title">project-bootstrap</span>
+          <span class="lk-card__text">Sets up a new folder with working rules and a decision log.</span>
+        </a>
+        <a class="lk-card" href="#link">
+          <span class="lk-card__title">prospect-standards-review</span>
+          <span class="lk-card__text">Reviews a change against the coding standards.</span>
+        </a>
+      </div>`} />
+  </section>
+  <section aria-labelledby="variants">
+    <div class="lk-section-head"><h2 id="variants">Compact and with a list</h2></div>
+    <Example stack code={`
+      <div class="lk-card lk-card--compact">
+        <p class="lk-card__text"><b>Compact.</b> 16px padding and 18px corners for small notes.</p>
+      </div>
+      <div class="lk-card">
+        <ul class="lk-list">
+          <li class="lk-list__row"><span class="lk-list__label">Install</span><code class="lk-list__value">npm install github:Loreeenzz/lorekit</code></li>
+          <li class="lk-list__row"><span class="lk-list__label">Import</span><code class="lk-list__value">@import "@loreeenzz/lorekit/lorekit.css";</code></li>
+        </ul>
+        <p class="lk-card__text"><b>Works anywhere.</b> Astro, Angular and plain pages read the same tokens.</p>
+      </div>`} />
+  </section>
+  <section aria-labelledby="classes">
+    <div class="lk-section-head"><h2 id="classes">Classes</h2></div>
+    <Classes rows={[
+      ["lk-card", "Grey tile, 22px corners, 20px padding, 16px gap"],
+      ["a.lk-card / --link", "Whole card is a link; darkens on hover"],
+      ["--compact", "16px padding, 18px corners"],
+      ["--plain", "No background, for grouping only"],
+      ["__head", "Title row with something on the right"],
+      ["__title / __meta", "600 ink title, muted meta"],
+      ["__text", "Muted paragraph"],
+      ["__media", "Image flush to the top edge"],
+      ["__footer", "Row of actions"],
+    ]} />
+  </section>
+  <section aria-labelledby="rules">
+    <div class="lk-section-head"><h2 id="rules">Rules</h2></div>
+    <DoDont
+      dos={["Put cards 8px apart in a grid.", "Make the whole card the link when it leads somewhere.", "Use white list rows for repeating items inside."]}
+      donts={["Put a card inside a card.", "Add borders or shadows to cards.", "Put two black buttons in one card."]} />
+  </section>
+</Docs>

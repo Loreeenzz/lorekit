@@ -1,0 +1,11 @@
+---
+// Class reference as white rows on a tile: [["lk-button", "Primary pill"], …]
+const { rows = [] } = Astro.props;
+---
+<div class="lk-card doc-classes">
+  <ul class="lk-list">
+    {rows.map(([name, what]) => (
+      <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label"><code>{name}</code></span><span class="lk-list__value lk-muted" set:html={what} /></li>
+    ))}
+  </ul>
+</div>

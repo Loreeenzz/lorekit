@@ -1,0 +1,22 @@
+name: Test
+
+# Contrast, install smoke test and accessibility scan on every push and pull request.
+# Screenshot comparison runs locally only, because baselines differ per operating system.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm install --prefix docs --no-audit --no-fund
+      - run: npm run test:contrast
+      - run: npm run test:smoke
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --grep-invert @visual

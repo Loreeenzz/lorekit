@@ -15,6 +15,7 @@
   --color-muted: var(--lk-muted);
   --color-faint: var(--lk-faint);
   --color-rule: var(--lk-rule);
+  --color-line-strong: var(--lk-line-strong);
   --color-button: var(--lk-button);
   --color-button-hover: var(--lk-button-hover);
   --color-button-chip: var(--lk-button-chip);
@@ -27,6 +28,10 @@
   --color-accent-text: var(--lk-accent-text);
   --color-accent-soft: var(--lk-accent-soft);
   --color-live: var(--lk-live);
+  --color-on-accent: var(--lk-on-accent);
+  --color-success-text: var(--lk-success-text);
+  --color-danger: var(--lk-danger);
+  --color-danger-text: var(--lk-danger-text);
   --color-tint-coral: var(--lk-tint-coral);
   --color-tint-amber: var(--lk-tint-amber);
   --color-tint-lime: var(--lk-tint-lime);

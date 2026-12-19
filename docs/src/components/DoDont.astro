@@ -1,0 +1,14 @@
+---
+// Two cards: what to do and what to avoid.
+const { dos = [], donts = [] } = Astro.props;
+---
+<div class="doc-dos">
+  <div class="lk-card">
+    <p class="lk-card__title doc-do">Do</p>
+    <ul>{dos.map((d) => <li set:html={d} />)}</ul>
+  </div>
+  <div class="lk-card">
+    <p class="lk-card__title doc-dont">Don't</p>
+    <ul>{donts.map((d) => <li set:html={d} />)}</ul>
+  </div>
+</div>

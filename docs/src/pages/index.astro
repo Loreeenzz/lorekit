@@ -1,0 +1,69 @@
+---
+import Docs from "../layouts/Docs.astro";
+import Code from "../components/Code.astro";
+import { nav } from "../nav.js";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const groups = nav.filter((g) => ["Foundations", "Components", "Patterns"].includes(g.label));
+---
+<Docs title="Overview" lead="<b>A quiet design system for my personal projects.</b> One text size, hierarchy from grey, grey tiles instead of borders, pill controls, one coral accent and color that lives in the icons.">
+  <section aria-labelledby="install">
+    <div class="lk-section-head"><h2 id="install">Install</h2><span>v0.3.0</span></div>
+    <Code code={`npm install github:Loreeenzz/lorekit#v0.3.0`} />
+    <p class="lk-copy"><b>Load the font once.</b> Only Inter Medium is needed. Titles at 600 are thickened from it by the browser.</p>
+    <Code code={`<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">`} />
+    <p class="lk-copy"><b>Import Lorekit and opt in.</b> Add <code class="lk-code">class="lk"</code> to the html element for the base styles, and pick a theme.</p>
+    <Code code={`
+      /* Your global stylesheet */
+      @import "@loreeenzz/lorekit/lorekit.css";
+
+      <!-- Your html element -->
+      <html class="lk" data-lk-theme="auto">`} />
+  </section>
+
+  <section aria-labelledby="tailwind">
+    <div class="lk-section-head"><h2 id="tailwind">With Tailwind</h2><span>optional</span></div>
+    <p class="lk-copy"><b>Tokens become Tailwind classes.</b> Use them for one-off layout. Components still use the <code class="lk-code">lk-</code> classes.</p>
+    <Code code={`
+      @import "tailwindcss";
+      @import "@loreeenzz/lorekit/tailwind/theme.css";
+      @import "@loreeenzz/lorekit/components.css";`} />
+  </section>
+
+  <section aria-labelledby="themes">
+    <div class="lk-section-head"><h2 id="themes">Themes</h2><span>light and dark</span></div>
+    <div class="lk-card">
+      <ul class="lk-list">
+        <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label"><code>no attribute</code></span><span class="lk-list__value lk-muted">Light</span></li>
+        <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label"><code>data-lk-theme="dark"</code></span><span class="lk-list__value lk-muted">Always dark</span></li>
+        <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label"><code>data-lk-theme="auto"</code></span><span class="lk-list__value lk-muted">Follows the visitor's system setting</span></li>
+      </ul>
+    </div>
+  </section>
+
+  {groups.map((g) => (
+    <section aria-label={g.label}>
+      <div class="lk-section-head"><h2>{g.label}</h2><span>{g.items.length}</span></div>
+      <div class="lk-grid lk-grid--3">
+        {g.items.map((item) => (
+          <a class="lk-card lk-card--compact" href={base + item.path}>
+            <span class="lk-card__title">{item.title}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section aria-labelledby="principles">
+    <div class="lk-section-head"><h2 id="principles">Principles</h2></div>
+    <div class="lk-card">
+      <ul class="lk-list">
+        <li class="lk-list__row"><span class="lk-list__value"><b>One size.</b> <span class="lk-muted">Everything is 15px. Hierarchy never comes from size.</span></span></li>
+        <li class="lk-list__row"><span class="lk-list__value"><b>Grey does the work.</b> <span class="lk-muted">Key words in ink, everything else in muted. Faint is only for marks.</span></span></li>
+        <li class="lk-list__row"><span class="lk-list__value"><b>Tiles, not borders.</b> <span class="lk-muted">Group things on a grey tile; lists inside are white rows.</span></span></li>
+        <li class="lk-list__row"><span class="lk-list__value"><b>Pills for actions.</b> <span class="lk-muted">Black for the main action, a quiet pill for the next one.</span></span></li>
+        <li class="lk-list__row"><span class="lk-list__value"><b>Color lives in the icons.</b> <span class="lk-muted">The interface is neutral plus coral.</span></span></li>
+        <li class="lk-list__row"><span class="lk-list__value"><b>One curve.</b> <span class="lk-muted">Every transition shares one easing.</span></span></li>
+      </ul>
+    </div>
+  </section>
+</Docs>

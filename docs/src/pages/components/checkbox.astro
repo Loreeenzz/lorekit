@@ -1,0 +1,57 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Example from "../../components/Example.astro";
+import DoDont from "../../components/DoDont.astro";
+import Classes from "../../components/Classes.astro";
+---
+<Docs title="Checkbox and radio" lead="<b>Native inputs, restyled.</b> A soft outline when off, solid ink with a white mark when on.">
+  <section aria-labelledby="checkbox">
+    <div class="lk-section-head"><h2 id="checkbox">Checkbox</h2></div>
+    <Example stack code={`
+      <fieldset class="lk-fieldset">
+        <legend>Include in the install</legend>
+        <label class="lk-check"><input class="lk-check__input" type="checkbox" checked> Tokens</label>
+        <label class="lk-check"><input class="lk-check__input" type="checkbox" checked> Components</label>
+        <label class="lk-check"><input class="lk-check__input" type="checkbox"> Tailwind theme</label>
+      </fieldset>`} />
+  </section>
+  <section aria-labelledby="with-help">
+    <div class="lk-section-head"><h2 id="with-help">With a description</h2></div>
+    <Example stack on="tile" code={`
+      <label class="lk-check">
+        <input class="lk-check__input" type="checkbox">
+        <span class="lk-check__text">
+          Email me about new versions
+          <span class="lk-help">At most once a month.</span>
+        </span>
+      </label>`} />
+  </section>
+  <section aria-labelledby="radio">
+    <div class="lk-section-head"><h2 id="radio">Radio</h2></div>
+    <Example stack code={`
+      <fieldset class="lk-fieldset">
+        <legend>Theme</legend>
+        <label class="lk-check"><input class="lk-check__input" type="radio" name="rd-theme" checked> Follow my system</label>
+        <label class="lk-check"><input class="lk-check__input" type="radio" name="rd-theme"> Light</label>
+        <label class="lk-check"><input class="lk-check__input" type="radio" name="rd-theme"> Dark</label>
+      </fieldset>`} />
+  </section>
+  <section aria-labelledby="states">
+    <div class="lk-section-head"><h2 id="states">States</h2></div>
+    <Example stack code={`
+      <label class="lk-check"><input class="lk-check__input" type="checkbox" id="cb-mixed"> Some skills selected</label>
+      <label class="lk-check"><input class="lk-check__input" type="checkbox" aria-invalid="true"> I accept the licence</label>
+      <label class="lk-check"><input class="lk-check__input" type="checkbox" disabled> Not available yet</label>
+      <script>document.getElementById("cb-mixed").indeterminate = true;</script>`} />
+  </section>
+  <section aria-labelledby="classes">
+    <div class="lk-section-head"><h2 id="classes">Classes</h2></div>
+    <Classes rows={[["lk-check", "Label wrapping the input and its text"], ["lk-check__input", "The checkbox or radio"], ["lk-check__text", "Text with a help line under it"], ["lk-fieldset", "Group with a legend"]]} />
+  </section>
+  <section aria-labelledby="rules">
+    <div class="lk-section-head"><h2 id="rules">Rules</h2></div>
+    <DoDont
+      dos={["Make the whole label clickable.", "Use radios when only one choice is allowed.", "Group related options with a legend."]}
+      donts={["Use a checkbox for an instant on/off setting; use a switch.", "Pre-check options that cost money or share data."]} />
+  </section>
+</Docs>

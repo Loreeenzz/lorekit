@@ -1,19 +1,24 @@
 {
   "name": "@loreeenzz/lorekit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A quiet design system: one text size, grey tile surfaces, pill controls and one coral accent.",
   "private": false,
-  "style": "tokens.css",
+  "style": "lorekit.css",
   "exports": {
+    "./lorekit.css": "./lorekit.css",
     "./tokens.css": "./tokens.css",
+    "./components.css": "./components.css",
     "./tailwind/theme.css": "./tailwind/theme.css",
     "./tailwind/preset": "./tailwind/preset.cjs",
     "./package.json": "./package.json"
   },
   "files": [
+    "lorekit.css",
     "tokens.css",
+    "components.css",
     "tailwind/",
-    "DESIGN.md"
+    "DESIGN.md",
+    "LICENSE"
   ],
   "keywords": [
     "design-system",
@@ -24,5 +29,18 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Loreeenzz/lorekit.git"
+  },
+  "license": "MIT",
+  "scripts": {
+    "test:contrast": "node tests/contrast.mjs",
+    "test:docs": "playwright test",
+    "test:smoke": "sh tests/smoke.sh",
+    "test": "npm run test:contrast && npm run test:smoke && npm run test:docs",
+    "docs:dev": "npm --prefix docs run dev",
+    "docs:build": "npm --prefix docs run build"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1"
   }
 }

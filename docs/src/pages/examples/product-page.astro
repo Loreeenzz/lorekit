@@ -1,0 +1,103 @@
+---
+import "@loreeenzz/lorekit/lorekit.css";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const icons = ["heart","bell","camera","house","rocket","square-check","message-square","umbrella","key","gift","music","folder","upload","clock","leaf","paperclip","sparkles","star","mail","globe","send","trophy","moon","feather"];
+const tints = ["coral","amber","lime","teal","sky","indigo","violet","pink"];
+---
+<!DOCTYPE html>
+<html lang="en" class="lk" data-lk-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example: product page · Lorekit</title>
+  <meta name="description" content="One way to combine Lorekit components into a product page.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
+  <script is:inline>try { document.documentElement.setAttribute("data-lk-theme", localStorage.getItem("lk-theme") || "auto"); } catch (e) {}</script>
+</head>
+<body>
+  <div class="lk-container lk-stack lk-stack--section" style="padding-block: var(--lk-space-8) var(--lk-space-16)">
+    <div class="lk-stack lk-stack--loose">
+      <div class="lk-card lk-card--compact">
+        <p class="lk-card__text"><b>Example, not a template.</b> One way to combine Lorekit components. Every element here is a documented class. <a class="lk-link" href={base}>Back to the docs</a>.</p>
+      </div>
+
+      <header class="lk-cluster lk-cluster--between">
+        <a class="lk-link lk-link--plain lk-title" href={base}>Skillshelf</a>
+        <nav class="lk-cluster lk-cluster--loose" aria-label="Example">
+          <a class="lk-link lk-link--quiet" style="text-decoration: none" href="#features">Features</a>
+          <a class="lk-link lk-link--quiet" style="text-decoration: none" href="#questions">Questions</a>
+        </nav>
+      </header>
+
+      <div class="lk-grid lk-grid--tiles" aria-hidden="true">
+        {icons.map((n, i) => <span class={`lk-tile lk-tint lk-tint--${tints[(i * 5) % 8]}`}><i data-lucide={n}></i></span>)}
+      </div>
+
+      <div class="lk-stack lk-stack--snug">
+        <p class="lk-copy"><b>Skills you can copy in one click.</b> Every skill has its own page with install steps and files. <a class="lk-link" href="#features">See what's inside</a>.</p>
+        <p class="lk-copy"><b>Works with your coding agent.</b> Ask it for a skill and it lands in your project, ready to use.</p>
+      </div>
+
+      <div class="lk-cluster">
+        <a class="lk-button lk-button--chip" href="#features">Browse skills <span class="lk-button__chip">5</span></a>
+        <a class="lk-button lk-button--quiet" href="#questions">How it works <span class="lk-button__arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <section class="lk-stack" id="features" aria-labelledby="features-h">
+      <div class="lk-section-head"><h2 id="features-h">Featured</h2><span>5 skills</span></div>
+      <div class="lk-card">
+        <ul class="lk-list">
+          <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label">Install</span><code class="lk-list__value">npx skills add git-commit-message</code></li>
+          <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label">Use</span><code class="lk-list__value">/git-commit-message</code></li>
+        </ul>
+        <p class="lk-card__text"><b>One line to install.</b> Works in Claude Code and OpenCode.</p>
+      </div>
+      <div class="lk-grid lk-grid--2">
+        <a class="lk-card" href="#features">
+          <span class="lk-card__head"><span class="lk-card__title">git-commit-message</span><span class="lk-avatar lk-tint lk-tint--teal"><i data-lucide="git-commit-horizontal"></i></span></span>
+          <span class="lk-card__text">Turns your changes into one clear commit message.</span>
+        </a>
+        <a class="lk-card" href="#features">
+          <span class="lk-card__head"><span class="lk-card__title">project-bootstrap</span><span class="lk-avatar lk-tint lk-tint--violet"><i data-lucide="folder-plus"></i></span></span>
+          <span class="lk-card__text">Sets up a folder with working rules and a decision log.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="lk-stack" aria-labelledby="updates-h">
+      <div class="lk-section-head"><h2 id="updates-h">Updates</h2></div>
+      <form class="lk-card" data-demo>
+        <p class="lk-card__text"><b>Get new skills by email.</b> At most once a month.</p>
+        <div class="lk-field-row">
+          <label class="lk-visually-hidden" for="ex-email">Email</label>
+          <input class="lk-input" id="ex-email" type="email" placeholder="you@example.com">
+          <button class="lk-button" type="submit">Subscribe</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="lk-stack" id="questions" aria-labelledby="questions-h">
+      <div class="lk-section-head"><h2 id="questions-h">Questions</h2></div>
+      <div class="lk-card">
+        <ul class="lk-list">
+          <li class="lk-list__row"><span class="lk-list__value"><b>Is it free?</b> <span class="lk-muted">Yes. Every skill is MIT licensed.</span></span></li>
+          <li class="lk-list__row"><span class="lk-list__value"><b>Which agents work?</b> <span class="lk-muted">Claude Code and OpenCode today.</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="lk-stack lk-stack--tight">
+      <p class="lk-title">Skillshelf</p>
+      <p class="lk-caption">An example page built with Lorekit v0.3.</p>
+    </footer>
+  </div>
+  <script is:inline src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script is:inline>
+    document.querySelectorAll("form[data-demo]").forEach(function (f) { f.addEventListener("submit", function (e) { e.preventDefault(); }); });
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Example from "../../components/Example.astro";
+import DoDont from "../../components/DoDont.astro";
+import Classes from "../../components/Classes.astro";
+---
+<Docs title="Text field" lead="<b>Pill fields on a grey surface.</b> A field is grey on a page and white inside a card, so it always reads as a slot to fill.">
+  <section aria-labelledby="basic">
+    <div class="lk-section-head"><h2 id="basic">Field</h2></div>
+    <Example stack code={`
+      <div class="lk-field">
+        <label class="lk-label" for="tf-name">Project name</label>
+        <input class="lk-input" id="tf-name" type="text" placeholder="my-site">
+        <p class="lk-help">Lowercase letters and dashes.</p>
+      </div>`} />
+  </section>
+  <section aria-labelledby="in-card">
+    <div class="lk-section-head"><h2 id="in-card">Inside a card</h2></div>
+    <Example stack on="tile" code={`
+      <div class="lk-field">
+        <label class="lk-label" for="tf-email">Email <span class="lk-label__hint">Optional</span></label>
+        <input class="lk-input" id="tf-email" type="email" placeholder="you@example.com">
+      </div>`} />
+  </section>
+  <section aria-labelledby="states">
+    <div class="lk-section-head"><h2 id="states">States</h2></div>
+    <Example stack code={`
+      <div class="lk-field">
+        <label class="lk-label" for="tf-err">Repository</label>
+        <input class="lk-input" id="tf-err" type="text" value="lorekit!" aria-invalid="true" aria-describedby="tf-err-msg">
+        <p class="lk-error" id="tf-err-msg">Use letters, numbers and dashes only.</p>
+      </div>
+      <div class="lk-field">
+        <label class="lk-label" for="tf-dis">Version</label>
+        <input class="lk-input" id="tf-dis" type="text" value="0.3.0" disabled>
+      </div>
+      <div class="lk-field">
+        <label class="lk-label" for="tf-ro">Install command</label>
+        <input class="lk-input" id="tf-ro" type="text" value="npm install github:Loreeenzz/lorekit" readonly>
+      </div>`} />
+  </section>
+  <section aria-labelledby="textarea">
+    <div class="lk-section-head"><h2 id="textarea">Textarea</h2></div>
+    <Example stack code={`
+      <div class="lk-field">
+        <label class="lk-label" for="tf-msg">What should it do?</label>
+        <textarea class="lk-textarea" id="tf-msg" placeholder="Describe the skill in a sentence or two"></textarea>
+      </div>`} />
+  </section>
+  <section aria-labelledby="group">
+    <div class="lk-section-head"><h2 id="group">With an icon or a button</h2></div>
+    <Example stack code={`
+      <label class="lk-visually-hidden" for="tf-search">Search skills</label>
+      <span class="lk-input-group">
+        <i data-lucide="search"></i>
+        <input class="lk-input" id="tf-search" type="search" placeholder="Search skills">
+      </span>
+      <form class="lk-field-row">
+        <label class="lk-visually-hidden" for="tf-sub">Email</label>
+        <input class="lk-input" id="tf-sub" type="email" placeholder="you@example.com">
+        <button class="lk-button" type="submit">Get updates</button>
+      </form>`} />
+  </section>
+  <section aria-labelledby="classes">
+    <div class="lk-section-head"><h2 id="classes">Classes</h2></div>
+    <Classes rows={[
+      ["lk-field", "Wraps label, control, help and error"],
+      ["lk-label", "Label; add lk-label__hint for Optional"],
+      ["lk-input", "Text input, 44px pill"],
+      ["lk-textarea", "Multi-line, 18px corners"],
+      ["lk-help", "13px muted help under the control"],
+      ["lk-error", "13px error text; pair with aria-invalid and aria-describedby"],
+      ["lk-input-group", "Leading icon"],
+      ["lk-field-row", "Field and button on one row; stacks on phones"],
+    ]} />
+  </section>
+  <section aria-labelledby="rules">
+    <div class="lk-section-head"><h2 id="rules">Rules</h2></div>
+    <DoDont
+      dos={["Always use a visible label, or a visually hidden one for search.", "Say how to fix an error, not just that it happened.", "Mark the few optional fields, not the many required ones."]}
+      donts={["Use placeholder text as the label.", "Show errors before the person has finished typing."]} />
+  </section>
+</Docs>

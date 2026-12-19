@@ -1,0 +1,11 @@
+---
+// Code block with a copy button, no preview.
+const { code = "" } = Astro.props;
+const lines = code.replace(/^\n+|\s+$/g, "").split("\n");
+const min = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length));
+const clean = lines.map((l) => l.slice(min)).join("\n");
+---
+<div class="doc-code doc-code--standalone">
+  <pre tabindex="0" aria-label="Code"><code>{clean}</code></pre>
+  <button class="lk-button lk-button--float" type="button" data-copy>Copy</button>
+</div>

@@ -1,0 +1,3 @@
+/* Lorekit: tokens and components in one import. */
+@import "./tokens.css";
+@import "./components.css";

@@ -1,0 +1,54 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import DoDont from "../../components/DoDont.astro";
+import Classes from "../../components/Classes.astro";
+---
+<Docs title="Type" lead="<b>One size for everything.</b> Inter Medium at 15px for titles, copy, buttons and nav. A title is only heavier than the text under it.">
+  <section aria-labelledby="roles">
+    <div class="lk-section-head"><h2 id="roles">Roles</h2><span>Inter Medium, 15px</span></div>
+    <div class="lk-card">
+      <ul class="lk-list">
+        <li class="lk-list__row"><span class="lk-list__value lk-title">Skills you can copy</span><span class="lk-list__end lk-caption">title · 600 · ink</span></li>
+        <li class="lk-list__row"><span class="lk-list__value">Every skill has its own page</span><span class="lk-list__end lk-caption">text · 500 · ink</span></li>
+        <li class="lk-list__row"><span class="lk-list__value lk-muted">with install steps and files</span><span class="lk-list__end lk-caption">support · 500 · muted</span></li>
+        <li class="lk-list__row"><span class="lk-list__value lk-caption">Updated 19 Dec 2026</span><span class="lk-list__end lk-caption">caption · 13px · muted</span></li>
+        <li class="lk-list__row"><span class="lk-list__value"><code>npx skills add tdd</code></span><span class="lk-list__end lk-caption">code · system mono</span></li>
+        <li class="lk-list__row"><span class="lk-list__value lk-figure"><s>12</s> 5 skills</span><span class="lk-list__end lk-caption">figure · 24px · rare</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="settings">
+    <div class="lk-section-head"><h2 id="settings">Settings</h2></div>
+    <div class="lk-card">
+      <ul class="lk-list">
+        <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label">Font</span><span class="lk-list__value">Inter, Medium file only. 600 is thickened by the browser.</span></li>
+        <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label">Tracking</span><span class="lk-list__value">-0.03em text · -0.02em buttons · -0.01em code</span></li>
+        <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label">Line height</span><span class="lk-list__value">1.45 single lines · 1.625 paragraphs</span></li>
+        <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label">Measure</span><span class="lk-list__value">Paragraphs stay within 512px</span></li>
+        <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label">Smoothing</span><span class="lk-list__value">Browser default. Never <code class="lk-code">antialiased</code>.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="helpers">
+    <div class="lk-section-head"><h2 id="helpers">Text classes</h2></div>
+    <Classes rows={[
+      ["lk-copy", "Paragraph: muted, 1.625 leading, 512px wide. Wrap key words in <code class='lk-code'>&lt;b&gt;</code>."],
+      ["lk-title", "600 weight, ink"],
+      ["lk-muted", "Muted grey"],
+      ["lk-faint", "Faint grey, for marks and icons, never text"],
+      ["lk-caption", "13px muted, under figures and in meta lines"],
+      ["lk-figure", "24px, a single big number"],
+      ["lk-code", "Inline code on a tile"],
+      ["lk-kbd", "Keyboard key"],
+    ]} />
+  </section>
+
+  <section aria-labelledby="rules">
+    <div class="lk-section-head"><h2 id="rules">Rules</h2></div>
+    <DoDont
+      dos={["Make a sentence's first phrase ink and the rest muted.", "Use 600 only for titles and section labels.", "Keep help and error text at 13px under fields."]}
+      donts={["Make headings bigger to show importance.", "Load a real Inter 600 file.", "Set any text in faint."]} />
+  </section>
+</Docs>

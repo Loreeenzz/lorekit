@@ -1,0 +1,106 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import DoDont from "../../components/DoDont.astro";
+
+const neutrals = [
+  ["Page", "--lk-page", "Page background"],
+  ["Tile", "--lk-tile", "Cards, tiles, question rows"],
+  ["Tile hover", "--lk-tile-hover", "Tile under the pointer"],
+  ["Inset", "--lk-inset", "Rows and fields on a tile"],
+  ["Ink", "--lk-ink", "Titles, key words, links"],
+  ["Muted", "--lk-muted", "Supporting text"],
+  ["Faint", "--lk-faint", "Captions and marks only"],
+  ["Rule", "--lk-rule", "Link underlines"],
+  ["Line strong", "--lk-line-strong", "Checkbox and switch outlines"],
+];
+const controls = [
+  ["Button", "--lk-button", "Primary pill"],
+  ["Quiet", "--lk-quiet", "Second pill"],
+  ["Accent", "--lk-accent", "Coral icons and dots"],
+  ["Accent solid", "--lk-accent-solid", "Coral pill"],
+  ["Accent text", "--lk-accent-text", "Coral words"],
+  ["Accent soft", "--lk-accent-soft", "Coral tile, selection"],
+  ["Live", "--lk-live", "Status dot"],
+  ["Success text", "--lk-success-text", "Success messages"],
+  ["Danger", "--lk-danger", "Error outlines"],
+  ["Danger text", "--lk-danger-text", "Error messages"],
+];
+const tints = ["coral", "amber", "lime", "teal", "sky", "indigo", "violet", "pink"];
+---
+<Docs title="Color" lead="<b>The interface needs only neutrals.</b> Coral appears a few times per screen. Status colors are for messages. Icon tints are for icons only.">
+  <section aria-labelledby="neutrals">
+    <div class="lk-section-head"><h2 id="neutrals">Neutrals</h2><span>most of every page</span></div>
+    <div class="lk-grid lk-grid--3 swatches">
+      {neutrals.map(([name, token, use]) => (
+        <div class="lk-card lk-card--compact swatch">
+          <span class="swatch__chip" style={`background: var(${token})`}></span>
+          <span class="lk-card__title">{name}</span>
+          <span class="lk-help">{use}</span>
+          <code class="lk-caption" data-token={token}>{token}</code>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="controls">
+    <div class="lk-section-head"><h2 id="controls">Controls, accent and status</h2></div>
+    <div class="lk-grid lk-grid--3 swatches">
+      {controls.map(([name, token, use]) => (
+        <div class="lk-card lk-card--compact swatch">
+          <span class="swatch__chip" style={`background: var(${token})`}></span>
+          <span class="lk-card__title">{name}</span>
+          <span class="lk-help">{use}</span>
+          <code class="lk-caption" data-token={token}>{token}</code>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="tints">
+    <div class="lk-section-head"><h2 id="tints">Icon tints</h2><span>icons only</span></div>
+    <p class="lk-copy"><b>Eight tints for icons and illustration.</b> A tinted stroke over a 30% fill of the same tint. Each is at least 3:1 on the tile.</p>
+    <div class="lk-grid" style="--lk-grid-min: 72px">
+      {tints.map((t, i) => (
+        <div class="lk-stack lk-stack--tight" style="align-items: center">
+          <span class={`lk-tile lk-tint lk-tint--${t}`}><i data-lucide={["heart","sun","leaf","droplet","cloud","gem","sparkles","flower-2"][i]}></i></span>
+          <span class="lk-help">{t}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="sentence">
+    <div class="lk-section-head"><h2 id="sentence">Hierarchy in a sentence</h2></div>
+    <div class="lk-card">
+      <p class="lk-card__text"><b>Copy a skill in one click.</b> Every skill has its own page with install steps and files. <a class="lk-link" href="#sentence">See how it works</a>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="rules">
+    <div class="lk-section-head"><h2 id="rules">Rules</h2></div>
+    <DoDont
+      dos={["Use semantic tokens such as <code class='lk-code'>--lk-muted</code>, never raw hex.", "Keep body text on muted or ink. Both pass 4.5:1 on page and tile.", "Use one coral moment per screen."]}
+      donts={["Use faint for anything people must read.", "Use icon tints for text, buttons, borders or states.", "Use status colors as decoration."]} />
+  </section>
+
+  <script is:inline>
+    (function () {
+      function fill() {
+        document.querySelectorAll("[data-token]").forEach(function (el) {
+          var name = el.dataset.token, v = getComputedStyle(document.body).getPropertyValue(name).trim(), guard = 0;
+          while (v.indexOf("var(") === 0 && guard++ < 5) v = getComputedStyle(document.body).getPropertyValue(v.slice(4, -1).trim()).trim();
+          el.textContent = name + " · " + v;
+        });
+      }
+      fill();
+      document.addEventListener("lk-theme", fill);
+      if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", fill);
+    })();
+  </script>
+</Docs>
+
+<style>
+  .swatch { gap: var(--lk-space-1); }
+  .swatch__chip { height: 56px; border-radius: var(--lk-radius-inset); margin-bottom: var(--lk-space-2); box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.15); }
+  .swatch code { overflow-wrap: anywhere; }
+</style>

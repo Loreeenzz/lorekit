@@ -1,0 +1,175 @@
+---
+import "@loreeenzz/lorekit/lorekit.css";
+import { nav } from "../nav.js";
+
+const { title, description = "Lorekit, a quiet design system.", lead } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const here = Astro.url.pathname;
+const isCurrent = (path) => here === base + path;
+---
+<!DOCTYPE html>
+<html lang="en" class="lk" data-lk-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title === "Overview" ? "Lorekit" : `${title} · Lorekit`}</title>
+  <meta name="description" content={description}>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230a0a0a'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23f25c45'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
+  <script is:inline>
+    try { document.documentElement.setAttribute("data-lk-theme", localStorage.getItem("lk-theme") || "auto"); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="doc-skip lk-button lk-button--float" href="#content">Skip to content</a>
+  <div class="doc">
+    <aside class="doc-side">
+      <div class="doc-side__top">
+        <a class="doc-brand" href={base}><span class="doc-brand__mark" aria-hidden="true"></span>Lorekit <span class="lk-muted">v0.3</span></a>
+        <button class="lk-icon-button lk-icon-button--ghost lk-icon-button--sm doc-menu" type="button" aria-expanded="false" aria-controls="doc-nav" aria-label="Open menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+      <nav class="doc-nav" id="doc-nav" aria-label="Documentation">
+        {nav.map((group) => (
+          <div class="doc-nav__group">
+            <p class="doc-nav__label">{group.label}</p>
+            <ul>
+              {group.items.map((item) => (
+                <li><a href={base + item.path} aria-current={isCurrent(item.path) ? "page" : undefined}>{item.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+      <div class="doc-theme" role="group" aria-label="Theme">
+        <button class="lk-button lk-button--quiet lk-button--sm" type="button" data-theme="light" aria-pressed="false">Light</button>
+        <button class="lk-button lk-button--quiet lk-button--sm" type="button" data-theme="dark" aria-pressed="false">Dark</button>
+        <button class="lk-button lk-button--quiet lk-button--sm" type="button" data-theme="auto" aria-pressed="false">Auto</button>
+      </div>
+    </aside>
+    <main class="doc-main" id="content">
+      <article class="doc-article lk-stack lk-stack--loose">
+        <header class="lk-stack lk-stack--snug">
+          <h1>{title}</h1>
+          {lead && <p class="lk-copy" set:html={lead} />}
+        </header>
+        <slot />
+      </article>
+    </main>
+  </div>
+
+  <script is:inline src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script is:inline>
+    (function () {
+      var root = document.documentElement;
+      function setTheme(t) {
+        root.setAttribute("data-lk-theme", t);
+        try { localStorage.setItem("lk-theme", t); } catch (e) {}
+        document.querySelectorAll("[data-theme]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.theme === t)); });
+        document.dispatchEvent(new CustomEvent("lk-theme"));
+      }
+      document.querySelectorAll("[data-theme]").forEach(function (b) { b.addEventListener("click", function () { setTheme(b.dataset.theme); }); });
+      setTheme(root.getAttribute("data-lk-theme") || "auto");
+
+      var menu = document.querySelector(".doc-menu");
+      var side = document.querySelector(".doc-side");
+      menu.addEventListener("click", function () {
+        var open = side.classList.toggle("is-open");
+        menu.setAttribute("aria-expanded", String(open));
+        menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
+
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var code = btn.closest(".doc-code").querySelector("code").innerText;
+          navigator.clipboard.writeText(code).then(function () {
+            btn.textContent = "Copied";
+            setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+          }, function () { btn.textContent = "Press ⌘C"; });
+        });
+      });
+
+      // Demo-only: forms in examples never submit.
+      document.querySelectorAll(".doc-example form, form[data-demo]").forEach(function (f) { f.addEventListener("submit", function (e) { e.preventDefault(); }); });
+
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  /* Docs shell only. Components come from Lorekit. */
+  .doc { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+  .doc-skip { position: absolute; left: 12px; top: -60px; z-index: 10; }
+  .doc-skip:focus { top: 12px; }
+
+  .doc-side {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    display: flex; flex-direction: column; gap: var(--lk-space-6);
+    padding: var(--lk-space-8) var(--lk-space-5);
+    background: var(--lk-page);
+  }
+  .doc-side__top { display: flex; align-items: center; justify-content: space-between; }
+  .doc-brand { display: inline-flex; align-items: center; gap: var(--lk-space-2); color: var(--lk-ink); font-weight: var(--lk-weight-strong); text-decoration: none; }
+  .doc-brand__mark { width: 20px; height: 20px; border-radius: 6px; background: var(--lk-ink); display: grid; place-items: center; }
+  .doc-brand__mark::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lk-accent); }
+  .doc-menu { display: none; }
+
+  .doc-nav { display: grid; gap: var(--lk-space-5); }
+  .doc-nav__label { color: var(--lk-muted); font-size: var(--lk-size-caption); margin-bottom: var(--lk-space-1); padding-left: var(--lk-space-3); }
+  .doc-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .doc-nav a {
+    display: block; padding: 6px var(--lk-space-3); border-radius: var(--lk-radius-pill);
+    color: var(--lk-muted); text-decoration: none;
+    transition: color var(--lk-duration-color), background-color var(--lk-duration-press);
+  }
+  .doc-nav a:hover { color: var(--lk-ink); }
+  .doc-nav a[aria-current="page"] { color: var(--lk-ink); background: var(--lk-tile); }
+  .doc-theme { display: flex; gap: var(--lk-space-1); margin-top: auto; }
+  .doc-theme .lk-button[aria-pressed="true"] { background: var(--lk-button); color: var(--lk-on-button); }
+
+  .doc-main { padding: var(--lk-space-16) var(--lk-gutter) var(--lk-space-24); min-width: 0; }
+  .doc-article { max-width: 44rem; margin: 0 auto; }
+  .doc-article > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lk-space-4); margin-top: var(--lk-space-12); }
+  .doc-article h2 { font-weight: var(--lk-weight-strong); }
+  .doc-article h3 { font-weight: var(--lk-weight-strong); margin-top: var(--lk-space-2); }
+
+  /* Example: live preview over its code */
+  .doc-example { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; border-radius: var(--lk-radius-card); overflow: hidden; box-shadow: inset 0 0 0 1px var(--lk-tile); }
+  .doc-example__preview { padding: var(--lk-space-8) var(--lk-space-6); background: var(--lk-page); display: flex; flex-wrap: wrap; align-items: center; gap: var(--lk-space-3); min-width: 0; }
+  .doc-example__preview--stack { display: grid; justify-items: stretch; }
+  .doc-example__preview--tile { background: var(--lk-tile); --lk-field-bg: var(--lk-inset); --lk-field-hover: var(--lk-inset); }
+  .doc-code { position: relative; background: var(--lk-tile); }
+  .doc-code pre { margin: 0; padding: var(--lk-space-4) 88px var(--lk-space-4) var(--lk-space-5); overflow-x: auto; font-size: var(--lk-size-caption); line-height: 1.7; color: var(--lk-ink); }
+  .doc-code code { font-size: var(--lk-size-caption); }
+  .doc-code pre:focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: -4px; border-radius: var(--lk-radius-row); }
+  .doc-code .lk-button { position: absolute; top: var(--lk-space-2); right: var(--lk-space-2); }
+  .doc-code--standalone { border-radius: var(--lk-radius-row); }
+
+  /* Do and don't */
+  .doc-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--lk-space-2); }
+  .doc-dos .lk-card { align-content: start; }
+  .doc-dos ul { margin: 0; padding-left: 1.1em; color: var(--lk-muted); line-height: var(--lk-leading-copy); display: grid; gap: var(--lk-space-1); }
+  .doc-do { color: var(--lk-success-text); }
+  .doc-dont { color: var(--lk-danger-text); }
+
+  /* Class reference */
+  .doc-classes code { color: var(--lk-ink); }
+  .doc-classes .lk-list__label { width: 12rem; overflow-wrap: anywhere; }
+
+  @media (max-width: 860px) {
+    .doc { grid-template-columns: minmax(0, 1fr); }
+    .doc-side { position: sticky; z-index: 5; height: auto; padding: var(--lk-space-4) var(--lk-gutter); gap: 0; box-shadow: 0 1px 0 var(--lk-tile); }
+    .doc-menu { display: inline-grid; }
+    .doc-nav, .doc-theme { display: none; }
+    .doc-side.is-open { height: 100vh; overflow-y: auto; gap: var(--lk-space-6); }
+    .doc-side.is-open .doc-nav { display: grid; margin-top: var(--lk-space-4); }
+    .doc-side.is-open .doc-theme { display: flex; margin-top: 0; }
+    .doc-main { padding-top: var(--lk-space-8); }
+    .doc-example__preview { padding: var(--lk-space-6) var(--lk-space-4); }
+  }
+</style>

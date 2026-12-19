@@ -1,8 +1,9 @@
 /*
- * Lorekit tokens v0.2.0
+ * Lorekit tokens v0.3.0
  * A quiet system: one text size, hierarchy from grey level and weight,
  * grey tile surfaces instead of borders, pill controls, one shared easing.
- * Light first. Dark values are drafted under [data-lk-theme="dark"].
+ * Themes: light by default; data-lk-theme="dark" forces dark;
+ * data-lk-theme="auto" follows the visitor's system setting.
  */
 
 :root {
@@ -15,6 +16,7 @@
   --lk-muted: #6e6e6e;             /* supporting text. 5.1:1 on page, 4.7:1 on tile */
   --lk-faint: #a3a3a3;             /* captions, marks, disabled. 2.5:1, never body text */
   --lk-rule: #d4d4d4;              /* link underlines, rare hairlines */
+  --lk-line-strong: #86868b;       /* checkbox and radio outlines, switch track off. 3.6:1 on page, 3.3:1 on tile */
 
   /* ---------- Controls ---------- */
   --lk-button: #111111;            /* primary pill */
@@ -24,6 +26,9 @@
   --lk-quiet: rgb(0 0 0 / 0.06);   /* secondary pill */
   --lk-quiet-hover: rgb(0 0 0 / 0.09);
   --lk-float: rgb(255 255 255 / 0.86); /* small pill floating on media or tiles */
+  --lk-on-accent: #ffffff;         /* text on --lk-accent-solid */
+  --lk-thumb: #ffffff;             /* switch thumb when off */
+  --lk-disabled: 0.45;             /* opacity of disabled controls */
 
   /* ---------- Accent (one warm coral, used rarely) ---------- */
   --lk-accent: #f25c45;            /* icons, dots, small marks. 3.3:1, graphics only */
@@ -46,8 +51,9 @@
 
   /* ---------- Status ---------- */
   --lk-live: #22c55e;              /* the small live dot */
-  --lk-success-text: #15803d;
-  --lk-danger-text: #b42318;
+  --lk-success-text: #15803d;      /* 4.6:1 on tile */
+  --lk-danger: #d92d20;            /* error outlines and marks. 4.4:1 on tile */
+  --lk-danger-text: #b42318;       /* error text. 6:1 on tile */
 
   /* ---------- Type: one size, one font file ----------
    * Load ONLY Inter Medium (500). Titles at 600 are thickened by the browser
@@ -135,7 +141,8 @@
   }
 }
 
-/* Dark: drafted, not yet reviewed. Opt in with data-lk-theme="dark". */
+/* Dark theme. data-lk-theme="dark" forces it; data-lk-theme="auto" follows the system.
+ * Keep these two blocks identical. */
 [data-lk-theme="dark"] {
   --lk-page: #0b0b0c;
   --lk-tile: #19191b;
@@ -145,6 +152,7 @@
   --lk-muted: #a1a1a6;
   --lk-faint: #6b6b70;
   --lk-rule: #3a3a3e;
+  --lk-line-strong: #6e6e73;
   --lk-button: #f5f5f5;
   --lk-button-hover: #ffffff;
   --lk-button-chip: #dcdcdc;
@@ -156,7 +164,12 @@
   --lk-accent-solid: #ff7a63;
   --lk-accent-text: #ff9a86;
   --lk-accent-soft: rgb(255 122 99 / 0.14);
+  --lk-on-accent: #0b0b0c;
+  --lk-success-text: #4ade80;
+  --lk-danger: #ff6b5e;
+  --lk-danger-text: #ff8a80;
   --lk-shadow-float: 0 1px 3px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --lk-shadow-overlay: 0 12px 40px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
   --lk-tint-coral: #ff7a63;
   --lk-tint-amber: #fbbf24;
   --lk-tint-lime: #a3e635;
@@ -167,4 +180,45 @@
   --lk-tint-pink: #f472b6;
   --lk-tint-fill: 0.3;
   color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-lk-theme="auto"] {
+    --lk-page: #0b0b0c;
+    --lk-tile: #19191b;
+    --lk-tile-hover: #222225;
+    --lk-inset: #0f0f10;
+    --lk-ink: #f5f5f5;
+    --lk-muted: #a1a1a6;
+    --lk-faint: #6b6b70;
+    --lk-rule: #3a3a3e;
+    --lk-line-strong: #6e6e73;
+    --lk-button: #f5f5f5;
+    --lk-button-hover: #ffffff;
+    --lk-button-chip: #dcdcdc;
+    --lk-on-button: #0b0b0c;
+    --lk-quiet: rgb(255 255 255 / 0.08);
+    --lk-quiet-hover: rgb(255 255 255 / 0.12);
+    --lk-float: rgb(30 30 32 / 0.86);
+    --lk-accent: #ff7a63;
+    --lk-accent-solid: #ff7a63;
+    --lk-accent-text: #ff9a86;
+    --lk-accent-soft: rgb(255 122 99 / 0.14);
+    --lk-on-accent: #0b0b0c;
+    --lk-success-text: #4ade80;
+    --lk-danger: #ff6b5e;
+    --lk-danger-text: #ff8a80;
+    --lk-shadow-float: 0 1px 3px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
+    --lk-shadow-overlay: 0 12px 40px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
+    --lk-tint-coral: #ff7a63;
+    --lk-tint-amber: #fbbf24;
+    --lk-tint-lime: #a3e635;
+    --lk-tint-teal: #2dd4bf;
+    --lk-tint-sky: #38bdf8;
+    --lk-tint-indigo: #818cf8;
+    --lk-tint-violet: #a78bfa;
+    --lk-tint-pink: #f472b6;
+    --lk-tint-fill: 0.3;
+    color-scheme: dark;
+  }
 }

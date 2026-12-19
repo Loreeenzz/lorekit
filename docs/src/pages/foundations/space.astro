@@ -1,0 +1,34 @@
+---
+import Docs from "../../layouts/Docs.astro";
+const steps = [["1", 4, "Tile gaps"], ["2", 8, "Between cards, inside buttons"], ["3", 12, "Inside controls, between rows"], ["4", 16, "Inside rows, phone gutter"], ["5", 20, "Card padding"], ["6", 24, "Between blocks"], ["8", 32, ""], ["12", 48, ""], ["16", 64, "Page top"], ["24", 96, "Between sections"]];
+const widths = [["--lk-column", "576px", "The page column"], ["--lk-copy", "512px", "Paragraphs"], ["lk-container--content", "768px", "Column with side detail"], ["--lk-wide", "1280px", "Rare full-width strips"], ["--lk-gutter", "16px", "Minimum side padding"]];
+---
+<Docs title="Space and layout" lead="<b>A 4px scale and one narrow column.</b> Most pages are a 576px column with 96px between sections.">
+  <section aria-labelledby="scale">
+    <div class="lk-section-head"><h2 id="scale">Space scale</h2><span>--lk-space-*</span></div>
+    <div class="lk-card">
+      <ul class="lk-list">
+        {steps.map(([n, px, use]) => (
+          <li class="lk-list__row"><span class="lk-list__label"><code>space-{n}</code></span><span class="bar" style={`width: ${px}px`}></span><span class="lk-list__end lk-caption">{px}px {use && `· ${use}`}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section aria-labelledby="widths">
+    <div class="lk-section-head"><h2 id="widths">Widths</h2></div>
+    <div class="lk-card">
+      <ul class="lk-list">
+        {widths.map(([t, v, use]) => (
+          <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label"><code>{t}</code></span><span class="lk-list__value">{v}</span><span class="lk-list__end">{use}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section aria-labelledby="rhythm">
+    <div class="lk-section-head"><h2 id="rhythm">Rhythm</h2></div>
+    <p class="lk-copy"><b>Space shows what belongs together.</b> 8px between cards in a grid, 16px from a section label to its content, 24px between blocks inside a section, 96px between sections. See <a class="lk-link" href="../../components/layout/">Layout</a> for the helpers.</p>
+  </section>
+</Docs>
+<style>
+  .bar { height: 10px; border-radius: var(--lk-radius-pill); background: var(--lk-accent-soft); box-shadow: inset 0 0 0 1px var(--lk-accent); flex: none; }
+</style>

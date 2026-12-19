@@ -1,0 +1,65 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Example from "../../components/Example.astro";
+import DoDont from "../../components/DoDont.astro";
+---
+<Docs title="Forms" lead="<b>One column, labels on top, one main button.</b> Group fields in a card, say what's optional, and explain errors in plain words.">
+  <section aria-labelledby="example">
+    <div class="lk-section-head"><h2 id="example">A complete form</h2></div>
+    <Example stack code={`
+      <form class="lk-card lk-stack lk-stack--loose" novalidate>
+        <div class="lk-stack">
+          <p class="lk-card__title">New skill</p>
+          <div class="lk-field">
+            <label class="lk-label" for="f-name">Name</label>
+            <input class="lk-input" id="f-name" type="text" value="My Skill" aria-invalid="true" aria-describedby="f-name-err">
+            <p class="lk-error" id="f-name-err">Use lowercase letters and dashes, like my-skill.</p>
+          </div>
+          <div class="lk-field">
+            <label class="lk-label" for="f-desc">Description</label>
+            <textarea class="lk-textarea" id="f-desc" aria-describedby="f-desc-help"></textarea>
+            <p class="lk-help" id="f-desc-help">One or two sentences. Shown on the skill's page.</p>
+          </div>
+          <div class="lk-field">
+            <label class="lk-label" for="f-cat">Category</label>
+            <span class="lk-select">
+              <select class="lk-select__control" id="f-cat"><option>Writing</option><option>Setup</option><option>Review</option></select>
+            </span>
+          </div>
+          <div class="lk-field">
+            <label class="lk-label" for="f-repo">Repository <span class="lk-label__hint">Optional</span></label>
+            <input class="lk-input" id="f-repo" type="url" placeholder="https://github.com/…">
+          </div>
+          <label class="lk-check"><input class="lk-check__input" type="checkbox" checked> Publish to the showcase</label>
+        </div>
+        <div class="lk-cluster">
+          <button class="lk-button" type="submit">Create skill</button>
+          <button class="lk-button lk-button--quiet" type="button">Cancel</button>
+        </div>
+      </form>`} />
+  </section>
+  <section aria-labelledby="saving">
+    <div class="lk-section-head"><h2 id="saving">While saving</h2></div>
+    <Example code={`
+      <button class="lk-button" type="submit" aria-busy="true">Creating skill</button>
+      <button class="lk-button lk-button--quiet" type="button" disabled>Cancel</button>`} />
+    <p class="lk-copy"><b>Keep the label, add the ring.</b> Change the words to say what is happening, and disable the other actions until it finishes.</p>
+  </section>
+  <section aria-labelledby="layout">
+    <div class="lk-section-head"><h2 id="layout">Layout</h2></div>
+    <div class="lk-card">
+      <ul class="lk-list">
+        <li class="lk-list__row"><span class="lk-list__value"><b>One column.</b> <span class="lk-muted">Fields side by side only for pairs like first and last name.</span></span></li>
+        <li class="lk-list__row"><span class="lk-list__value"><b>Labels on top.</b> <span class="lk-muted">16px between fields, 24px before the buttons.</span></span></li>
+        <li class="lk-list__row"><span class="lk-list__value"><b>Main button first.</b> <span class="lk-muted">Black, labelled with what happens. Cancel is quiet.</span></span></li>
+        <li class="lk-list__row"><span class="lk-list__value"><b>Errors after leaving a field</b> <span class="lk-muted">or on submit, never while typing. Move focus to the first error on submit.</span></span></li>
+      </ul>
+    </div>
+  </section>
+  <section aria-labelledby="rules">
+    <div class="lk-section-head"><h2 id="rules">Rules</h2></div>
+    <DoDont
+      dos={["Connect help and error text with aria-describedby.", "Say how to fix it: Use lowercase letters and dashes.", "Keep the person's input when something fails."]}
+      donts={["Use red for anything but errors.", "Write errors like Invalid input.", "Clear the form after an error."]} />
+  </section>
+</Docs>

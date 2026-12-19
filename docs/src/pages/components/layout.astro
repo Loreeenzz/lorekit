@@ -1,0 +1,64 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Example from "../../components/Example.astro";
+import Classes from "../../components/Classes.astro";
+---
+<Docs title="Layout" lead="<b>Four helpers do most layout.</b> Container for width, stack for vertical rhythm, cluster for rows, grid for cards and tiles.">
+  <section aria-labelledby="stack">
+    <div class="lk-section-head"><h2 id="stack">Stack</h2><span>vertical</span></div>
+    <Example stack code={`
+      <div class="lk-stack">
+        <div class="demo">16px apart by default</div>
+        <div class="demo">Set --lk-gap or use a modifier</div>
+      </div>
+      <div class="lk-stack lk-stack--tight">
+        <div class="demo">--tight is 8px</div>
+        <div class="demo">--snug 12px, --loose 24px, --section 96px</div>
+      </div>`} />
+  </section>
+  <section aria-labelledby="cluster">
+    <div class="lk-section-head"><h2 id="cluster">Cluster</h2><span>wrapping row</span></div>
+    <Example code={`
+      <div class="lk-cluster">
+        <button class="lk-button" type="button">Save</button>
+        <button class="lk-button lk-button--quiet" type="button">Cancel</button>
+        <a class="lk-link lk-link--quiet" href="#cluster">Learn more</a>
+      </div>`} />
+  </section>
+  <section aria-labelledby="grid">
+    <div class="lk-section-head"><h2 id="grid">Grid</h2><span>responsive</span></div>
+    <Example stack code={`
+      <div class="lk-grid lk-grid--3">
+        <div class="demo">Columns appear</div>
+        <div class="demo">when each can be</div>
+        <div class="demo">160px or wider</div>
+      </div>
+      <div class="lk-grid lk-grid--tiles">
+        <span class="lk-tile lk-tint lk-tint--coral"><i data-lucide="heart"></i></span>
+        <span class="lk-tile lk-tint lk-tint--teal"><i data-lucide="leaf"></i></span>
+        <span class="lk-tile lk-tint lk-tint--violet"><i data-lucide="sparkles"></i></span>
+      </div>`} />
+  </section>
+  <section aria-labelledby="container">
+    <div class="lk-section-head"><h2 id="container">Container and section head</h2></div>
+    <Example stack code={`
+      <div class="lk-container lk-stack">
+        <div class="lk-section-head"><h2>Skills</h2><span>5</span></div>
+        <p class="lk-copy"><b>A 576px column with 16px sides.</b> Use --content for 768px or --wide for 1280px.</p>
+      </div>`} />
+  </section>
+  <section aria-labelledby="classes">
+    <div class="lk-section-head"><h2 id="classes">Classes</h2></div>
+    <Classes rows={[
+      ["lk-container", "576px column, centered; --content 768px, --wide 1280px"],
+      ["lk-stack", "Column with a gap; --tight, --snug, --loose, --section"],
+      ["lk-cluster", "Wrapping row; --tight, --loose, --between"],
+      ["lk-grid", "Auto columns; --2 (240px), --3 (160px), --tiles (44px)"],
+      ["lk-section-head", "15px/600 label with a faint hint on the right"],
+      ["--lk-gap, --lk-grid-min", "Set your own gap or column width"],
+    ]} />
+  </section>
+</Docs>
+<style is:global>
+  .demo { background: var(--lk-tile); border-radius: var(--lk-radius-inset); padding: var(--lk-space-3) var(--lk-space-4); color: var(--lk-muted); }
+</style>

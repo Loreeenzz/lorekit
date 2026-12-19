@@ -1,3 +1,11 @@
 .DS_Store
 node_modules/
 *.log
+docs/dist/
+docs/.astro/
+test-results/
+playwright-report/
+tests/smoke/node_modules/
+tests/smoke/dist/
+tests/smoke/*.tgz
+*.tgz

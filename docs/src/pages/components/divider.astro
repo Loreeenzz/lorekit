@@ -1,0 +1,20 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Example from "../../components/Example.astro";
+import Classes from "../../components/Classes.astro";
+---
+<Docs title="Divider" lead="<b>Rarely needed.</b> Space and tiles separate things in Lorekit. Use a divider only where neither fits, like between a form and its fine print.">
+  <section aria-labelledby="basic">
+    <div class="lk-section-head"><h2 id="basic">Divider</h2></div>
+    <Example stack code={`
+      <p class="lk-muted">Above</p>
+      <hr class="lk-divider">
+      <p class="lk-muted">Below</p>
+      <div class="lk-divider lk-divider--label" role="separator">or</div>
+      <button class="lk-button lk-button--quiet lk-button--block" type="button">Continue with GitHub</button>`} />
+  </section>
+  <section aria-labelledby="classes">
+    <div class="lk-section-head"><h2 id="classes">Classes</h2></div>
+    <Classes rows={[["lk-divider", "1px rule at 60%"], ["--space", "24px above and below"], ["--label", "A short word in the middle"]]} />
+  </section>
+</Docs>
