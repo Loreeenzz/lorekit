@@ -31,6 +31,19 @@
   --lk-accent-text: #c23a25;       /* coral words. 5.4:1 on page, 4.9:1 on tile */
   --lk-accent-soft: #fff1ee;       /* coral tile */
 
+  /* ---------- Icon tints (icons and illustration ONLY, never text or UI state) ----------
+   * Each is at least 3:1 on --lk-tile. Icons use the tint for the stroke
+   * and the same tint at --lk-tint-fill opacity for a soft filled body. */
+  --lk-tint-coral: #e8503a;
+  --lk-tint-amber: #c76e00;
+  --lk-tint-lime: #5f9a0c;
+  --lk-tint-teal: #0d9488;
+  --lk-tint-sky: #0284c7;
+  --lk-tint-indigo: #5b5bd6;
+  --lk-tint-violet: #8b5cf6;
+  --lk-tint-pink: #db2777;
+  --lk-tint-fill: 0.3;
+
   /* ---------- Status ---------- */
   --lk-live: #22c55e;              /* the small live dot */
   --lk-success-text: #15803d;
@@ -140,5 +153,14 @@
   --lk-accent-text: #ff9a86;
   --lk-accent-soft: rgb(255 122 99 / 0.14);
   --lk-shadow-float: 0 1px 3px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --lk-tint-coral: #ff7a63;
+  --lk-tint-amber: #fbbf24;
+  --lk-tint-lime: #a3e635;
+  --lk-tint-teal: #2dd4bf;
+  --lk-tint-sky: #38bdf8;
+  --lk-tint-indigo: #818cf8;
+  --lk-tint-violet: #a78bfa;
+  --lk-tint-pink: #f472b6;
+  --lk-tint-fill: 0.3;
   color-scheme: dark;
 }

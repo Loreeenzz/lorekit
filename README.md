@@ -36,7 +36,7 @@ body {
 @import "@loreeenzz/lorekit/tailwind/theme.css";
 ```
 
-Classes then include `bg-tile`, `text-muted`, `text-faint`, `bg-button`, `bg-quiet`, `rounded-card`, `rounded-pill`, `ease-lk` and `max-w-column`.
+Classes then include `bg-tile`, `text-muted`, `text-faint`, `bg-button`, `bg-quiet`, `rounded-card`, `rounded-pill`, `ease-lk`, `max-w-column` and icon colors such as `text-tint-teal`.
 
 ### Tailwind CSS v3
 

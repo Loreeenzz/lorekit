@@ -10,7 +10,8 @@ All values live in [`tokens.css`](tokens.css). Always use the tokens, never raw 
 2. **Grey does the work.** Key words in ink, the rest of the sentence in muted, captions in faint. Titles are only heavier (600).
 3. **Tiles, not borders.** Things are grouped on a light grey tile. Lists inside a tile are white rows. No borders, almost no shadows.
 4. **Pills for actions.** Black for the main action, a quiet grey pill for the next one.
-5. **One curve.** Every transition uses the same easing. Colors change fast; presses scale slightly.
+5. **Color lives in the icons.** Icons get a set of soft tints; the interface itself stays neutral plus coral.
+6. **One curve.** Every transition uses the same easing. Colors change fast; presses scale slightly.
 
 ## Color
 
@@ -74,8 +75,23 @@ Depth: `--lk-shadow-float` only for a small white pill floating on media. `--lk-
 
 ## Icons
 
-- Lucide line icons, 20px, stroke 1.75, ink on a grey tile.
-- A few tiles per wall use coral: `--lk-accent` icon on `--lk-accent-soft`.
+- Lucide line icons, 20px, stroke 1.75, on a grey tile (tiles stay grey, never colored).
+- Icons carry the color: one of the eight tints for the stroke, and the same tint at `--lk-tint-fill` (30%) as a soft filled body, which gives a friendly two-tone look.
+
+| Token | Light | Dark |
+|---|---|---|
+| `--lk-tint-coral` | `#e8503a` | `#ff7a63` |
+| `--lk-tint-amber` | `#c76e00` | `#fbbf24` |
+| `--lk-tint-lime` | `#5f9a0c` | `#a3e635` |
+| `--lk-tint-teal` | `#0d9488` | `#2dd4bf` |
+| `--lk-tint-sky` | `#0284c7` | `#38bdf8` |
+| `--lk-tint-indigo` | `#5b5bd6` | `#818cf8` |
+| `--lk-tint-violet` | `#8b5cf6` | `#a78bfa` |
+| `--lk-tint-pink` | `#db2777` | `#f472b6` |
+
+- Every tint is at least 3:1 on `--lk-tile`.
+- Tints are for icons and illustration only. Never for text, buttons, links, borders or states such as selected or error. The interface stays neutral plus coral.
+- In a wall or grid, mix the tints so neighbours differ. A single icon in a card or row picks one tint and keeps it everywhere that thing appears (a skill keeps its color).
 - Hover: tile darkens to `--lk-tile-hover`, icon tilts slightly. Click: a small pop.
 - Never copy another brand's icons or artwork.
 

@@ -27,6 +27,14 @@
   --color-accent-text: var(--lk-accent-text);
   --color-accent-soft: var(--lk-accent-soft);
   --color-live: var(--lk-live);
+  --color-tint-coral: var(--lk-tint-coral);
+  --color-tint-amber: var(--lk-tint-amber);
+  --color-tint-lime: var(--lk-tint-lime);
+  --color-tint-teal: var(--lk-tint-teal);
+  --color-tint-sky: var(--lk-tint-sky);
+  --color-tint-indigo: var(--lk-tint-indigo);
+  --color-tint-violet: var(--lk-tint-violet);
+  --color-tint-pink: var(--lk-tint-pink);
 
   --font-sans: var(--lk-font);
   --font-mono: var(--lk-font-mono);

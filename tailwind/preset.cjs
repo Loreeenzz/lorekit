@@ -22,6 +22,16 @@ module.exports = {
         float: v("float"),
         accent: { DEFAULT: v("accent"), solid: v("accent-solid"), text: v("accent-text"), soft: v("accent-soft") },
         live: v("live"),
+        tint: {
+          coral: v("tint-coral"),
+          amber: v("tint-amber"),
+          lime: v("tint-lime"),
+          teal: v("tint-teal"),
+          sky: v("tint-sky"),
+          indigo: v("tint-indigo"),
+          violet: v("tint-violet"),
+          pink: v("tint-pink"),
+        },
       },
       fontFamily: { sans: v("font"), mono: v("font-mono") },
       fontSize: {

@@ -50,9 +50,10 @@
   .wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--lk-space-1); margin-top: var(--lk-space-6); padding: 0; list-style: none; }
   .tile { width: 100%; aspect-ratio: 1; border: 0; padding: 0; border-radius: var(--lk-radius-tile); background: var(--lk-tile); color: var(--lk-ink); display: grid; place-items: center; cursor: pointer; transition: background-color var(--lk-duration-press), transform var(--lk-duration-press) var(--lk-ease); }
   .tile svg { width: 20px; height: 20px; stroke-width: 1.75; transition: transform var(--lk-duration-lift) var(--lk-ease); }
-  .tile--coral { background: var(--lk-accent-soft); color: var(--lk-accent); }
+  /* Two-tone icon: tint stroke plus a soft fill of the same tint */
+  .tinted { color: var(--t, var(--lk-ink)); }
+  .tinted svg { fill: currentColor; fill-opacity: var(--lk-tint-fill); }
   .tile:hover { background: var(--lk-tile-hover); }
-  .tile--coral:hover { background: var(--lk-accent-soft); }
   .tile:hover svg { transform: rotate(-10deg) scale(1.1); }
   .tile:active { transform: scale(var(--lk-press)); }
   .tile.is-pop svg { animation: pop 420ms var(--lk-ease); }
@@ -103,7 +104,7 @@
   .card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--lk-space-3); }
   .card__who { display: grid; }
   .card__who span { color: var(--lk-muted); }
-  .avatar { width: var(--lk-icon-tile); height: var(--lk-icon-tile); border-radius: var(--lk-radius-avatar); background: var(--lk-inset); display: grid; place-items: center; color: var(--lk-accent); flex: none; }
+  .avatar { width: var(--lk-icon-tile); height: var(--lk-icon-tile); border-radius: var(--lk-radius-avatar); background: var(--lk-inset); display: grid; place-items: center; flex: none; }
   .avatar svg { width: 20px; height: 20px; }
   a.card { color: inherit; text-decoration: none; transition: background-color var(--lk-duration-press); }
   a.card:hover { background: var(--lk-tile-hover); }
@@ -115,6 +116,10 @@
   .swatch__name { font-weight: var(--lk-weight-strong); }
   .swatch__meta { display: grid; gap: 2px; font-size: var(--lk-size-caption); color: var(--lk-muted); line-height: 1.45; }
   .swatch__meta .mono { font-size: var(--lk-size-caption); color: var(--lk-faint); overflow-wrap: anywhere; }
+
+  .tints { display: grid; grid-template-columns: repeat(8, 1fr); gap: var(--lk-space-2); padding: 0; list-style: none; }
+  .tint { display: grid; justify-items: center; gap: var(--lk-space-2); color: var(--lk-muted); font-size: var(--lk-size-caption); }
+  .tint .tile { cursor: default; width: var(--lk-icon-tile); }
 
   /* Inset rows (white rows on a tile) */
   .insets { display: grid; gap: var(--lk-space-2); }
@@ -170,6 +175,7 @@
     .inset { flex-direction: column; align-items: flex-start; gap: 2px; }
     .inset > span:first-child { width: auto; }
     .field { flex-direction: column; }
+    .tints { grid-template-columns: repeat(4, 1fr); }
     .field .capsule { justify-content: center; }
   }
 </style>
@@ -189,7 +195,7 @@
     <ul class="wall" id="wall" aria-label="Icon tiles. Click one to see it pop."></ul>
 
     <div class="copy">
-      <p><b>Make every page feel calm.</b> One text size, grey tiles instead of borders, pill buttons and a single coral accent. <a class="link" href="../DESIGN.md">Read the rules</a>.</p>
+      <p><b>Make every page feel calm.</b> One text size, grey tiles instead of borders, pill buttons, and color that lives in the icons. <a class="link" href="../DESIGN.md">Read the rules</a>.</p>
       <p><b>Hierarchy comes from grey, not size.</b> Key words are ink, the rest is muted, captions are faint. Titles only get a little heavier.</p>
       <p>Install it from GitHub in one line and use the same tokens in plain CSS, Astro or Tailwind.</p>
     </div>
@@ -202,9 +208,11 @@
     <p class="live"><span class="dot" aria-hidden="true"></span><span><b>Light theme</b> designed · dark drafted</span></p>
 
     <section id="palette" aria-labelledby="palette-h">
-      <div class="label"><h2 id="palette-h">Palette</h2><span>8 neutrals, 1 accent</span></div>
-      <p class="lead"><b>Most pages need only the neutrals.</b> Coral appears a few times per screen, on an icon, a dot or one button.</p>
+      <div class="label"><h2 id="palette-h">Palette</h2><span>neutrals, coral, icon tints</span></div>
+      <p class="lead"><b>The interface needs only the neutrals.</b> Coral appears a few times per screen, on a dot, a word or one button.</p>
       <ul class="swatches" id="swatches"></ul>
+      <p class="lead" style="margin-top: var(--lk-space-6)"><b>Color lives in the icons.</b> Eight soft tints, a tinted stroke over a 30% fill. Never used for text or buttons.</p>
+      <ul class="tints" id="tints" aria-label="Icon tints"></ul>
     </section>
 
     <section aria-labelledby="type-h">
@@ -235,11 +243,11 @@
       </div>
       <div class="cards" style="margin-top: var(--lk-space-2)">
         <a class="card" href="#install">
-          <div class="card__head"><div class="card__who"><h3>git-commit-message</h3><span>Writing</span></div><span class="avatar" aria-hidden="true"><i data-lucide="git-commit-horizontal"></i></span></div>
+          <div class="card__head"><div class="card__who"><h3>git-commit-message</h3><span>Writing</span></div><span class="avatar tinted" style="--t: var(--lk-tint-teal)" aria-hidden="true"><i data-lucide="git-commit-horizontal"></i></span></div>
           <p>Turns your changes into one clear commit message without staging anything.</p>
         </a>
         <a class="card" href="#install">
-          <div class="card__head"><div class="card__who"><h3>project-bootstrap</h3><span>Setup</span></div><span class="avatar" aria-hidden="true"><i data-lucide="folder-plus"></i></span></div>
+          <div class="card__head"><div class="card__who"><h3>project-bootstrap</h3><span>Setup</span></div><span class="avatar tinted" style="--t: var(--lk-tint-violet)" aria-hidden="true"><i data-lucide="folder-plus"></i></span></div>
           <p>Sets up a new folder with working rules and a decision log.</p>
         </a>
       </div>
@@ -317,10 +325,15 @@
   var ICONS = ["heart","bell","camera","house","rocket","square-check","message-square","umbrella","key","gift","music","folder",
     "upload","clock","leaf","paperclip","sparkles","star","mail","globe","send","trophy","moon","feather",
     "puzzle","pin","calculator","smartphone","palette","terminal","book-open","git-branch","copy","command","layers","wand-sparkles"];
-  var CORAL = { 0: 1, 16: 1, 21: 1, 31: 1 };
+  var TINTS = ["coral", "amber", "lime", "teal", "sky", "indigo", "violet", "pink"];
+  // Step by 5 through 8 tints: every neighbour, across and down, gets a different color.
   document.getElementById("wall").innerHTML = ICONS.map(function (name, i) {
     var label = name.replace(/-/g, " ");
-    return '<li><button class="tile' + (CORAL[i] ? " tile--coral" : "") + '" type="button" aria-label="' + label + '"><i data-lucide="' + name + '"></i></button></li>';
+    return '<li><button class="tile tinted" style="--t: var(--lk-tint-' + TINTS[(i * 5) % 8] + ')" type="button" aria-label="' + label + '"><i data-lucide="' + name + '"></i></button></li>';
+  }).join("");
+  document.getElementById("tints").innerHTML = TINTS.map(function (t, i) {
+    var icon = ["heart", "sun", "leaf", "droplet", "cloud", "gem", "sparkles", "flower-2"][i];
+    return '<li class="tint"><span class="tile tinted" style="--t: var(--lk-tint-' + t + ')"><i data-lucide="' + icon + '"></i></span><span>' + t + '</span></li>';
   }).join("");
 
   var SHAPES = [["tile", "22%"], ["card", "22px"], ["row", "18px"], ["inset", "14px"], ["avatar", "12px"], ["pill", "999px"]];
