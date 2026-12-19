@@ -4,340 +4,361 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lorekit specimen</title>
-<meta name="description" content="Foundations of the Lorekit design system: color, type, space, radius, shadow and motion tokens.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23121212'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23f25c45'/%3E%3C/svg%3E">
+<meta name="description" content="The Lorekit design system: one text size, grey tile surfaces, pill controls and one coral accent.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230a0a0a'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23f25c45'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../tokens.css">
 <style>
-  /* Specimen layout. Every value below comes from tokens.css. */
+  /* Specimen styles. Every value comes from tokens.css. */
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--lk-bg);
-    color: var(--lk-text-muted);
-    font-family: var(--lk-font-sans);
-    font-size: var(--lk-text-base);
-    line-height: var(--lk-leading-normal);
+    background: var(--lk-page);
+    color: var(--lk-ink);
+    font-family: var(--lk-font);
+    font-size: var(--lk-size);
+    font-weight: var(--lk-weight);
+    line-height: var(--lk-leading-ui);
+    letter-spacing: var(--lk-tracking);
     -webkit-font-smoothing: antialiased;
-    transition: background-color var(--lk-duration-base) var(--lk-ease-out), color var(--lk-duration-base) var(--lk-ease-out);
   }
-  a { color: var(--lk-text); text-decoration: underline; text-decoration-color: var(--lk-border-strong); text-underline-offset: 3px; transition: text-decoration-color var(--lk-duration-fast) var(--lk-ease-out); }
-  a:hover { text-decoration-color: currentColor; }
-  :focus-visible { outline: 2px solid var(--lk-focus-ring); outline-offset: 2px; border-radius: var(--lk-radius-xs); }
-  strong, b { color: var(--lk-text); font-weight: var(--lk-weight-medium); }
-  code, .mono { font-family: var(--lk-font-mono); font-size: var(--lk-text-sm); }
+  h1, h2, h3, p, ul, figure { margin: 0; }
+  h1, h2, h3 { font-size: var(--lk-size); font-weight: var(--lk-weight-strong); }
+  button, input { font: inherit; letter-spacing: inherit; color: inherit; }
+  code, .mono { font-family: var(--lk-font-mono); font-size: var(--lk-size); letter-spacing: 0; }
+  :where(a, button, input, summary):focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); border-radius: 6px; }
 
-  .column { width: 100%; max-width: calc(var(--lk-measure) + 2 * var(--lk-gutter)); margin: 0 auto; padding: 0 var(--lk-gutter); }
-  .column--wide { max-width: calc(var(--lk-content) + 2 * var(--lk-gutter)); }
+  .page { width: 100%; max-width: calc(var(--lk-column) + 2 * var(--lk-gutter)); margin: 0 auto; padding: var(--lk-space-16) var(--lk-gutter) var(--lk-space-16); }
+
+  /* Links: ink words with a rule underline that darkens on hover */
+  .link { color: var(--lk-ink); text-decoration: underline; text-decoration-color: var(--lk-rule); text-underline-offset: 2px; transition: text-decoration-color var(--lk-duration-color); }
+  .link:hover { text-decoration-color: var(--lk-ink); }
 
   /* Header */
-  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--lk-space-4); padding-top: var(--lk-space-16); }
-  .brand { display: inline-flex; align-items: center; gap: var(--lk-space-2); color: var(--lk-text); font-weight: var(--lk-weight-semibold); text-decoration: none; }
-  .brand__mark { width: 24px; height: 24px; border-radius: var(--lk-radius-xs); background: var(--lk-ink); display: grid; place-items: center; }
-  .brand__mark span { width: 8px; height: 8px; border-radius: var(--lk-radius-pill); background: var(--lk-accent); }
-  .nav { display: flex; align-items: center; gap: var(--lk-space-5); font-size: var(--lk-text-base); }
-  .nav a { color: var(--lk-text-subtle); text-decoration: none; }
-  .nav a:hover { color: var(--lk-text); }
-  .theme-toggle { font: inherit; font-size: var(--lk-text-sm); color: var(--lk-text-muted); background: var(--lk-surface-muted); border: 0; border-radius: var(--lk-radius-pill); padding: var(--lk-space-1) var(--lk-space-3); cursor: pointer; min-height: 32px; }
-  .theme-toggle[aria-pressed="true"] { background: var(--lk-ink); color: var(--lk-text-inverse); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--lk-space-3); }
+  .brand { display: inline-flex; align-items: center; gap: var(--lk-space-2); font-weight: var(--lk-weight-strong); color: var(--lk-ink); text-decoration: none; }
+  .brand__mark { width: 20px; height: 20px; border-radius: 6px; background: var(--lk-ink); display: grid; place-items: center; }
+  .brand__mark::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lk-accent); }
+  .nav { display: flex; align-items: center; gap: var(--lk-space-5); }
+  .nav a, .nav button { color: var(--lk-muted); text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; transition: color var(--lk-duration-color); }
+  .nav a:hover, .nav button:hover, .nav button[aria-pressed="true"] { color: var(--lk-ink); }
 
-  /* Hero */
-  .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--lk-space-2); margin: var(--lk-space-8) 0 var(--lk-space-6); padding: 0; list-style: none; }
-  .tile { width: 100%; aspect-ratio: 1; border-radius: var(--lk-radius-sm); background: var(--lk-surface-muted); display: grid; place-items: center; color: var(--lk-text-subtle); border: 0; padding: 0; cursor: pointer; transition: transform var(--lk-duration-base) var(--lk-ease-spring), background-color var(--lk-duration-fast) var(--lk-ease-out); }
-  .tile svg { width: 22px; height: 22px; stroke-width: 1.75; transition: transform var(--lk-duration-slow) var(--lk-ease-spring); }
-  .tile--accent { background: var(--lk-accent-soft); color: var(--lk-accent); }
-  .tile:hover { transform: translateY(var(--lk-hover-lift)); }
-  .tile:hover svg { transform: rotate(-8deg) scale(1.12); }
-  .tile:active { transform: scale(var(--lk-press-scale)); }
-  .tile.is-popped svg { animation: pop var(--lk-duration-slow) var(--lk-ease-spring); }
-  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35) rotate(6deg); } 100% { transform: scale(1); } }
+  /* Icon wall */
+  .wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--lk-space-1); margin-top: var(--lk-space-6); padding: 0; list-style: none; }
+  .tile { width: 100%; aspect-ratio: 1; border: 0; padding: 0; border-radius: var(--lk-radius-tile); background: var(--lk-tile); color: var(--lk-ink); display: grid; place-items: center; cursor: pointer; transition: background-color var(--lk-duration-press), transform var(--lk-duration-press) var(--lk-ease); }
+  .tile svg { width: 20px; height: 20px; stroke-width: 1.75; transition: transform var(--lk-duration-lift) var(--lk-ease); }
+  .tile--coral { background: var(--lk-accent-soft); color: var(--lk-accent); }
+  .tile:hover { background: var(--lk-tile-hover); }
+  .tile--coral:hover { background: var(--lk-accent-soft); }
+  .tile:hover svg { transform: rotate(-10deg) scale(1.1); }
+  .tile:active { transform: scale(var(--lk-press)); }
+  .tile.is-pop svg { animation: pop 420ms var(--lk-ease); }
+  @keyframes pop { 30% { transform: scale(1.3) rotate(8deg); } 60% { transform: scale(0.94) rotate(-4deg); } 100% { transform: none; } }
 
-  .lede p { margin: 0 0 var(--lk-space-4); max-width: 62ch; }
-  .actions { display: flex; flex-wrap: wrap; gap: var(--lk-space-2); margin-top: var(--lk-space-6); }
-  .pill { display: inline-flex; align-items: center; gap: var(--lk-space-2); min-height: 44px; padding: 0 var(--lk-space-5); border-radius: var(--lk-radius-pill); font: inherit; font-weight: var(--lk-weight-medium); text-decoration: none; border: 0; cursor: pointer; transition: transform var(--lk-duration-instant) var(--lk-ease-out), background-color var(--lk-duration-fast) var(--lk-ease-out); }
-  .pill:active { transform: scale(var(--lk-press-scale)); }
-  .pill--ink { background: var(--lk-ink); color: var(--lk-text-inverse); }
-  .pill--ink:hover { background: var(--lk-ink-hover); }
-  .pill--quiet { background: var(--lk-surface-muted); color: var(--lk-text); }
-  .pill--quiet:hover { background: var(--lk-surface-sunken); }
-  .pill svg { width: 16px; height: 16px; }
-  .status { display: flex; align-items: center; gap: var(--lk-space-2); margin-top: var(--lk-space-5); font-size: var(--lk-text-sm); }
-  .dot { width: 8px; height: 8px; border-radius: var(--lk-radius-pill); background: var(--lk-success); flex: none; }
+  /* Copy */
+  .copy { display: grid; gap: var(--lk-space-3); margin-top: var(--lk-space-6); max-width: var(--lk-copy); color: var(--lk-muted); line-height: var(--lk-leading-copy); }
+  .copy b { color: var(--lk-ink); font-weight: var(--lk-weight); }
+
+  /* Capsules */
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lk-space-3); }
+  .actions { margin-top: var(--lk-space-6); }
+  .capsule { display: inline-flex; align-items: center; gap: var(--lk-space-3); min-height: var(--lk-control); padding: 0 var(--lk-space-5); border: 0; border-radius: var(--lk-radius-pill); font-weight: var(--lk-weight); letter-spacing: var(--lk-tracking-control); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--lk-duration-press), transform var(--lk-duration-press) var(--lk-ease); }
+  .capsule:active { transform: scale(var(--lk-press)); }
+  .capsule:focus-visible { border-radius: var(--lk-radius-pill); }
+  .capsule--primary { background: var(--lk-button); color: var(--lk-on-button); }
+  .capsule--primary:hover { background: var(--lk-button-hover); }
+  .capsule--chip { padding: 6px 6px 6px var(--lk-space-5); }
+  .capsule__chip { background: var(--lk-button-chip); color: var(--lk-on-button); border-radius: var(--lk-radius-pill); padding: 6px 13px; }
+  .capsule--quiet { background: var(--lk-quiet); color: var(--lk-ink); gap: var(--lk-space-2); }
+  .capsule--quiet:hover { background: var(--lk-quiet-hover); }
+  .capsule--coral { background: var(--lk-accent-solid); color: #fff; }
+  .capsule--coral:hover { filter: brightness(0.94); }
+  .capsule--small { min-height: var(--lk-control-sm); padding: 0 var(--lk-space-3); background: var(--lk-float); box-shadow: var(--lk-shadow-float); color: var(--lk-ink); }
+  .arrow { display: inline-block; transition: transform var(--lk-duration-press) var(--lk-ease); }
+  .capsule:hover .arrow { transform: translateX(var(--lk-nudge)); }
+
+  .fine { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lk-space-5); margin-top: var(--lk-space-3); color: var(--lk-muted); }
+  .fine a { color: inherit; text-decoration: underline; text-decoration-color: var(--lk-rule); text-underline-offset: 3px; transition: color var(--lk-duration-color); }
+  .fine a:hover { color: var(--lk-ink); }
+  .live { display: flex; align-items: center; gap: var(--lk-space-2); margin-top: var(--lk-space-3); color: var(--lk-muted); }
+  .live b { color: var(--lk-ink); font-weight: var(--lk-weight); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lk-live); flex: none; }
+  @media (prefers-reduced-motion: no-preference) { .dot { animation: pulse 2.4s ease-in-out infinite; } }
+  @keyframes pulse { 50% { opacity: 0.45; } }
 
   /* Sections */
-  section { padding-top: var(--lk-space-20); }
-  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--lk-space-4); margin-bottom: var(--lk-space-6); }
-  h2 { margin: 0; color: var(--lk-text); font-size: var(--lk-text-md); font-weight: var(--lk-weight-semibold); letter-spacing: var(--lk-tracking-tight); }
-  .section-head .mono { color: var(--lk-text-subtle); }
-  .note { margin: 0 0 var(--lk-space-6); max-width: 62ch; }
-  h3 { margin: var(--lk-space-8) 0 var(--lk-space-3); color: var(--lk-text); font-size: var(--lk-text-sm); font-weight: var(--lk-weight-medium); }
+  section { margin-top: var(--lk-space-24); }
+  .label { display: flex; justify-content: space-between; gap: var(--lk-space-3); margin-bottom: var(--lk-space-4); }
+  .label span { color: var(--lk-faint); font-weight: var(--lk-weight); }
+  .lead { color: var(--lk-muted); line-height: var(--lk-leading-copy); max-width: var(--lk-copy); margin-bottom: var(--lk-space-4); }
+  .lead b { color: var(--lk-ink); font-weight: var(--lk-weight); }
 
-  /* Color */
-  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: var(--lk-space-3); padding: 0; margin: 0; list-style: none; }
-  .swatch { border: 1px solid var(--lk-border); border-radius: var(--lk-radius-md); overflow: hidden; background: var(--lk-surface); }
-  .swatch__chip { height: 64px; border-bottom: 1px solid var(--lk-border); display: flex; align-items: flex-end; padding: var(--lk-space-2) var(--lk-space-3); font-size: var(--lk-text-xs); font-weight: var(--lk-weight-medium); }
-  .swatch__meta { padding: var(--lk-space-2) var(--lk-space-3) var(--lk-space-3); display: grid; gap: 2px; }
-  .swatch__name { color: var(--lk-text); font-size: var(--lk-text-sm); font-weight: var(--lk-weight-medium); }
-  .swatch__token, .swatch__hex { font-family: var(--lk-font-mono); font-size: var(--lk-text-xs); color: var(--lk-text-muted); overflow-wrap: anywhere; }
-  .ramp { display: grid; grid-template-columns: repeat(auto-fit, minmax(28px, 1fr)); border-radius: var(--lk-radius-md); overflow: hidden; border: 1px solid var(--lk-border); }
-  .ramp span { height: 44px; }
-  .ramp-labels { display: flex; justify-content: space-between; font-family: var(--lk-font-mono); font-size: var(--lk-text-xs); color: var(--lk-text-subtle); margin-top: var(--lk-space-1); }
-  .hierarchy { padding: var(--lk-space-5); border-radius: var(--lk-radius-lg); background: var(--lk-surface-muted); margin: 0; }
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--lk-space-2); }
+  .card { background: var(--lk-tile); border-radius: var(--lk-radius-card); padding: var(--lk-space-5); display: grid; gap: var(--lk-space-4); align-content: start; }
+  .card p { color: var(--lk-muted); line-height: var(--lk-leading-copy); }
+  .card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--lk-space-3); }
+  .card__who { display: grid; }
+  .card__who span { color: var(--lk-muted); }
+  .avatar { width: var(--lk-icon-tile); height: var(--lk-icon-tile); border-radius: var(--lk-radius-avatar); background: var(--lk-inset); display: grid; place-items: center; color: var(--lk-accent); flex: none; }
+  .avatar svg { width: 20px; height: 20px; }
+  a.card { color: inherit; text-decoration: none; transition: background-color var(--lk-duration-press); }
+  a.card:hover { background: var(--lk-tile-hover); }
+
+  /* Palette */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)); gap: var(--lk-space-2); padding: 0; list-style: none; }
+  .swatch { background: var(--lk-tile); border-radius: var(--lk-radius-row); padding: var(--lk-space-3); display: grid; gap: var(--lk-space-3); }
+  .swatch__chip { height: 56px; border-radius: var(--lk-radius-inset); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06); }
+  .swatch__name { font-weight: var(--lk-weight-strong); }
+  .swatch__meta { display: grid; gap: 2px; font-size: var(--lk-size-caption); color: var(--lk-muted); line-height: 1.45; }
+  .swatch__meta .mono { font-size: var(--lk-size-caption); color: var(--lk-faint); overflow-wrap: anywhere; }
+
+  /* Inset rows (white rows on a tile) */
+  .insets { display: grid; gap: var(--lk-space-2); }
+  .inset { display: flex; align-items: center; gap: var(--lk-space-4); background: var(--lk-inset); border-radius: var(--lk-radius-inset); padding: var(--lk-space-3) var(--lk-space-4); line-height: var(--lk-leading-copy); min-width: 0; }
+  .inset > span:first-child { width: 96px; flex: none; color: var(--lk-muted); }
+  .inset code { min-width: 0; overflow-wrap: anywhere; }
 
   /* Type */
-  .type-row { display: grid; grid-template-columns: 92px 1fr; gap: var(--lk-space-4); align-items: baseline; padding: var(--lk-space-3) 0; border-top: 1px solid var(--lk-border); }
-  .type-row:last-child { border-bottom: 1px solid var(--lk-border); }
-  .type-row .mono { color: var(--lk-text-subtle); font-size: var(--lk-text-xs); line-height: 1.4; }
-  .type-sample { color: var(--lk-text); font-weight: var(--lk-weight-semibold); letter-spacing: var(--lk-tracking-tight); line-height: var(--lk-leading-tight); overflow-wrap: anywhere; min-width: 0; }
-  .type-sample--body { font-weight: var(--lk-weight-regular); letter-spacing: 0; line-height: var(--lk-leading-normal); color: var(--lk-text-muted); }
-  .weights { display: flex; flex-wrap: wrap; gap: var(--lk-space-6); color: var(--lk-text); font-size: var(--lk-text-lg); }
-  .weights span small { display: block; font-family: var(--lk-font-mono); font-size: var(--lk-text-xs); color: var(--lk-text-subtle); font-weight: 400; }
+  .type-lines { display: grid; gap: var(--lk-space-2); }
+  .type-line { display: flex; align-items: baseline; justify-content: space-between; gap: var(--lk-space-4); background: var(--lk-inset); border-radius: var(--lk-radius-inset); padding: var(--lk-space-3) var(--lk-space-4); }
+  .type-line > span:last-child { color: var(--lk-faint); font-size: var(--lk-size-caption); white-space: nowrap; }
+  .figure { font-size: var(--lk-size-figure); font-weight: var(--lk-weight); letter-spacing: var(--lk-tracking); }
+  .figure s { color: var(--lk-faint); text-decoration-thickness: 2px; margin-right: var(--lk-space-2); }
 
-  /* Space */
-  .space-row { display: grid; grid-template-columns: 128px 1fr; gap: var(--lk-space-4); align-items: center; padding: var(--lk-space-1) 0; }
-  .space-row .mono { font-size: var(--lk-text-xs); color: var(--lk-text-subtle); }
-  .space-bar { height: 12px; border-radius: var(--lk-radius-pill); background: var(--lk-accent-soft-strong); }
+  /* Input row */
+  .field { display: flex; gap: var(--lk-space-2); }
+  .field input { flex: 1; min-width: 0; min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--lk-radius-pill); background: var(--lk-inset); color: var(--lk-ink); transition: background-color var(--lk-duration-press); }
+  .field input::placeholder { color: var(--lk-faint); }
+  .field .capsule { min-height: 44px; }
 
-  /* Radius and shadow */
-  .boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr)); gap: var(--lk-space-4); margin: 0; padding: 0; list-style: none; }
-  .box { height: 96px; background: var(--lk-surface-muted); border: 1px solid var(--lk-border); display: flex; align-items: flex-end; padding: var(--lk-space-3); font-family: var(--lk-font-mono); font-size: var(--lk-text-xs); color: var(--lk-text-muted); }
-  .box--shadow { background: var(--lk-surface); border: 0; border-radius: var(--lk-radius-lg); }
+  /* Questions */
+  .questions { display: grid; gap: var(--lk-space-2); }
+  .q { background: var(--lk-tile); border-radius: var(--lk-radius-row); }
+  .q summary { display: flex; align-items: center; justify-content: space-between; gap: var(--lk-space-4); padding: var(--lk-space-4) var(--lk-space-5); cursor: pointer; list-style: none; }
+  .q summary::-webkit-details-marker { display: none; }
+  .q summary:focus-visible { border-radius: var(--lk-radius-row); outline-offset: -2px; }
+  .q__mark { position: relative; width: 12px; height: 12px; color: var(--lk-faint); flex: none; transition: color var(--lk-duration-color); }
+  .q__mark::before, .q__mark::after { content: ""; position: absolute; inset: 5px 0 auto; height: 1.5px; background: currentColor; border-radius: 1px; transition: transform var(--lk-duration-lift) var(--lk-ease); }
+  .q__mark::after { transform: rotate(90deg); }
+  .q[open] .q__mark::after { transform: rotate(0deg); }
+  .q summary:hover .q__mark { color: var(--lk-ink); }
+  .q p { padding: 0 var(--lk-space-5) var(--lk-space-4); color: var(--lk-muted); line-height: var(--lk-leading-copy); }
+
+  /* Shape */
+  .shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr)); gap: var(--lk-space-2); padding: 0; list-style: none; }
+  .shape { height: 88px; background: var(--lk-tile); display: flex; align-items: flex-end; padding: var(--lk-space-3) var(--lk-space-4); color: var(--lk-muted); font-size: var(--lk-size-caption); }
 
   /* Motion */
-  .motion { display: grid; gap: var(--lk-space-3); margin: 0; padding: 0; list-style: none; }
-  .track { position: relative; height: 44px; border-radius: var(--lk-radius-pill); background: var(--lk-surface-muted); overflow: hidden; }
-  .track__ball { position: absolute; top: 6px; left: 6px; width: 32px; height: 32px; border-radius: var(--lk-radius-pill); background: var(--lk-ink); }
-  .track__ball--accent { background: var(--lk-accent); }
-  .track.is-moved .track__ball { transform: translateX(calc(var(--track-w, 300px) - 44px)); }
-  .track__label { position: absolute; right: var(--lk-space-4); top: 50%; transform: translateY(-50%); font-family: var(--lk-font-mono); font-size: var(--lk-text-xs); color: var(--lk-text-subtle); pointer-events: none; }
-  .motion-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lk-space-3); margin-top: var(--lk-space-5); }
-  .rm-note { font-size: var(--lk-text-sm); }
+  .tracks { display: grid; gap: var(--lk-space-2); }
+  .track { position: relative; height: 46px; background: var(--lk-tile); border-radius: var(--lk-radius-pill); overflow: hidden; }
+  .ball { position: absolute; top: 7px; left: 7px; width: 32px; height: 32px; border-radius: 50%; background: var(--lk-ink); }
+  .ball--coral { background: var(--lk-accent); }
+  .track.is-moved .ball { transform: translateX(calc(var(--w, 300px) - 46px)); }
+  .track__name { position: absolute; right: var(--lk-space-5); top: 50%; transform: translateY(-50%); color: var(--lk-muted); font-size: var(--lk-size-caption); pointer-events: none; }
 
-  footer { padding: var(--lk-space-20) 0 var(--lk-space-16); font-size: var(--lk-text-sm); color: var(--lk-text-subtle); }
+  footer { margin-top: var(--lk-space-24); display: grid; gap: var(--lk-space-2); color: var(--lk-muted); }
+  footer p:last-child { color: var(--lk-faint); font-size: var(--lk-size-caption); }
 
-  @media (max-width: 30rem) {
-    .top { padding-top: var(--lk-space-10); }
-    .nav { gap: var(--lk-space-3); }
-    .nav .nav__link { display: none; }
-    .tiles { grid-template-columns: repeat(4, 1fr); }
-    .tiles li:nth-child(n+9) { display: none; }
-    .type-row { grid-template-columns: 72px 1fr; gap: var(--lk-space-3); }
-    .space-row { grid-template-columns: 112px 1fr; gap: var(--lk-space-3); }
+  @media (max-width: 560px) {
+    .page { padding-top: var(--lk-space-12); }
+    .wall { grid-template-columns: repeat(8, 1fr); gap: 3px; }
+    .wall li:nth-child(n+25) { display: none; }
+    .inset { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .inset > span:first-child { width: auto; }
+    .field { flex-direction: column; }
+    .field .capsule { justify-content: center; }
   }
 </style>
 </head>
 <body>
-<div class="column">
+<div class="page">
   <header class="top">
-    <a class="brand" href="#top" id="top" aria-label="Lorekit, back to top"><span class="brand__mark" aria-hidden="true"><span></span></span>Lorekit</a>
+    <a class="brand" href="#top" id="top" aria-label="Lorekit, back to top"><span class="brand__mark" aria-hidden="true"></span>Lorekit</a>
     <nav class="nav" aria-label="Specimen">
-      <a class="nav__link" href="../DESIGN.md">Rules</a>
-      <a class="nav__link" href="../tokens.css">Tokens</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark draft</button>
+      <a href="../DESIGN.md">Rules</a>
+      <a href="../tokens.css">Tokens</a>
+      <button id="theme" type="button" aria-pressed="false">Dark draft</button>
     </nav>
   </header>
 
   <main>
-    <ul class="tiles" aria-label="Icon tiles. Click one to see the spring easing.">
-      <li><button class="tile tile--accent" type="button" aria-label="Sparkles"><i data-lucide="sparkles"></i></button></li>
-      <li><button class="tile" type="button" aria-label="Terminal"><i data-lucide="terminal"></i></button></li>
-      <li><button class="tile" type="button" aria-label="Book"><i data-lucide="book-open"></i></button></li>
-      <li><button class="tile" type="button" aria-label="Git branch"><i data-lucide="git-branch"></i></button></li>
-      <li><button class="tile tile--accent" type="button" aria-label="Heart"><i data-lucide="heart"></i></button></li>
-      <li><button class="tile" type="button" aria-label="Command"><i data-lucide="command"></i></button></li>
-      <li><button class="tile" type="button" aria-label="Layers"><i data-lucide="layers"></i></button></li>
-      <li><button class="tile tile--accent" type="button" aria-label="Wand"><i data-lucide="wand-sparkles"></i></button></li>
-      <li><button class="tile" type="button" aria-label="Copy"><i data-lucide="copy"></i></button></li>
-      <li><button class="tile" type="button" aria-label="Bell"><i data-lucide="bell"></i></button></li>
-      <li><button class="tile tile--accent" type="button" aria-label="Star"><i data-lucide="star"></i></button></li>
-      <li><button class="tile" type="button" aria-label="Palette"><i data-lucide="palette"></i></button></li>
-    </ul>
+    <ul class="wall" id="wall" aria-label="Icon tiles. Click one to see it pop."></ul>
 
-    <div class="lede">
-      <p><strong>A calm design system for my projects.</strong> Narrow white pages, compact type, pill shapes and one coral accent, with a little motion where it helps.</p>
-      <p><strong>This page shows the foundations.</strong> Every color, size and timing below is a token from <code>tokens.css</code>. Buttons, cards and page patterns come in the next pass.</p>
+    <div class="copy">
+      <p><b>Make every page feel calm.</b> One text size, grey tiles instead of borders, pill buttons and a single coral accent. <a class="link" href="../DESIGN.md">Read the rules</a>.</p>
+      <p><b>Hierarchy comes from grey, not size.</b> Key words are ink, the rest is muted, captions are faint. Titles only get a little heavier.</p>
+      <p>Install it from GitHub in one line and use the same tokens in plain CSS, Astro or Tailwind.</p>
     </div>
-    <div class="actions">
-      <a class="pill pill--ink" href="../DESIGN.md">Read the rules <i data-lucide="arrow-right"></i></a>
-      <a class="pill pill--quiet" href="../tokens.css">View tokens</a>
-    </div>
-    <p class="status"><span class="dot" aria-hidden="true"></span><span><strong>v0.1.0</strong> · light theme designed, dark drafted</span></p>
 
-    <section aria-labelledby="color-h">
-      <div class="section-head"><h2 id="color-h">Color</h2><span class="mono">semantic</span></div>
-      <p class="note">White and greys carry the page. Coral shows up a few times per screen. Use these semantic names in code, so the dark theme keeps working.</p>
+    <div class="row actions">
+      <a class="capsule capsule--primary capsule--chip" href="#install">Install Lorekit <span class="capsule__chip">v0.2</span></a>
+      <a class="capsule capsule--quiet" href="../tokens.css">View tokens <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <p class="fine"><a href="#palette">What's inside?</a><a href="#questions">How do I use it?</a></p>
+    <p class="live"><span class="dot" aria-hidden="true"></span><span><b>Light theme</b> designed · dark drafted</span></p>
+
+    <section id="palette" aria-labelledby="palette-h">
+      <div class="label"><h2 id="palette-h">Palette</h2><span>8 neutrals, 1 accent</span></div>
+      <p class="lead"><b>Most pages need only the neutrals.</b> Coral appears a few times per screen, on an icon, a dot or one button.</p>
       <ul class="swatches" id="swatches"></ul>
-
-      <h3>Gray</h3>
-      <div class="ramp" id="ramp-gray"></div>
-      <div class="ramp-labels"><span>25</span><span>900</span></div>
-      <h3>Coral</h3>
-      <div class="ramp" id="ramp-coral"></div>
-      <div class="ramp-labels"><span>50</span><span>800</span></div>
-
-      <h3>Hierarchy without size</h3>
-      <p class="hierarchy"><strong>Copy a skill in one click.</strong> Every skill has its own page with install steps, file previews and the date it last changed. <a href="#color-h" style="color: var(--lk-accent-text); text-decoration-color: var(--lk-accent-soft-strong);">See how it works</a>.</p>
     </section>
 
     <section aria-labelledby="type-h">
-      <div class="section-head"><h2 id="type-h">Type</h2><span class="mono">Geist · Geist Mono</span></div>
-      <p class="note">Small and confident. Body is 15px. Headings are semibold with tight tracking, and rarely larger than 32px.</p>
-      <div id="type-scale"></div>
-      <h3>Weights</h3>
-      <div class="weights">
-        <span style="font-weight: var(--lk-weight-regular)">Regular<small>400 · body</small></span>
-        <span style="font-weight: var(--lk-weight-medium)">Medium<small>500 · labels</small></span>
-        <span style="font-weight: var(--lk-weight-semibold)">Semibold<small>600 · headings</small></span>
-        <span class="mono" style="font-size: var(--lk-text-lg)">Mono<small>code · data</small></span>
+      <div class="label"><h2 id="type-h">Type</h2><span>Geist, 15px</span></div>
+      <p class="lead"><b>One size for everything.</b> A title is the same size as the text under it, only heavier. Captions under figures drop to 13px.</p>
+      <div class="card">
+        <div class="type-lines">
+          <div class="type-line"><span style="font-weight: var(--lk-weight-strong)">Skills you can copy</span><span>title · 600 · ink</span></div>
+          <div class="type-line"><span>Every skill has its own page</span><span>text · 500 · ink</span></div>
+          <div class="type-line"><span style="color: var(--lk-muted)">with install steps and files</span><span>support · 500 · muted</span></div>
+          <div class="type-line"><span style="color: var(--lk-faint); font-size: var(--lk-size-caption)">Updated 19 Dec 2026</span><span>caption · 13px · faint</span></div>
+          <div class="type-line"><code>npx skills add tdd</code><span>code · Geist Mono</span></div>
+          <div class="type-line"><span class="figure"><s>12</s>5 skills</span><span>figure · 24px · rare</span></div>
+        </div>
       </div>
     </section>
 
-    <section aria-labelledby="space-h">
-      <div class="section-head"><h2 id="space-h">Space</h2><span class="mono">4px base</span></div>
-      <p class="note">Use these steps for gaps and padding. Sections sit 64 to 96px apart. The reading column is 576px wide.</p>
-      <div id="space-scale"></div>
+    <section id="install" aria-labelledby="surface-h">
+      <div class="label"><h2 id="surface-h">Surfaces</h2><span>tiles, not borders</span></div>
+      <p class="lead"><b>Grey tiles hold things.</b> White rows sit inside a tile when there is a list. No borders, no shadows.</p>
+      <div class="card">
+        <div class="insets">
+          <div class="inset"><span>Install</span><code>npm install github:Loreeenzz/lorekit#v0.2.0</code></div>
+          <div class="inset"><span>Plain CSS</span><code>@import "@loreeenzz/lorekit/tokens.css";</code></div>
+          <div class="inset"><span>Tailwind</span><code>@import "@loreeenzz/lorekit/tailwind/theme.css";</code></div>
+        </div>
+        <div><h3>Works anywhere</h3><p>Every value is a CSS variable, so Astro, Angular and plain pages read the same tokens.</p></div>
+      </div>
+      <div class="cards" style="margin-top: var(--lk-space-2)">
+        <a class="card" href="#install">
+          <div class="card__head"><div class="card__who"><h3>git-commit-message</h3><span>Writing</span></div><span class="avatar" aria-hidden="true"><i data-lucide="git-commit-horizontal"></i></span></div>
+          <p>Turns your changes into one clear commit message without staging anything.</p>
+        </a>
+        <a class="card" href="#install">
+          <div class="card__head"><div class="card__who"><h3>project-bootstrap</h3><span>Setup</span></div><span class="avatar" aria-hidden="true"><i data-lucide="folder-plus"></i></span></div>
+          <p>Sets up a new folder with working rules and a decision log.</p>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="controls-h">
+      <div class="label"><h2 id="controls-h">Controls</h2><span>46px pills</span></div>
+      <p class="lead"><b>Black for the main action,</b> a quiet grey pill for the next one. Coral only for a rare brand moment.</p>
+      <div class="card">
+        <div class="row">
+          <button class="capsule capsule--primary capsule--chip" type="button">Copy skill <span class="capsule__chip">5</span></button>
+          <button class="capsule capsule--quiet" type="button">Browse skills <span class="arrow" aria-hidden="true">→</span></button>
+          <button class="capsule capsule--coral" type="button">Star on GitHub</button>
+          <button class="capsule capsule--small" type="button">Read the guide <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+        <form class="field" id="search-form">
+          <label for="skill-search" class="mono" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);">Search skills</label>
+          <input id="skill-search" type="search" placeholder="Search skills">
+          <button class="capsule capsule--primary" type="submit">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="questions" aria-labelledby="q-h">
+      <div class="label"><h2 id="q-h">Questions</h2><span>18px rows</span></div>
+      <div class="questions">
+        <details class="q" open><summary>How do I add it to a project?<span class="q__mark" aria-hidden="true"></span></summary><p>Install it from GitHub, then import <code>tokens.css</code> once. Tailwind projects import the theme file instead.</p></details>
+        <details class="q"><summary>Can I change the accent?<span class="q__mark" aria-hidden="true"></span></summary><p>Yes. Override the four <code>--lk-accent</code> tokens in your own stylesheet. Keep the text version at 4.5:1 or more.</p></details>
+        <details class="q"><summary>Does it have dark mode?<span class="q__mark" aria-hidden="true"></span></summary><p>Dark values are drafted. Try them with the Dark draft button at the top.</p></details>
+      </div>
     </section>
 
     <section aria-labelledby="shape-h">
-      <div class="section-head"><h2 id="shape-h">Radius</h2><span class="mono">soft by default</span></div>
-      <p class="note">Pills for actions and chips. Gentle radii for tiles, inputs and cards.</p>
-      <ul class="boxes" id="radius-scale"></ul>
-    </section>
-
-    <section aria-labelledby="shadow-h">
-      <div class="section-head"><h2 id="shadow-h">Shadow</h2><span class="mono">low contrast</span></div>
-      <p class="note">Prefer a hairline border. Shadows are for things that float above the page, like menus, toasts and dialogs.</p>
-      <ul class="boxes" id="shadow-scale"></ul>
+      <div class="label"><h2 id="shape-h">Shape</h2><span>soft everywhere</span></div>
+      <ul class="shapes" id="shapes"></ul>
     </section>
 
     <section aria-labelledby="motion-h">
-      <div class="section-head"><h2 id="motion-h">Motion</h2><span class="mono">transform + opacity</span></div>
-      <p class="note">Each ball travels with one duration and easing token. Spring is for small playful moments only, like the icon tiles at the top.</p>
-      <ul class="motion" id="motion"></ul>
-      <div class="motion-actions">
-        <button class="pill pill--ink" id="play" type="button"><i data-lucide="play"></i> Play</button>
-        <span class="rm-note" id="rm-note"></span>
+      <div class="label"><h2 id="motion-h">Motion</h2><span>one curve</span></div>
+      <p class="lead"><b>Everything moves on one curve.</b> Colors change in 140ms, backgrounds and presses in 160ms. Press any button above to feel it.</p>
+      <div class="tracks" id="tracks"></div>
+      <div class="row" style="margin-top: var(--lk-space-3)">
+        <button class="capsule capsule--quiet" id="play" type="button">Play <span class="arrow" aria-hidden="true">→</span></button>
+        <span id="rm" style="color: var(--lk-muted)"></span>
       </div>
     </section>
   </main>
 
-  <footer>Lorekit v0.1.0 · Icons from Lucide (ISC licence) · Fonts: Geist by Vercel (SIL OFL)</footer>
+  <footer>
+    <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true"></span>Lorekit</a>
+    <p>A calm design system for my projects.</p>
+    <p>v0.2.0 · Icons from Lucide (ISC) · Geist by Vercel (OFL)</p>
+  </footer>
 </div>
 
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <script>
   var root = document.documentElement;
-  function token(name) { return getComputedStyle(document.body).getPropertyValue(name).trim(); }
+  function tok(name) { return getComputedStyle(document.body).getPropertyValue(name).trim(); }
 
-  var SEMANTIC = [
-    ["Page", "--lk-bg", "Background", "text"],
-    ["Muted surface", "--lk-surface-muted", "Quiet panels", "text"],
-    ["Border", "--lk-border", "Hairlines", "text"],
-    ["Text", "--lk-text", "18.7:1 on white", "inverse"],
-    ["Muted text", "--lk-text-muted", "5.3:1 · body", "inverse"],
-    ["Subtle text", "--lk-text-subtle", "3.3:1 · hints only", "inverse"],
-    ["Ink", "--lk-ink", "Primary pill", "inverse"],
-    ["Accent", "--lk-accent", "Graphics only", "inverse"],
-    ["Accent solid", "--lk-accent-solid", "4.6:1 with white", "inverse"],
-    ["Accent text", "--lk-accent-text", "5.4:1 · links", "inverse"],
-    ["Accent soft", "--lk-accent-soft", "Tiles, selection", "accent"],
-    ["Success", "--lk-success", "Status only", "inverse"]
+  var SWATCHES = [
+    ["Page", "--lk-page", "Background"],
+    ["Tile", "--lk-tile", "Cards and tiles"],
+    ["Ink", "--lk-ink", "Key words · 19.8:1"],
+    ["Muted", "--lk-muted", "Support · 5.1:1"],
+    ["Faint", "--lk-faint", "Captions only"],
+    ["Rule", "--lk-rule", "Underlines"],
+    ["Button", "--lk-button", "Primary pill"],
+    ["Quiet", "--lk-quiet", "Second pill"],
+    ["Coral", "--lk-accent", "Icons and dots"],
+    ["Coral solid", "--lk-accent-solid", "Coral pill · 4.6:1"],
+    ["Coral text", "--lk-accent-text", "Coral words · 5.4:1"],
+    ["Live", "--lk-live", "Status dot"]
   ];
-  var GRAYS = ["25","50","100","200","300","400","500","600","700","800","900"];
-  var CORALS = ["50","100","200","300","400","500","600","700","800"];
-  var TYPE = [
-    ["3xl", "40px", "Skills you can copy"],
-    ["2xl", "32px", "Skills you can copy"],
-    ["xl", "24px", "Skills you can copy"],
-    ["lg", "20px", "Install in one line"],
-    ["md", "17px", "Install in one line"],
-    ["base", "15px", "Every skill has its own page with install steps and file previews.", true],
-    ["sm", "13px", "Updated 19 Dec 2026 · 5 files", true],
-    ["xs", "12px", "MIT · v0.1.0", true]
-  ];
-  var SPACE = ["1","2","3","4","5","6","8","10","12","16","20","24"];
-  var RADII = ["xs","sm","md","lg","xl","pill"];
-  var SHADOWS = ["xs","sm","md","lg"];
-  var MOTION = [
-    ["--lk-duration-fast", "--lk-ease-out", "fast · out", false],
-    ["--lk-duration-base", "--lk-ease-out", "base · out", false],
-    ["--lk-duration-slow", "--lk-ease-in-out", "slow · in-out", false],
-    ["--lk-duration-slow", "--lk-ease-spring", "slow · spring", true]
+  var ICONS = ["heart","bell","camera","house","rocket","square-check","message-square","umbrella","key","gift","music","folder",
+    "upload","clock","leaf","paperclip","sparkles","star","mail","globe","send","trophy","moon","feather",
+    "puzzle","pin","calculator","smartphone","palette","terminal","book-open","git-branch","copy","command","layers","wand-sparkles"];
+  var CORAL = { 0: 1, 16: 1, 21: 1, 31: 1 };
+  document.getElementById("wall").innerHTML = ICONS.map(function (name, i) {
+    var label = name.replace(/-/g, " ");
+    return '<li><button class="tile' + (CORAL[i] ? " tile--coral" : "") + '" type="button" aria-label="' + label + '"><i data-lucide="' + name + '"></i></button></li>';
+  }).join("");
+
+  var SHAPES = [["tile", "22%"], ["card", "22px"], ["row", "18px"], ["inset", "14px"], ["avatar", "12px"], ["pill", "999px"]];
+  var TRACKS = [
+    ["--lk-duration-press", "--lk-ease", "press · 160ms · ease", false],
+    ["--lk-duration-lift", "--lk-ease", "lift · 220ms · ease", false],
+    ["--lk-duration-sheet", "--lk-ease-sheet", "sheet · 420ms", true]
   ];
 
-  function px(v) { var n = parseFloat(v); return v.indexOf("rem") > -1 ? Math.round(n * 16) + "px" : v; }
-
-  function renderColor() {
-    document.getElementById("swatches").innerHTML = SEMANTIC.map(function (s) {
-      var fg = s[3] === "inverse" ? "var(--lk-text-inverse)" : s[3] === "accent" ? "var(--lk-accent-text)" : "var(--lk-text)";
-      return '<li class="swatch"><div class="swatch__chip" style="background: var(' + s[1] + '); color: ' + fg + '">Aa</div>' +
-        '<div class="swatch__meta"><span class="swatch__name">' + s[0] + '</span><span class="swatch__token">' + s[1] + '</span>' +
-        '<span class="swatch__hex">' + resolve(s[1]) + ' · ' + s[2] + '</span></div></li>';
+  function renderSwatches() {
+    document.getElementById("swatches").innerHTML = SWATCHES.map(function (s) {
+      return '<li class="swatch"><div class="swatch__chip" style="background: var(' + s[1] + ')"></div><div><div class="swatch__name">' + s[0] + '</div><div class="swatch__meta"><span>' + s[2] + '</span><span class="mono">' + s[1] + '</span><span class="mono">' + tok(s[1]) + '</span></div></div></li>';
     }).join("");
-    document.getElementById("ramp-gray").innerHTML = GRAYS.map(function (g) { return '<span title="--lk-gray-' + g + '" style="background: var(--lk-gray-' + g + ')"></span>'; }).join("");
-    document.getElementById("ramp-coral").innerHTML = CORALS.map(function (c) { return '<span title="--lk-coral-' + c + '" style="background: var(--lk-coral-' + c + ')"></span>'; }).join("");
   }
-  // Follow var() chains to a final value so the label shows the real color.
-  function resolve(name) {
-    var v = token(name), guard = 0;
-    while (v.indexOf("var(") === 0 && guard++ < 5) v = token(v.slice(4, -1).trim());
-    return v;
-  }
+  document.getElementById("shapes").innerHTML = SHAPES.map(function (s) {
+    var r = s[0] === "tile" ? "var(--lk-radius-tile)" : "var(--lk-radius-" + s[0] + ")";
+    var style = s[0] === "tile" ? "height: 88px; width: 88px;" : "";
+    return '<li class="shape" style="border-radius: ' + r + '; ' + style + '">' + s[0] + ' · ' + s[1] + '</li>';
+  }).join("");
+  document.getElementById("tracks").innerHTML = TRACKS.map(function (t) {
+    return '<div class="track"><span class="ball' + (t[3] ? " ball--coral" : "") + '" style="transition: transform calc(var(' + t[0] + ') * 3) var(' + t[1] + ')"></span><span class="track__name">' + t[2] + '</span></div>';
+  }).join("");
+  document.getElementById("rm").textContent = matchMedia("(prefers-reduced-motion: reduce)").matches ? "Reduced motion is on, so the balls jump." : "Played 3× slower so you can see the curve.";
 
-  function renderRest() {
-    document.getElementById("type-scale").innerHTML = TYPE.map(function (t) {
-      return '<div class="type-row"><span class="mono">' + t[0] + '<br>' + t[1] + '</span><span class="type-sample' + (t[3] ? " type-sample--body" : "") + '" style="font-size: var(--lk-text-' + t[0] + ')">' + t[2] + '</span></div>';
-    }).join("");
-    document.getElementById("space-scale").innerHTML = SPACE.map(function (s) {
-      return '<div class="space-row"><span class="mono">space-' + s + ' · ' + px(token("--lk-space-" + s)) + '</span><span class="space-bar" style="width: var(--lk-space-' + s + ')"></span></div>';
-    }).join("");
-    document.getElementById("radius-scale").innerHTML = RADII.map(function (r) {
-      return '<li class="box" style="border-radius: var(--lk-radius-' + r + ')">' + r + ' · ' + (r === "pill" ? "999px" : px(token("--lk-radius-" + r))) + '</li>';
-    }).join("");
-    document.getElementById("shadow-scale").innerHTML = SHADOWS.map(function (s) {
-      return '<li class="box box--shadow" style="box-shadow: var(--lk-shadow-' + s + ')">shadow-' + s + '</li>';
-    }).join("");
-    document.getElementById("motion").innerHTML = MOTION.map(function (m) {
-      return '<li class="track" style="--d: var(' + m[0] + '); --e: var(' + m[1] + ')"><span class="track__ball' + (m[3] ? " track__ball--accent" : "") + '" style="transition: transform calc(var(' + m[0] + ') * 3) var(' + m[1] + ')"></span><span class="track__label">' + m[2] + ' · ' + token(m[0]) + '</span></li>';
-    }).join("");
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("rm-note").textContent = reduced
-      ? "Reduced motion is on, so every duration is 0 and the balls jump."
-      : "Shown at 3× speed-down so you can see the curve.";
-  }
-
-  function sizeTracks() {
-    document.querySelectorAll(".track").forEach(function (t) { t.style.setProperty("--track-w", t.clientWidth + "px"); });
-  }
-
-  document.getElementById("play").addEventListener("click", function () {
-    sizeTracks();
-    document.querySelectorAll(".track").forEach(function (t) { t.classList.toggle("is-moved"); });
-  });
-
-  document.querySelector(".tiles").addEventListener("click", function (e) {
-    var tile = e.target.closest(".tile");
-    if (!tile) return;
-    tile.classList.remove("is-popped");
-    void tile.offsetWidth;
-    tile.classList.add("is-popped");
-  });
-
-  document.getElementById("theme-toggle").addEventListener("click", function () {
+  function sizeTracks() { document.querySelectorAll(".track").forEach(function (t) { t.style.setProperty("--w", t.clientWidth + "px"); }); }
+  document.getElementById("play").addEventListener("click", function () { sizeTracks(); document.querySelectorAll(".track").forEach(function (t) { t.classList.toggle("is-moved"); }); });
+  document.querySelector(".wall").addEventListener("click", function (e) { var t = e.target.closest(".tile"); if (!t) return; t.classList.remove("is-pop"); void t.offsetWidth; t.classList.add("is-pop"); });
+  document.getElementById("search-form").addEventListener("submit", function (e) { e.preventDefault(); });
+  document.getElementById("theme").addEventListener("click", function () {
     var dark = root.getAttribute("data-lk-theme") === "dark";
     if (dark) root.removeAttribute("data-lk-theme"); else root.setAttribute("data-lk-theme", "dark");
     this.setAttribute("aria-pressed", String(!dark));
-    renderColor();
+    renderSwatches();
   });
-
-  window.addEventListener("resize", sizeTracks);
-  renderColor();
-  renderRest();
+  addEventListener("resize", sizeTracks);
+  renderSwatches();
   sizeTracks();
-  if (window.lucide) window.lucide.createIcons();
+  if (window.lucide) lucide.createIcons();
 </script>
 </body>
 </html>

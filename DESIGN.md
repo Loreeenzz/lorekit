@@ -1,90 +1,103 @@
 # Lorekit design rules
 
-Lorekit is a small, calm design language: a narrow white page, compact confident type, pill shapes, one coral accent, and a little playful motion. It takes its spirit from product sites where the product itself is the hero and everything else stays quiet.
+Lorekit is a quiet product-page system: a 576px white column, one text size, hierarchy from grey level and weight, grey tiles instead of borders, pill controls, and one coral accent used rarely. The product itself is the hero; everything around it stays calm.
 
-All values live in [`tokens.css`](tokens.css). Use the semantic tokens (`--lk-text`, `--lk-accent-solid`), not the raw palette (`--lk-gray-600`, `--lk-coral-500`), so themes keep working.
+All values live in [`tokens.css`](tokens.css). Always use the tokens, never raw hex.
 
 ## Principles
 
-1. **The content is the hero.** No giant headline sitting above nothing. Lead with the thing itself: a demo, a grid, a code snippet.
-2. **Quiet by default.** White and greys carry the page. Coral appears a few times per screen at most.
-3. **Small and confident.** 15px body text. Hierarchy comes from weight and grey level before size.
-4. **Soft shapes.** Pills for actions and chips, gentle radii for surfaces, almost no hard corners.
-5. **Motion with a reason.** Movement confirms an action or draws the eye once. Nothing loops for decoration.
+1. **One size.** Everything is 15px: titles, copy, buttons, nav. Hierarchy never comes from size.
+2. **Grey does the work.** Key words in ink, the rest of the sentence in muted, captions in faint. Titles are only heavier (600).
+3. **Tiles, not borders.** Things are grouped on a light grey tile. Lists inside a tile are white rows. No borders, almost no shadows.
+4. **Pills for actions.** Black for the main action, a quiet grey pill for the next one.
+5. **One curve.** Every transition uses the same easing. Colors change fast; presses scale slightly.
 
 ## Color
 
-| Role | Token | Use |
+| Token | Value | Use |
 |---|---|---|
-| Page | `--lk-bg` | Page background (white) |
-| Muted surface | `--lk-surface-muted` | Secondary buttons, code blocks, quiet panels |
-| Border | `--lk-border` | Hairlines and card outlines |
-| Text | `--lk-text` | Headings and key words |
-| Muted text | `--lk-text-muted` | Body copy that supports the key words, descriptions |
-| Subtle text | `--lk-text-subtle` | Placeholders and disabled text only (fails AA for body) |
-| Ink | `--lk-ink` | Primary pill button, the main action |
-| Accent | `--lk-accent` | Icons, dots, decorative tiles. Never body text |
-| Accent solid | `--lk-accent-solid` | Filled coral buttons with white text |
-| Accent text | `--lk-accent-text` | Links and coral words |
-| Accent soft | `--lk-accent-soft` | Icon tile backgrounds, selected state |
+| `--lk-page` | `#ffffff` | Page background |
+| `--lk-tile` | `#f5f5f7` | Cards, icon tiles, question rows |
+| `--lk-tile-hover` | `#ececef` | A tile or linked card under the pointer |
+| `--lk-inset` | `#ffffff` | Rows and inputs sitting on a tile |
+| `--lk-ink` | `#0a0a0a` | Titles, key words, links, nav on hover |
+| `--lk-muted` | `#6e6e6e` | Supporting text, nav, descriptions (5.1:1 on page, 4.7:1 on tile) |
+| `--lk-faint` | `#a3a3a3` | Captions, plus marks, section hints. Never body text (2.5:1) |
+| `--lk-rule` | `#d4d4d4` | Link underlines |
+| `--lk-button` | `#111111` | Primary pill, `#000` on hover |
+| `--lk-quiet` | 6% black | Secondary pill, 9% on hover |
+| `--lk-accent` | `#f25c45` | Coral icons and dots only |
+| `--lk-accent-solid` | `#d2412b` | A coral pill with white text, once per page at most |
+| `--lk-accent-text` | `#c23a25` | Coral words |
+| `--lk-live` | `#22c55e` | The small live dot |
 
-Rules:
-
-- The main action is a black ink pill. A coral filled button is for a second, attention-worthy action, or a brand moment. Use one per screen.
-- A sentence can mix `--lk-text` for the key phrase and `--lk-text-muted` for the rest. That is the main hierarchy device.
-- Status colors (success, warning, danger) are separate from the accent and never stand in for it.
+Sentence pattern: `<b>Key phrase.</b> The rest of the sentence in muted, with an <a>ink link</a>.`
 
 ## Type
 
-- Font: **Geist** for everything, **Geist Mono** for code, commands and small labels that read as data.
-- Scale: `xs 12 · sm 13 · base 15 · md 17 · lg 20 · xl 24 · 2xl 32 · 3xl 40`.
-- Body: `base`, weight 400, leading 1.6, `--lk-text-muted` for supporting copy.
-- Headings: weight 600, tracking `-0.02em`, leading 1.15. Page titles rarely go above `2xl`.
-- Use weight 500 for UI labels and button text.
-- Keep running text within `--lk-measure` (576px).
+- **Geist** 500 for all text, 600 for titles and section labels. **Geist Mono** for code, same 15px.
+- Size `--lk-size` (15px) everywhere. `--lk-size-caption` (13px) only for captions under figures. `--lk-size-figure` (24px) only for a single big number such as a price.
+- Tracking `-0.03em` on text, `-0.02em` on buttons.
+- Line height 1.45 for single lines and controls, 1.625 for paragraphs.
+- Paragraphs stay within `--lk-copy` (512px).
 
-## Space and layout
+## Layout
 
-- 4px base scale (`--lk-space-1` = 4px up to `--lk-space-24` = 96px).
-- Default page: one centered column at `--lk-measure`. Go to `--lk-content` (768px) or `--lk-wide` (1200px) only for grids that need it.
-- Minimum side padding is `--lk-gutter` (20px) on phones.
-- Space between sections is generous: `--lk-space-16` to `--lk-space-24`.
-- Group siblings with `gap`, not margins on each child.
+- One centered column of `--lk-column` (576px) with `--lk-gutter` (16px) sides.
+- Hero: header, then the product (an icon wall, a demo, a code card), then 2 or 3 short paragraphs, then pills.
+- Sections are 96px apart (`--lk-space-24`). Each opens with a 15px/600 label, optionally a faint hint on the right, then 16px to content.
+- Cards in a grid sit 8px apart. Card padding is 20px.
+- Wide strips (`--lk-wide`, 1280px) are rare, for galleries only.
 
-## Shape and depth
+## Shape
 
-- Buttons, chips, tags, toggles: `--lk-radius-pill`.
-- Icon tiles: `--lk-radius-sm`. Inputs and small cards: `--lk-radius-md`. Cards: `--lk-radius-lg`.
-- Prefer a 1px `--lk-border` over a shadow. Use `--lk-shadow-sm` for things that float (menus, toasts) and `--lk-shadow-md` or `lg` only for overlays.
+| Token | Value | Use |
+|---|---|---|
+| `--lk-radius-tile` | 22% | Icon tiles (44px, 40px on phones), a soft squircle |
+| `--lk-radius-card` | 22px | Cards and panels |
+| `--lk-radius-row` | 18px | Question rows, swatches |
+| `--lk-radius-inset` | 14px | White rows inside a card |
+| `--lk-radius-avatar` | 12px | App icons and avatars |
+| `--lk-radius-media` | 24px | Video and large images |
+| `--lk-radius-pill` | 999px | Buttons, inputs, chips |
+
+Depth: `--lk-shadow-float` only for a small white pill floating on media. `--lk-shadow-overlay` only for sheets and dialogs.
+
+## Controls
+
+- Main pill: 46px tall, 20px side padding, 12px gap, `--lk-button` background, white text. A count or price can sit in a `--lk-button-chip` pill inside (padding 6px 6px 6px 20px).
+- Quiet pill: same size, `--lk-quiet` background, ink text, an arrow that nudges 2px right on hover.
+- Small floating pill: 32px, `--lk-float` with `--lk-shadow-float`.
+- Inputs: white pill, 44px, 18px side padding, sitting on a tile.
+- Press: scale `--lk-press` (0.97).
+- Focus: 2px ink outline, 3px offset, pill-shaped on pills.
 
 ## Icons
 
-- Use an open-license line icon set (Lucide by default), 1.75px stroke, sized 16, 20 or 24px.
-- Decorative icons sit on an `--lk-accent-soft` tile with the icon in `--lk-accent`.
-- Do not copy icons or illustrations from other brands' sites.
+- Lucide line icons, 20px, stroke 1.75, ink on a grey tile.
+- A few tiles per wall use coral: `--lk-accent` icon on `--lk-accent-soft`.
+- Hover: tile darkens to `--lk-tile-hover`, icon tilts slightly. Click: a small pop.
+- Never copy another brand's icons or artwork.
 
 ## Motion
 
 | Token | Value | Use |
 |---|---|---|
-| `--lk-duration-instant` | 80ms | Press feedback |
-| `--lk-duration-fast` | 140ms | Hover colors and small state changes |
-| `--lk-duration-base` | 220ms | Most transitions, menus, toasts |
-| `--lk-duration-slow` | 360ms | Entrance of a section or panel |
-| `--lk-ease-out` | | Default easing |
-| `--lk-ease-spring` | | A small playful overshoot, for icons and confirmations only |
+| `--lk-ease` | `cubic-bezier(0.3, 0.7, 0.4, 1)` | Everything |
+| `--lk-ease-sheet` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Sheets rising |
+| `--lk-duration-color` | 140ms | Text and underline color |
+| `--lk-duration-press` | 160ms | Backgrounds and press scale |
+| `--lk-duration-lift` | 220ms | Small lifts and icon pops |
+| `--lk-duration-sheet` | 420ms | Sheets |
 
-- Press: scale to `--lk-press-scale` (0.97). Hover on cards: lift by `--lk-hover-lift` (-2px).
-- Animate `transform` and `opacity` only.
-- Under `prefers-reduced-motion`, every duration becomes 0 and lift and press scale do nothing. This is already built into the tokens.
-- No sound, no looping decoration.
-
-## Theme
-
-Light is the designed theme. Dark tokens are drafted and apply under `data-lk-theme="dark"`. Treat dark as a preview until it has its own review.
+Under `prefers-reduced-motion` every duration is 0, press scale is 1 and the arrow nudge is 0. No sound.
 
 ## Accessibility
 
-- Body text meets WCAG AA (4.5:1). The contrast notes sit next to each token in `tokens.css`.
-- Every interactive element has a visible focus ring in `--lk-focus-ring`, 2px, offset 2px.
-- Hit targets are at least 40px tall for buttons and 32px for chips.
+- Body text meets 4.5:1 on both page and tile. Faint is for non-essential text only.
+- Every control is at least 44px tall, except the small floating pill (32px).
+- Visible focus on every link, button, input and summary.
+
+## Theme
+
+Light is designed. Dark is drafted under `data-lk-theme="dark"` and not yet reviewed.

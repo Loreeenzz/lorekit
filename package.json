@@ -1,7 +1,7 @@
 {
   "name": "@loreeenzz/lorekit",
-  "version": "0.1.0",
-  "description": "A calm design system: narrow white pages, compact Geist type, pill shapes and one coral accent.",
+  "version": "0.2.0",
+  "description": "A quiet design system: one text size, grey tile surfaces, pill controls and one coral accent.",
   "private": false,
   "style": "tokens.css",
   "exports": {

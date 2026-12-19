@@ -1,8 +1,7 @@
 /**
  * Lorekit preset for Tailwind CSS v3.
- * Usage in tailwind.config.js:
  *   presets: [require("@loreeenzz/lorekit/tailwind/preset")]
- * Also import "@loreeenzz/lorekit/tokens.css" once in your global CSS so the variables exist.
+ * Also import "@loreeenzz/lorekit/tokens.css" once in your global CSS.
  */
 const v = (name) => `var(--lk-${name})`;
 
@@ -10,54 +9,44 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        bg: v("bg"),
-        surface: { DEFAULT: v("surface"), muted: v("surface-muted"), sunken: v("surface-sunken") },
-        border: { DEFAULT: v("border"), strong: v("border-strong") },
-        fg: v("text"),
-        muted: v("text-muted"),
-        subtle: v("text-subtle"),
-        inverse: v("text-inverse"),
-        ink: { DEFAULT: v("ink"), hover: v("ink-hover") },
-        accent: {
-          DEFAULT: v("accent"),
-          solid: v("accent-solid"),
-          "solid-hover": v("accent-solid-hover"),
-          text: v("accent-text"),
-          soft: v("accent-soft"),
-          "soft-strong": v("accent-soft-strong"),
-        },
-        success: v("success"),
-        warning: v("warning"),
-        danger: v("danger"),
+        page: v("page"),
+        tile: { DEFAULT: v("tile"), hover: v("tile-hover") },
+        inset: v("inset"),
+        ink: v("ink"),
+        muted: v("muted"),
+        faint: v("faint"),
+        rule: v("rule"),
+        button: { DEFAULT: v("button"), hover: v("button-hover"), chip: v("button-chip") },
+        "on-button": v("on-button"),
+        quiet: { DEFAULT: v("quiet"), hover: v("quiet-hover") },
+        float: v("float"),
+        accent: { DEFAULT: v("accent"), solid: v("accent-solid"), text: v("accent-text"), soft: v("accent-soft") },
+        live: v("live"),
       },
-      fontFamily: { sans: v("font-sans"), mono: v("font-mono") },
+      fontFamily: { sans: v("font"), mono: v("font-mono") },
       fontSize: {
-        xs: v("text-xs"),
-        sm: v("text-sm"),
-        base: v("text-base"),
-        md: v("text-md"),
-        lg: v("text-lg"),
-        xl: v("text-xl"),
-        "2xl": v("text-2xl"),
-        "3xl": v("text-3xl"),
+        base: [v("size"), { lineHeight: v("leading-ui"), letterSpacing: v("tracking") }],
+        caption: v("size-caption"),
+        figure: v("size-figure"),
       },
+      fontWeight: { normal: v("weight"), semibold: v("weight-strong") },
+      lineHeight: { ui: v("leading-ui"), copy: v("leading-copy") },
+      letterSpacing: { lk: v("tracking"), control: v("tracking-control") },
       borderRadius: {
-        xs: v("radius-xs"),
-        sm: v("radius-sm"),
-        md: v("radius-md"),
-        lg: v("radius-lg"),
-        xl: v("radius-xl"),
+        tile: v("radius-tile"),
+        card: v("radius-card"),
+        row: v("radius-row"),
+        inset: v("radius-inset"),
+        avatar: v("radius-avatar"),
+        tip: v("radius-tip"),
+        media: v("radius-media"),
         pill: v("radius-pill"),
       },
-      boxShadow: { xs: v("shadow-xs"), sm: v("shadow-sm"), md: v("shadow-md"), lg: v("shadow-lg") },
-      maxWidth: { measure: v("measure"), content: v("content"), wide: v("wide") },
-      transitionDuration: {
-        instant: v("duration-instant"),
-        fast: v("duration-fast"),
-        base: v("duration-base"),
-        slow: v("duration-slow"),
-      },
-      transitionTimingFunction: { out: v("ease-out"), "in-out": v("ease-in-out"), spring: v("ease-spring") },
+      boxShadow: { float: v("shadow-float"), overlay: v("shadow-overlay") },
+      maxWidth: { column: v("column"), copy: v("copy"), wide: v("wide") },
+      height: { control: v("control"), "control-sm": v("control-sm") },
+      transitionDuration: { color: v("duration-color"), press: v("duration-press"), lift: v("duration-lift"), sheet: v("duration-sheet") },
+      transitionTimingFunction: { lk: v("ease"), sheet: v("ease-sheet"), travel: v("ease-travel") },
     },
   },
 };

@@ -1,6 +1,6 @@
 # Lorekit
 
-A calm design system for my projects: narrow white pages, compact Geist type, pill shapes, one coral accent and small purposeful motion.
+A quiet design system for my projects: one 15px text size, hierarchy from grey, grey tiles instead of borders, pill controls and one coral accent.
 
 - **Rules:** [DESIGN.md](DESIGN.md)
 - **Tokens:** [tokens.css](tokens.css)
@@ -9,7 +9,7 @@ A calm design system for my projects: narrow white pages, compact Geist type, pi
 ## Install
 
 ```bash
-npm install github:Loreeenzz/lorekit#v0.1.0
+npm install github:Loreeenzz/lorekit#v0.2.0
 ```
 
 Load the fonts once (Geist and Geist Mono), for example from Google Fonts or the `geist` npm package.
@@ -20,9 +20,12 @@ Load the fonts once (Geist and Geist Mono), for example from Google Fonts or the
 @import "@loreeenzz/lorekit/tokens.css";
 
 body {
-  font-family: var(--lk-font-sans);
-  color: var(--lk-text);
-  background: var(--lk-bg);
+  font-family: var(--lk-font);
+  font-size: var(--lk-size);
+  font-weight: var(--lk-weight);
+  letter-spacing: var(--lk-tracking);
+  color: var(--lk-ink);
+  background: var(--lk-page);
 }
 ```
 
@@ -33,7 +36,7 @@ body {
 @import "@loreeenzz/lorekit/tailwind/theme.css";
 ```
 
-Classes then include `bg-ink`, `text-muted`, `bg-accent-soft`, `rounded-pill`, `shadow-sm` and `max-w-measure`.
+Classes then include `bg-tile`, `text-muted`, `text-faint`, `bg-button`, `bg-quiet`, `rounded-card`, `rounded-pill`, `ease-lk` and `max-w-column`.
 
 ### Tailwind CSS v3
 

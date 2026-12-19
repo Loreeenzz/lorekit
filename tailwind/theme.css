@@ -1,64 +1,64 @@
 /*
  * Lorekit for Tailwind CSS v4.
- * Usage in your main CSS:
  *   @import "tailwindcss";
  *   @import "@loreeenzz/lorekit/tailwind/theme.css";
- * Then use classes such as bg-surface-muted, text-muted, bg-ink, rounded-pill, shadow-sm, font-sans.
+ * Classes: bg-tile, text-muted, text-faint, bg-button, bg-quiet, rounded-card, rounded-pill, ease-lk, max-w-column ...
  */
 @import "../tokens.css";
 
 @theme inline {
-  --color-bg: var(--lk-bg);
-  --color-surface: var(--lk-surface);
-  --color-surface-muted: var(--lk-surface-muted);
-  --color-surface-sunken: var(--lk-surface-sunken);
-  --color-border: var(--lk-border);
-  --color-border-strong: var(--lk-border-strong);
-  --color-fg: var(--lk-text);
-  --color-muted: var(--lk-text-muted);
-  --color-subtle: var(--lk-text-subtle);
-  --color-inverse: var(--lk-text-inverse);
+  --color-page: var(--lk-page);
+  --color-tile: var(--lk-tile);
+  --color-tile-hover: var(--lk-tile-hover);
+  --color-inset: var(--lk-inset);
   --color-ink: var(--lk-ink);
-  --color-ink-hover: var(--lk-ink-hover);
+  --color-muted: var(--lk-muted);
+  --color-faint: var(--lk-faint);
+  --color-rule: var(--lk-rule);
+  --color-button: var(--lk-button);
+  --color-button-hover: var(--lk-button-hover);
+  --color-button-chip: var(--lk-button-chip);
+  --color-on-button: var(--lk-on-button);
+  --color-quiet: var(--lk-quiet);
+  --color-quiet-hover: var(--lk-quiet-hover);
+  --color-float: var(--lk-float);
   --color-accent: var(--lk-accent);
   --color-accent-solid: var(--lk-accent-solid);
-  --color-accent-solid-hover: var(--lk-accent-solid-hover);
   --color-accent-text: var(--lk-accent-text);
   --color-accent-soft: var(--lk-accent-soft);
-  --color-accent-soft-strong: var(--lk-accent-soft-strong);
-  --color-success: var(--lk-success);
-  --color-warning: var(--lk-warning);
-  --color-danger: var(--lk-danger);
+  --color-live: var(--lk-live);
 
-  --font-sans: var(--lk-font-sans);
+  --font-sans: var(--lk-font);
   --font-mono: var(--lk-font-mono);
 
-  --text-xs: var(--lk-text-xs);
-  --text-sm: var(--lk-text-sm);
-  --text-base: var(--lk-text-base);
-  --text-md: var(--lk-text-md);
-  --text-lg: var(--lk-text-lg);
-  --text-xl: var(--lk-text-xl);
-  --text-2xl: var(--lk-text-2xl);
-  --text-3xl: var(--lk-text-3xl);
+  --text-base: var(--lk-size);
+  --text-base--line-height: var(--lk-leading-ui);
+  --text-base--letter-spacing: var(--lk-tracking);
+  --text-caption: var(--lk-size-caption);
+  --text-figure: var(--lk-size-figure);
 
-  --radius-xs: var(--lk-radius-xs);
-  --radius-sm: var(--lk-radius-sm);
-  --radius-md: var(--lk-radius-md);
-  --radius-lg: var(--lk-radius-lg);
-  --radius-xl: var(--lk-radius-xl);
+  --leading-ui: var(--lk-leading-ui);
+  --leading-copy: var(--lk-leading-copy);
+  --tracking-lk: var(--lk-tracking);
+  --tracking-control: var(--lk-tracking-control);
+
+  --radius-tile: var(--lk-radius-tile);
+  --radius-card: var(--lk-radius-card);
+  --radius-row: var(--lk-radius-row);
+  --radius-inset: var(--lk-radius-inset);
+  --radius-avatar: var(--lk-radius-avatar);
+  --radius-tip: var(--lk-radius-tip);
+  --radius-media: var(--lk-radius-media);
   --radius-pill: var(--lk-radius-pill);
 
-  --shadow-xs: var(--lk-shadow-xs);
-  --shadow-sm: var(--lk-shadow-sm);
-  --shadow-md: var(--lk-shadow-md);
-  --shadow-lg: var(--lk-shadow-lg);
+  --shadow-float: var(--lk-shadow-float);
+  --shadow-overlay: var(--lk-shadow-overlay);
 
-  --container-measure: var(--lk-measure);
-  --container-content: var(--lk-content);
+  --container-column: var(--lk-column);
+  --container-copy: var(--lk-copy);
   --container-wide: var(--lk-wide);
 
-  --ease-out: var(--lk-ease-out);
-  --ease-in-out: var(--lk-ease-in-out);
-  --ease-spring: var(--lk-ease-spring);
+  --ease-lk: var(--lk-ease);
+  --ease-sheet: var(--lk-ease-sheet);
+  --ease-travel: var(--lk-ease-travel);
 }
