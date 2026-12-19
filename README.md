@@ -1,69 +1,60 @@
 # Lorekit
 
-A quiet design system for my personal projects: one 15px text size, hierarchy from grey, grey tiles instead of borders, pill controls, one coral accent and color that lives in the icons.
+A collection of design systems for my projects. Each system is two files:
 
-- **Docs:** https://loreeenzz.github.io/lorekit/ (built from [`docs/`](docs/))
-- **Rules:** [DESIGN.md](DESIGN.md)
-- **Tokens:** [tokens.css](tokens.css) · **Components:** [components.css](components.css)
+- **`DESIGN.md`**: the rules, values, page layouts, writing voice, accessibility rules and a review checklist.
+- **`tokens.css`**: every value as a CSS variable.
 
-## Install
+No components and no package. A project builds its own interface from the rules, in whatever framework it uses. Every system uses the same `--lk-*` token names, so a project can switch systems by swapping one file.
+
+**Gallery:** https://loreeenzz.github.io/lorekit/
+
+## Systems
+
+| System | Version | In short |
+|---|---|---|
+| [Quiet](systems/quiet/DESIGN.md) | 1.0 | One text size, hierarchy from grey, grey tiles instead of borders, pill shapes, one coral accent, color that lives in the icons. |
+
+## Use a system
+
+### With the skill
+
+The [`lorekit` skill](skills/lorekit/SKILL.md) applies a system to a project: it copies the system's `DESIGN.md` and `tokens.css` in, sets up the font, theme and Tailwind, points the project's `AGENTS.md` at the rules, and checks every page against the review checklist.
+
+Link it into your agents once:
 
 ```bash
-npm install github:Loreeenzz/lorekit#v0.3.0
+ln -s "$PWD/skills/lorekit" ~/.claude/skills/lorekit
 ```
 
-Load only Inter Medium (500), for example `https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap`. Titles at 600 are thickened from it by the browser. Code uses the system monospace.
-
-```css
-/* Your global stylesheet */
-@import "@loreeenzz/lorekit/lorekit.css";
+```bash
+ln -s "$PWD/skills/lorekit" ~/.config/opencode/skills/lorekit
 ```
 
-```html
-<html class="lk" data-lk-theme="auto">
-```
+Then, in a project, ask your agent to apply Lorekit or run `/lorekit`.
 
-`class="lk"` turns on the base styles. Leave out `data-lk-theme` for light, use `dark` to force dark or `auto` to follow the visitor's system.
+### By hand
 
-Then build from the `lk-` classes: `lk-button`, `lk-card`, `lk-input`, `lk-list`, `lk-stack` and the rest. Every one is documented with all its states.
+1. Copy `systems/<name>/tokens.css` into the project's styles and import it first.
+2. Copy `systems/<name>/DESIGN.md` into the project root.
+3. Follow section 1 of that `DESIGN.md` (font, theme, base styles).
 
-### Tailwind CSS v4
+## Add a system
 
-```css
-@import "tailwindcss";
-@import "@loreeenzz/lorekit/tailwind/theme.css";
-@import "@loreeenzz/lorekit/components.css";
-```
-
-Token classes include `bg-tile`, `text-muted`, `bg-button`, `rounded-card`, `rounded-pill`, `ease-lk`, `max-w-column` and icon colors such as `text-tint-teal`.
-
-### Tailwind CSS v3
-
-```js
-// tailwind.config.js
-module.exports = {
-  presets: [require("@loreeenzz/lorekit/tailwind/preset")],
-};
-```
-
-Import `@loreeenzz/lorekit/lorekit.css` in your global stylesheet as well.
+1. Create `systems/<name>/` with a `DESIGN.md` and a `tokens.css` that defines every `--lk-*` token Quiet defines.
+2. Start `DESIGN.md` with `# <Name>`, a `**Version x.y · part of the Lorekit collection**` line and a one-paragraph summary.
+3. Run `npm test`. The gallery picks the new system up automatically.
 
 ## Develop
 
 ```bash
 npm install
 npm install --prefix docs
-npm run docs:dev        # docs at http://localhost:4321/lorekit/
-npm test                # contrast, install smoke test, accessibility and screenshots
+npm run docs:dev        # gallery at http://localhost:4321/lorekit/
+npm test                # token contrast for every system, accessibility scan of the gallery
 ```
 
-- `npm run test:contrast` fails if a text pair drops below 4.5:1 or an icon or control mark below 3:1, in light and dark.
-- `npm run test:smoke` packs the package, installs it into a fresh Astro app and builds it.
-- `npm run test:docs` runs an axe accessibility scan on every docs page in both themes, and compares screenshots of every component page at 375 and 1440 px. Update screenshots after an intended change with `npx playwright test --grep @visual --update-snapshots`.
-
-## Releasing
-
-Tag a version (`v0.4.0`) and push it. Projects bump the tag in their `package.json`.
+Pushing to `main` publishes the gallery. Releases are tagged for the whole collection (`v0.4.0`); each `DESIGN.md` states its own system version.
 
 ## Licence
 

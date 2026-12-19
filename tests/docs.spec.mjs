@@ -1,37 +1,22 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { allPaths } from "../docs/src/nav.js";
+import { readdirSync, existsSync } from "node:fs";
 
-const themes = ["light", "dark"];
+// Accessibility scan of the gallery: the home page and every system page, light and dark.
+const systemsDir = new URL("../systems/", import.meta.url);
+const systems = readdirSync(systemsDir).filter((n) => existsSync(new URL(`${n}/DESIGN.md`, systemsDir)));
+const paths = ["", ...systems.map((n) => `systems/${n}/`)];
 
-async function open(page, path, theme) {
-  await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
-  await page.addInitScript((t) => { try { localStorage.setItem("lk-theme", t); } catch (e) {} }, theme);
-  await page.goto(path);
-  await page.waitForLoadState("networkidle");
-  await page.evaluate(() => document.fonts.ready);
-}
-
-for (const theme of themes) {
-  for (const path of allPaths) {
+for (const theme of ["light", "dark"]) {
+  for (const path of paths) {
     test(`accessibility · ${theme} · /${path}`, async ({ page }) => {
-      await open(page, path, theme);
+      await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+      await page.addInitScript((t) => { try { localStorage.setItem("lk-theme", t); } catch (e) {} }, theme);
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
       const summary = results.violations.map((v) => `${v.id} (${v.nodes.length}): ${v.help} → ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
       expect(summary, summary.join("\n")).toEqual([]);
     });
-  }
-}
-
-const componentPaths = allPaths.filter((p) => p.startsWith("components/") || p.startsWith("examples/"));
-for (const theme of themes) {
-  for (const width of [375, 1440]) {
-    for (const path of componentPaths) {
-      test(`@visual ${theme} · ${width} · /${path}`, async ({ page }) => {
-        await page.setViewportSize({ width, height: 900 });
-        await open(page, path, theme);
-        await expect(page).toHaveScreenshot(`${path.replace(/\/$/, "").replace(/\//g, "-")}-${theme}-${width}.png`, { fullPage: true });
-      });
-    }
   }
 }

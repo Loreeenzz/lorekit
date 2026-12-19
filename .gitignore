@@ -5,9 +5,4 @@ docs/dist/
 docs/.astro/
 test-results/
 playwright-report/
-tests/smoke/node_modules/
-tests/smoke/dist/
-tests/smoke/*.tgz
 *.tgz
-tests/smoke/.astro/
-tests/smoke/package-lock.json

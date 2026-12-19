@@ -1,9 +1,0 @@
-{
-  "name": "lorekit-smoke",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "@loreeenzz/lorekit": "file:loreeenzz-lorekit-0.3.0.tgz",
-    "astro": "^7.4.13"
-  }
-}

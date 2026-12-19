@@ -1,69 +1,59 @@
 ---
 import Docs from "../layouts/Docs.astro";
 import Code from "../components/Code.astro";
-import { nav } from "../nav.js";
+import { systems, house } from "../systems.js";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const groups = nav.filter((g) => ["Foundations", "Components", "Patterns"].includes(g.label));
+const keys = ["--lk-page", "--lk-tile", "--lk-muted", "--lk-ink", "--lk-accent"];
+const tints = ["coral", "amber", "lime", "teal", "sky", "indigo", "violet", "pink"];
 ---
-<Docs title="Overview" lead="<b>A quiet design system for my personal projects.</b> One text size, hierarchy from grey, grey tiles instead of borders, pill controls, one coral accent and color that lives in the icons.">
-  <section aria-labelledby="install">
-    <div class="lk-section-head"><h2 id="install">Install</h2><span>v0.3.0</span></div>
-    <Code code={`npm install github:Loreeenzz/lorekit#v0.3.0`} />
-    <p class="lk-copy"><b>Load the font once.</b> Only Inter Medium is needed. Titles at 600 are thickened from it by the browser.</p>
-    <Code code={`<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">`} />
-    <p class="lk-copy"><b>Import Lorekit and opt in.</b> Add <code class="lk-code">class="lk"</code> to the html element for the base styles, and pick a theme.</p>
-    <Code code={`
-      /* Your global stylesheet */
-      @import "@loreeenzz/lorekit/lorekit.css";
-
-      <!-- Your html element -->
-      <html class="lk" data-lk-theme="auto">`} />
+<Docs title="Lorekit" description="A collection of design systems for my projects. Each one is a DESIGN.md and a tokens.css." tokens={house.tokens}>
+  <section class="section" aria-labelledby="intro">
+    <h1 id="intro" class="lk-visually-hidden">Lorekit</h1>
+    <p class="copy"><b>A collection of design systems.</b> Each system is two files: a <code>DESIGN.md</code> with the rules and a <code>tokens.css</code> with every value. No components and no package: a project builds its own interface from the rules, in any framework.</p>
+    <p class="copy"><b>Every system shares the same token names,</b> so a project can switch systems by swapping one file.</p>
   </section>
 
-  <section aria-labelledby="tailwind">
-    <div class="lk-section-head"><h2 id="tailwind">With Tailwind</h2><span>optional</span></div>
-    <p class="lk-copy"><b>Tokens become Tailwind classes.</b> Use them for one-off layout. Components still use the <code class="lk-code">lk-</code> classes.</p>
-    <Code code={`
-      @import "tailwindcss";
-      @import "@loreeenzz/lorekit/tailwind/theme.css";
-      @import "@loreeenzz/lorekit/components.css";`} />
-  </section>
-
-  <section aria-labelledby="themes">
-    <div class="lk-section-head"><h2 id="themes">Themes</h2><span>light and dark</span></div>
-    <div class="lk-card">
-      <ul class="lk-list">
-        <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label"><code>no attribute</code></span><span class="lk-list__value lk-muted">Light</span></li>
-        <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label"><code>data-lk-theme="dark"</code></span><span class="lk-list__value lk-muted">Always dark</span></li>
-        <li class="lk-list__row lk-list__row--stack"><span class="lk-list__label"><code>data-lk-theme="auto"</code></span><span class="lk-list__value lk-muted">Follows the visitor's system setting</span></li>
-      </ul>
+  <section class="section" aria-labelledby="systems-h">
+    <div class="section-head"><h2 id="systems-h">Systems</h2><span>{systems.length}</span></div>
+    <div class="list">
+      {systems.map((s) => (
+        <a class="system" href={`${base}systems/${s.name}/`}>
+          <span class="system__swatches" aria-hidden="true">
+            {keys.map((k) => <span style={`background: ${s.light[k]}`}></span>)}
+          </span>
+          <span class="system__text">
+            <span class="system__title">{s.title} <span class="system__version">{s.version}</span></span>
+            <span class="system__summary">{s.summary}</span>
+          </span>
+          <span class="system__tints" aria-hidden="true">
+            {tints.map((t) => s.light[`--lk-tint-${t}`] && <span style={`background: ${s.light[`--lk-tint-${t}`]}`}></span>)}
+          </span>
+        </a>
+      ))}
     </div>
   </section>
 
-  {groups.map((g) => (
-    <section aria-label={g.label}>
-      <div class="lk-section-head"><h2>{g.label}</h2><span>{g.items.length}</span></div>
-      <div class="lk-grid lk-grid--3">
-        {g.items.map((item) => (
-          <a class="lk-card lk-card--compact" href={base + item.path}>
-            <span class="lk-card__title">{item.title}</span>
-          </a>
-        ))}
-      </div>
-    </section>
-  ))}
-
-  <section aria-labelledby="principles">
-    <div class="lk-section-head"><h2 id="principles">Principles</h2></div>
-    <div class="lk-card">
-      <ul class="lk-list">
-        <li class="lk-list__row"><span class="lk-list__value"><b>One size.</b> <span class="lk-muted">Everything is 15px. Hierarchy never comes from size.</span></span></li>
-        <li class="lk-list__row"><span class="lk-list__value"><b>Grey does the work.</b> <span class="lk-muted">Key words in ink, everything else in muted. Faint is only for marks.</span></span></li>
-        <li class="lk-list__row"><span class="lk-list__value"><b>Tiles, not borders.</b> <span class="lk-muted">Group things on a grey tile; lists inside are white rows.</span></span></li>
-        <li class="lk-list__row"><span class="lk-list__value"><b>Pills for actions.</b> <span class="lk-muted">Black for the main action, a quiet pill for the next one.</span></span></li>
-        <li class="lk-list__row"><span class="lk-list__value"><b>Color lives in the icons.</b> <span class="lk-muted">The interface is neutral plus coral.</span></span></li>
-        <li class="lk-list__row"><span class="lk-list__value"><b>One curve.</b> <span class="lk-muted">Every transition shares one easing.</span></span></li>
-      </ul>
-    </div>
+  <section class="section" aria-labelledby="use-h">
+    <div class="section-head"><h2 id="use-h">Use a system</h2></div>
+    <p class="copy"><b>With the Lorekit skill,</b> ask your coding agent to apply Lorekit when you start a project. It copies the chosen system's files in, sets up the font, theme and Tailwind, and checks every page against the rules.</p>
+    <Code code={`/lorekit`} />
+    <p class="copy"><b>By hand,</b> open a system, copy its <code>tokens.css</code> into your styles and its <code>DESIGN.md</code> into the project root, then follow section 1 of the document.</p>
   </section>
 </Docs>
+
+<style>
+  .lk-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .list { display: grid; gap: var(--lk-space-2); }
+  .system { display: flex; align-items: center; gap: var(--lk-space-4); padding: var(--lk-space-5); border-radius: var(--lk-radius-card); background: var(--lk-tile); text-decoration: none; transition: background-color var(--lk-duration-press), transform var(--lk-duration-press) var(--lk-ease); }
+  .system:hover { background: var(--lk-tile-hover); }
+  .system:active { transform: scale(0.99); }
+  .system:focus-visible { border-radius: var(--lk-radius-card); }
+  .system__swatches { display: grid; grid-template-columns: repeat(5, 12px); flex: none; border-radius: 10px; overflow: hidden; height: 44px; box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.18); }
+  .system__text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+  .system__title { font-weight: var(--lk-weight-strong); }
+  .system__version { color: var(--lk-muted); font-weight: var(--lk-weight); margin-left: var(--lk-space-1); }
+  .system__summary { color: var(--lk-muted); line-height: var(--lk-leading-copy); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .system__tints { display: grid; grid-template-columns: repeat(4, 8px); gap: 4px; flex: none; }
+  .system__tints span { width: 8px; height: 8px; border-radius: 50%; }
+  @media (max-width: 480px) { .system__tints { display: none; } }
+</style>
