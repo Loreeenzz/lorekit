@@ -3,6 +3,8 @@ node_modules/
 *.log
 docs/dist/
 docs/.astro/
+examples/*/dist/
+examples/*/.astro/
 test-results/
 playwright-report/
 *.tgz

@@ -1,0 +1,25 @@
+@import "tailwindcss";
+/* Lorekit: tokens first, then the Tailwind mapping (DESIGN.md section 1). */
+@import "./tokens.css";
+@import "./lorekit-tailwind.css";
+
+/* Base styles from DESIGN.md section 1. */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--lk-page);
+    color: var(--lk-ink);
+    font-family: var(--lk-font);
+    font-size: var(--lk-size);
+    font-weight: var(--lk-weight);
+    line-height: var(--lk-leading-ui);
+    letter-spacing: var(--lk-tracking);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, h2, h3, h4, h5, h6 { margin: 0; font-size: var(--lk-size); font-weight: var(--lk-weight-strong); }
+  p { margin: 0; }
+  button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+  code, kbd, pre { font-family: var(--lk-font-mono); font-size: var(--lk-size); letter-spacing: var(--lk-tracking-code); }
+  :focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); border-radius: var(--lk-focus-radius); }
+}

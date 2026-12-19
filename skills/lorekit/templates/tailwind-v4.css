@@ -5,7 +5,21 @@
  *   @import "./tokens.css";
  *   @import "./lorekit-tailwind.css";
  * Classes: bg-tile, text-muted, bg-button, bg-quiet, rounded-card, rounded-pill, ease-lk, max-w-column, text-tint-teal ...
+ *
+ * Tailwind's own colors, text sizes, radii, shadows, fonts and easings are switched off, so
+ * classes like bg-red-500, text-2xl or rounded-lg no longer exist and only system values remain.
+ * Spacing keeps Tailwind's 4px scale, which matches the --lk-space-* scale (p-4 = 16px = --lk-space-4).
  */
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --ease-*: initial;
+}
 
 @theme inline {
   --color-page: var(--lk-page);
@@ -41,6 +55,23 @@
   --color-tint-indigo: var(--lk-tint-indigo);
   --color-tint-violet: var(--lk-tint-violet);
   --color-tint-pink: var(--lk-tint-pink);
+  --color-chart-1: var(--lk-chart-1);
+  --color-chart-2: var(--lk-chart-2);
+  --color-chart-3: var(--lk-chart-3);
+  --color-chart-4: var(--lk-chart-4);
+  --color-chart-5: var(--lk-chart-5);
+  --color-chart-6: var(--lk-chart-6);
+  --color-chart-7: var(--lk-chart-7);
+  --color-chart-8: var(--lk-chart-8);
+  --color-chart-grid: var(--lk-chart-grid);
+  --color-skeleton: var(--lk-skeleton);
+  --color-scrim: var(--lk-scrim);
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --font-weight-normal: var(--lk-weight);
+  --font-weight-medium: var(--lk-weight);
+  --font-weight-semibold: var(--lk-weight-strong);
 
   --font-sans: var(--lk-font);
   --font-mono: var(--lk-font-mono);
@@ -64,6 +95,7 @@
   --radius-tip: var(--lk-radius-tip);
   --radius-media: var(--lk-radius-media);
   --radius-pill: var(--lk-radius-pill);
+  --radius-mark: var(--lk-radius-mark);
 
   --shadow-float: var(--lk-shadow-float);
   --shadow-overlay: var(--lk-shadow-overlay);

@@ -1,0 +1,95 @@
+---
+import Base from "../layouts/Base.astro";
+
+// Sample data for the dashboard.
+const week = [42, 48, 45, 61, 58, 72, 80];
+const max = 100;
+const w = 480, h = 140;
+const pts = week.map((v, i) => [Math.round((i / (week.length - 1)) * w), Math.round(h - (v / max) * h)]);
+const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join(" ");
+const area = `${line} L${w},${h} L0,${h} Z`;
+const [lastX, lastY] = pts.at(-1);
+const rows = [
+  ["git-commit-message", "Writing", 1240, "+12%"],
+  ["project-bootstrap", "Setup", 312, "+4%"],
+  ["prospect-standards-review", "Review", 88, "−2%"],
+  ["lorekit", "Design", 41, "new"],
+];
+---
+<Base title="Ledger">
+  <div class="mx-auto grid max-w-column gap-24 px-4 py-16 max-sm:pt-12">
+    <header class="flex items-center justify-between gap-3">
+      <a class="inline-flex items-center gap-2 font-semibold text-ink no-underline" href="./">
+        <span class="grid size-5 place-items-center rounded-mark bg-ink" aria-hidden="true"><span class="size-[7px] rounded-pill bg-accent"></span></span>
+        Ledger
+      </a>
+      <nav class="flex gap-5" aria-label="Main">
+        <a class="text-muted no-underline transition-colors duration-[var(--lk-duration-color)] ease-lk hover:text-ink" href="#usage">Usage</a>
+        <a class="text-muted no-underline transition-colors duration-[var(--lk-duration-color)] ease-lk hover:text-ink" href="#skills">Skills</a>
+      </nav>
+    </header>
+
+    <main class="grid gap-24">
+      <section class="grid gap-4" id="usage" aria-labelledby="usage-h">
+        <div class="flex justify-between gap-3"><h1 id="usage-h">Usage this week</h1><span class="text-muted">19 Dec 2026</span></div>
+        <div class="grid grid-cols-3 gap-2 max-sm:grid-cols-1">
+          <div class="grid gap-1 rounded-card bg-tile p-5"><span class="text-figure tabular-nums leading-tight">1,681</span><span class="text-caption text-muted">uses · +9% vs last week</span></div>
+          <div class="grid gap-1 rounded-card bg-tile p-5"><span class="text-figure tabular-nums leading-tight">4</span><span class="text-caption text-muted">skills used</span></div>
+          <div class="grid gap-1 rounded-card bg-tile p-5"><span class="text-figure tabular-nums leading-tight">80</span><span class="text-caption text-muted">uses today</span></div>
+        </div>
+        <figure class="m-0 grid gap-3 rounded-card bg-tile p-5">
+          <figcaption class="flex justify-between gap-3"><span class="font-semibold">Daily uses</span><span class="text-caption text-muted">max 100</span></figcaption>
+          <svg viewBox={`0 0 ${w} ${h}`} class="h-auto w-full overflow-visible" role="img" aria-label="Daily uses rose from 42 on Monday to 80 on Sunday.">
+            {[0.25, 0.5, 0.75].map((f) => <line x1="0" x2={w} y1={h * f} y2={h * f} stroke="var(--lk-chart-grid)" stroke-width="1" />)}
+            <path d={area} fill="var(--lk-chart-1)" fill-opacity="var(--lk-chart-area)" />
+            <path d={line} fill="none" stroke="var(--lk-chart-1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx={lastX} cy={lastY} r="4" fill="var(--lk-chart-1)" />
+          </svg>
+          <p class="max-w-copy leading-copy text-muted"><b class="font-normal text-ink">Uses grew 9% this week.</b> Sunday was the busiest day with 80.</p>
+        </figure>
+      </section>
+
+      <section class="grid gap-4" id="skills" aria-labelledby="skills-h">
+        <div class="flex justify-between gap-3"><h2 id="skills-h">Skills</h2><span class="text-muted">compact</span></div>
+        <div class="overflow-x-auto rounded-card bg-tile p-[var(--lk-pad-card)]" data-lk-density="compact" tabindex="0" role="region" aria-label="Skills table">
+          <table class="w-full border-separate border-spacing-y-[var(--lk-gap-rows)] text-left">
+            <thead>
+              <tr class="text-caption text-muted">
+                <th class="px-[var(--lk-pad-row-x)] font-normal">Skill</th>
+                <th class="px-[var(--lk-pad-row-x)] font-normal max-sm:hidden">Category</th>
+                <th class="px-[var(--lk-pad-row-x)] text-right font-normal">Uses</th>
+                <th class="px-[var(--lk-pad-row-x)] text-right font-normal">Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(([name, cat, uses, change]) => (
+                <tr class="bg-inset">
+                  <td class="rounded-l-inset px-[var(--lk-pad-row-x)] py-[var(--lk-pad-row-y)]">{name}</td>
+                  <td class="px-[var(--lk-pad-row-x)] py-[var(--lk-pad-row-y)] text-muted max-sm:hidden">{cat}</td>
+                  <td class="px-[var(--lk-pad-row-x)] py-[var(--lk-pad-row-y)] text-right tabular-nums">{uses.toLocaleString("en-US")}</td>
+                  <td class="rounded-r-inset px-[var(--lk-pad-row-x)] py-[var(--lk-pad-row-y)] text-right text-muted tabular-nums">{change}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid gap-4" aria-labelledby="error-h">
+        <div class="flex justify-between gap-3"><h2 id="error-h">Sources</h2><span class="text-muted">error state</span></div>
+        <div class="grid gap-4 rounded-card bg-tile p-5">
+          <div class="flex items-center gap-4 rounded-inset bg-inset px-4 py-3 max-sm:flex-wrap">
+            <span class="grid size-11 flex-none place-items-center rounded-tile bg-tile text-danger" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" fill-opacity="var(--lk-tint-fill)" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+            </span>
+            <span class="grid min-w-0 flex-1 gap-0.5">
+              <span class="font-semibold">Couldn't load sources</span>
+              <span class="text-muted leading-copy">The usage service didn't answer in time.</span>
+            </span>
+            <button class="inline-flex min-h-[var(--lk-control)] flex-none cursor-pointer items-center rounded-pill border-0 bg-quiet px-5 text-ink transition-colors duration-[var(--lk-duration-press)] ease-lk hover:bg-quiet-hover" type="button">Try again</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</Base>

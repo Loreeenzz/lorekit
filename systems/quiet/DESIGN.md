@@ -1,10 +1,10 @@
 # Quiet
 
-**Version 1.0 · part of the Lorekit collection**
+**Version 1.1 · part of the Lorekit collection**
 
 Quiet is a calm, product-first design system. A white page, one narrow column, one text size, hierarchy from grey instead of size, grey tiles instead of borders, soft pill shapes, one coral accent, and color that lives only in the icons. The product or content is the hero; everything around it stays out of the way.
 
-This document is the source of truth. Every value lives in [`tokens.css`](tokens.css) next to it. Use the tokens, never raw hex or pixel values, and follow the rules below in whatever framework the project uses.
+This document is the source of truth. Every value lives in [`tokens.css`](tokens.css). Use the tokens, never raw hex or pixel values, and follow the rules below in whatever framework the project uses.
 
 ---
 
@@ -36,7 +36,7 @@ This document is the source of truth. Every value lives in [`tokens.css`](tokens
    p { margin: 0; }
    button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
    code, kbd, pre { font-family: var(--lk-font-mono); font-size: var(--lk-size); letter-spacing: var(--lk-tracking-code); }
-   :focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); }
+   :focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); border-radius: var(--lk-focus-radius); }
    ```
 5. With Tailwind, map the tokens into the theme so utilities and tokens stay identical (`bg-tile`, `text-muted`, `rounded-pill`). The Lorekit skill writes this mapping.
 
@@ -179,7 +179,18 @@ For icons and illustration only. See [Icons](#7-icons).
 | `--lk-wide` | 1280px | Rare full-width strips, such as a gallery |
 | `--lk-gutter` | 16px | Minimum side padding at every width |
 
-Group siblings with `gap` on flex or grid, not margins on each child. Rows wrap or stack to one column below about 480px.
+Group siblings with `gap` on flex or grid, not margins on each child.
+
+### Breakpoints
+
+| Token | Value | What changes |
+|---|---|---|
+| `--lk-bp-sm` | 480px | Below it, label-and-value rows stack, field-and-button rows stack, side padding stays 16px |
+| `--lk-bp-md` | 768px | Below it, sidebars become a top bar with a menu button; grids drop to two columns at most |
+| `--lk-bp-lg` | 1024px | From here, a sidebar can sit beside the content |
+| `--lk-bp-xl` | 1280px | The widest a wide grid grows |
+
+Media queries can't read CSS variables, so write the literal value and name the token in a comment: `@media (max-width: 480px) /* --lk-bp-sm */`. Prefer layouts that adapt by themselves (`auto-fit` grids, wrapping rows) over many breakpoints.
 
 ### Page layout skeletons
 
@@ -215,6 +226,7 @@ Pick one per page. They define width and rhythm, not sections, so every project 
 | `--lk-radius-inset` | 14px | White rows sitting inside a card |
 | `--lk-radius-avatar` | 12px | Avatars and app icons |
 | `--lk-radius-tip` | 10px | Tooltips |
+| `--lk-radius-mark` | 6px | Small marks: brand mark, inline code, keyboard keys, focus corners |
 | `--lk-radius-media` | 24px | Video and large images |
 | `--lk-radius-pill` | 999px | Everything pressable, single-line fields, chips |
 
@@ -233,15 +245,29 @@ Pick one per page. They define width and rhythm, not sections, so every project 
 | `--lk-shadow-float` | Only a small pill floating on media or a tile |
 | `--lk-shadow-overlay` | Only things above the page: dialogs, menus, toasts |
 
+### Layers
+
+Use these for `z-index`, never raw numbers.
+
+| Token | Value | Use |
+|---|---|---|
+| `--lk-layer-base` | 0 | Normal content |
+| `--lk-layer-sticky` | 10 | Sticky headers and toolbars |
+| `--lk-layer-menu` | 20 | Menus, popovers, dropdowns |
+| `--lk-layer-overlay` | 30 | Dialogs, sheets and the `--lk-scrim` behind them |
+| `--lk-layer-toast` | 40 | Toasts |
+| `--lk-layer-tooltip` | 50 | Tooltips |
+
 ### How the foundations combine
 
 These are the default treatments. Build them in the project's own framework.
 
-- **Surface:** `--lk-tile` background, `--lk-radius-card`, 20px padding, 16px between its children. No border, no shadow. Inside it, fields and rows switch to `--lk-inset`.
-- **Row inside a surface:** `--lk-inset`, `--lk-radius-inset`, 12px by 16px padding, 8px between rows.
+- **Surface:** `--lk-tile` background, `--lk-radius-card`, `--lk-pad-card` padding (20px), `--lk-gap-stack` between its children (16px). No border, no shadow. Inside it, fields and rows switch to `--lk-inset`.
+- **Row inside a surface:** `--lk-inset`, `--lk-radius-inset`, `--lk-pad-row-y` by `--lk-pad-row-x` padding (12px by 16px), `--lk-gap-rows` between rows (8px).
 - **Main action:** `--lk-button` pill, `--lk-control` tall, 20px side padding, `--lk-on-button` text at 500 weight with `-0.02em` tracking. Hover goes to `--lk-button-hover`.
 - **Next action:** same shape on `--lk-quiet`, ink text.
-- **Single-line field:** pill, 44px tall, 18px side padding, `--lk-tile` on a page and `--lk-inset` on a surface, placeholder in faint.
+- **Single-line field:** pill, `--lk-control-field` tall (44px), 18px side padding, `--lk-tile` on a page and `--lk-inset` on a surface, placeholder in faint.
+- **Checkbox, radio, switch:** start from the native input with `accent-color: var(--lk-button)`, 20px, at least a 44px tall row around it. When restyled, the off state is a 1.5px `--lk-line-strong` outline (checkbox corners `--lk-radius-mark`, radio and switch fully round) and the on state fills with `--lk-button` and a `--lk-on-button` mark or thumb.
 - **Link:** ink with a `--lk-rule` underline, 2px offset, darkening to ink on hover.
 - **Focus:** a 2px ink outline, 3px away, following the element's own radius.
 - **Disabled:** `--lk-disabled` opacity, no hover, `not-allowed` cursor.
@@ -283,7 +309,94 @@ These are the default treatments. Build them in the project's own framework.
 
 ---
 
-## 9. Themes
+## 9. States
+
+Every screen that loads, fills or saves data needs these four. Build them before calling a screen done.
+
+### Empty
+
+- Sits where the content would be, inside the same surface, centered in a calm block of space.
+- An icon tile with one tint, a 600 title, one muted line that says what will appear, and one action.
+- Wording: "No skills yet." then "Add your first one and it shows up here." then a main action "Add skill".
+- First-use empty states invite; filtered-to-nothing states offer to clear the filter: "Nothing matches 'xyz'. Clear search".
+
+### Loading
+
+- Under 300ms: show nothing. Up to about 2s: skeletons. Longer or unknown: skeletons plus a muted line saying what is happening ("Loading skills").
+- **Skeleton:** blocks in `--lk-skeleton` with the same radii and sizes as the content they stand for (pills for buttons, rows for rows). A slow opacity pulse (1.6s, `--lk-ease-travel`, 1 to 0.55) that stops under reduced motion.
+- **Spinner:** only inside a control that is busy, such as a button saving. A 14px ring in `currentColor` with one gap, keeping the button's label ("Saving"). Mark the control `aria-busy="true"` and stop further presses.
+- Never block the whole page with a spinner.
+
+### Error
+
+- **Field error:** `--lk-danger` 1.5px inset outline on the field, a 13px `--lk-danger-text` message under it that says how to fix it, linked with `aria-describedby`. When a field and its button share a row, the message still sits directly under the field, also after the row stacks on phones.
+- **Section error:** inside the surface that failed, a row with an icon tile whose icon is `--lk-danger` (status color, not a tint), a 600 title ("Couldn't load skills"), a muted line with the reason if known, and a quiet "Try again" action. The rest of the page keeps working.
+- **Page error:** the narrow column with the same pattern and a main action back to safety ("Go to home").
+- Keep the person's input when something fails.
+
+### Success
+
+- Most successes need no message: the change is visible. Confirm only what isn't visible.
+- **Toast:** a small pill-cornered panel (`--lk-radius-row`) on `--lk-inset` with `--lk-shadow-overlay`, at `--lk-layer-toast`, bottom center on phones and bottom right on larger screens. One line in ink, an optional quiet action ("Undo"). Leaves after 4s, stays while hovered or focused. Announced with `role="status"`.
+- **Inline:** a short `--lk-success-text` line next to what changed ("Saved"), fading after 3s.
+- Never use coral or a tint for success.
+
+---
+
+## 10. Data and density
+
+### Numbers
+
+- Digits everywhere, `tabular-nums` wherever numbers line up or change (tables, counters, prices).
+- Group thousands (12,480), keep units next to the number (15px, 2.4 MB, 3 min), use the visitor's locale when the project supports one.
+- Right-align numbers in tables; left-align text.
+- Big single numbers use `--lk-size-figure` (24px) with a 13px muted label under them. Changes read as "+12% vs last week" in muted, not green or red, unless the change is the warning.
+
+### Charts
+
+- Series take `--lk-chart-1` to `--lk-chart-8` in order; the order alternates hue families so neighbours differ. Use as few series as the point needs; past five, group the rest as "Other" in `--lk-faint`.
+- Lines 2px with round caps; an area under a single line at `--lk-chart-area` (14%) of its color; bars with `--lk-radius-inset` top corners.
+- Gridlines in `--lk-chart-grid`, horizontal only. Axis labels 13px muted. No chart borders, no shadows, no 3D.
+- Label series directly at the line end when there is room; otherwise a legend of dots and muted names above the chart.
+- Draw everything to one scale; every axis label names a value the chart reaches. Mark the latest point with a dot.
+- A chart always has a text summary nearby ("Installs grew 12% this week") for people who can't see it.
+
+### Tables
+
+- Header row: 13px muted labels, no background. Body rows: 15px, separated by space and a `--lk-tile` hover, not lines.
+- Inside a surface, rows are white (`--lk-inset`) like any list.
+- On phones, turn each row into a stacked card of label and value pairs, or let the table scroll inside its surface with the first column pinned.
+
+### Compact density
+
+- Put `data-lk-density="compact"` on any container: a table, a sidebar, a whole dashboard. Control heights drop to 36px (small pills 28px), tiles to 36px, and padding and gaps tighten through the density tokens.
+- Type stays 15px. Hierarchy rules don't change.
+- Use compact only for dense, mouse-first tools. Keep public pages and phone layouts at the default density.
+
+| Token | Default | Compact |
+|---|---|---|
+| `--lk-control` | 46px | 36px |
+| `--lk-control-field` | 44px | 36px |
+| `--lk-control-sm` | 32px | 28px |
+| `--lk-icon-tile` | 44px | 36px |
+| `--lk-pad-card` | 20px | 16px |
+| `--lk-pad-row-y` / `--lk-pad-row-x` | 12px / 16px | 8px / 12px |
+| `--lk-gap-stack` | 16px | 12px |
+| `--lk-gap-rows` | 8px | 4px |
+
+---
+
+## 11. Brand
+
+- **Wordmark:** the product name in Inter at 15px and 600 weight, ink, sentence case, next to a 20px mark. Never larger in the header; the product, not the logo, is the hero.
+- **Mark:** a 20px rounded square (`--lk-radius-mark`, 6px) in ink with one simple shape in `--lk-accent` (a dot, a letter, a glyph). It works in one color too.
+- **Favicon:** the mark alone as an SVG, ink square with the coral shape, plus a 180px PNG for Apple devices. No text in the favicon.
+- **Social share image** (1200 × 630): `--lk-page` background, the mark and name top left at 2× size, one line of ink text and one of muted text in the left half, and the product's real content (a screenshot or icon wall) on the right. No gradients, no stock photos.
+- **Photos and illustration:** real product screenshots first, cropped and placed in `--lk-radius-media` frames on a tile. Illustrations, when needed, are built from the icon set and tints, flat, two-tone, never 3D.
+
+---
+
+## 12. Themes
 
 - Light is the default. `data-lk-theme="dark"` forces dark; `data-lk-theme="auto"` follows the visitor's system setting.
 - Dark is not an inversion: the page is near-black, tiles are one step lighter, the main action becomes a light pill with dark text, and tints get brighter.
@@ -291,7 +404,7 @@ These are the default treatments. Build them in the project's own framework.
 
 ---
 
-## 10. Writing voice
+## 13. Writing voice
 
 - **Plain and short.** One idea per sentence. Say what the person gets, not how it works inside.
 - **Sentence case everywhere:** titles, buttons, labels, menus. Only the first word and names get a capital.
@@ -305,20 +418,22 @@ These are the default treatments. Build them in the project's own framework.
 
 ---
 
-## 11. Accessibility
+## 14. Accessibility
 
 - **Text contrast:** at least 4.5:1. Ink and muted pass on page, tile and inset in both themes; faint does not, so it is never text.
 - **Non-text contrast:** at least 3:1 for icons, control outlines and focus rings. Every tint and `--lk-line-strong` passes on the tile.
 - **Focus:** every link, button, field and custom control shows the 2px ink focus ring on keyboard focus. Never remove it.
-- **Targets:** pressable things are at least 44px tall; small floating pills (32px) only where space is tight and there is room around them.
+- **Targets:** pressable things are at least 44px tall at the default density; small floating pills (32px) only where space is tight and there is room around them. Compact density (36px) is for mouse-first tools and still meets the 24px minimum.
 - **Labels:** every field has a visible label (search may use a visually hidden one). Icon-only buttons have an `aria-label`. Help and error text is linked with `aria-describedby`; invalid fields get `aria-invalid="true"`.
 - **Structure:** real headings in order, real buttons for actions and links for navigation, one `main` per page, a skip link on pages with long navigation.
-- **Motion:** respect `prefers-reduced-motion` (built into the tokens).
+- **Motion:** respect `prefers-reduced-motion` (built into the tokens); skeleton pulses and spinners slow down or stop.
+- **Announcements:** toasts use `role="status"`; busy controls use `aria-busy="true"`; loading regions say what is loading.
+- **Charts:** every chart has a text summary; color is never the only way to tell series apart (direct labels or a legend with names).
 - **Color is never the only signal:** errors also have text, states also change shape or wording.
 
 ---
 
-## 12. Review checklist
+## 15. Review checklist
 
 Check every finished page against this before calling it done.
 
@@ -332,6 +447,10 @@ Check every finished page against this before calling it done.
 - [ ] Content sits in the chosen layout skeleton; sections are 96px apart and open with a 15px/600 label.
 - [ ] Focus rings are visible; every control is reachable by keyboard.
 - [ ] Contrast passes in light and dark; the page has been viewed in both.
+- [ ] Empty, loading, error and success states exist for every screen that loads or saves data.
+- [ ] `z-index` uses the layer tokens; overlays sit above sticky headers.
+- [ ] Numbers use tabular figures; charts use the chart tokens in order and have a text summary.
+- [ ] `lorekit-check` (from the Lorekit skill) reports no raw values.
 - [ ] Reduced motion stops all movement.
 - [ ] Copy follows the writing voice: sentence case, verbs on buttons, errors that explain the fix.
 - [ ] The page has been viewed at 375, 768 and 1440 px with no sideways scrolling.
@@ -340,4 +459,5 @@ Check every finished page against this before calling it done.
 
 ## Changelog
 
+- **1.1** States (empty, loading, error, success), breakpoints, layers, data and density (numbers, charts, tables, compact density), brand. New tokens: chart, layer, breakpoint, density, skeleton, scrim, radius-mark, focus-radius. "How the foundations combine" now uses the density tokens.
 - **1.0** First release: foundations, page layout skeletons, writing voice, accessibility rules and review checklist.

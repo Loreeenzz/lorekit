@@ -67,6 +67,8 @@ for (const name of names) {
     ["--lk-line-strong", "--lk-tile", 3, "checkbox outline on a card"],
     ["--lk-ink", "--lk-tile", 3, "focus ring on a card"],
     ...["coral", "amber", "lime", "teal", "sky", "indigo", "violet", "pink"].map((t) => [`--lk-tint-${t}`, "--lk-tile", 3, `${t} icon on a tile`]),
+    ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`--lk-chart-${n}`, "--lk-page", 3, `chart series ${n} on the page`]),
+    ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`--lk-chart-${n}`, "--lk-tile", 3, `chart series ${n} on a card`]),
   ];
 
   for (const [theme, vars] of [["light", light], ["dark", dark], ["auto (dark)", auto]]) {

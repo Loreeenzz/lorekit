@@ -1,6 +1,7 @@
 name: Test
 
-# Token contrast for every system and an accessibility scan of the gallery, on every push and pull request.
+# Token contrast for every system, the check script on every example project,
+# the Astro example build, and an accessibility scan of the gallery.
 on:
   push:
   pull_request:
@@ -16,5 +17,6 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm install --prefix docs --no-audit --no-fund
       - run: npm run test:contrast
+      - run: npm run test:examples
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test

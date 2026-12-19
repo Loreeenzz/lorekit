@@ -1,0 +1,237 @@
+---
+// Example: a landing page built only from Quiet's DESIGN.md and tokens.css.
+// Every value is a token. It is one way to use the system, not a template.
+import { systems } from "../../../../systems.js";
+const quiet = systems.find((s) => s.name === "quiet");
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const wall = ["heart","bell","camera","house","rocket","square-check","message-square","umbrella","key","gift","music","folder","upload","clock","leaf","paperclip","sparkles","star","mail","globe","send","trophy","moon","feather"];
+const tints = ["coral","amber","lime","teal","sky","indigo","violet","pink"];
+const features = [
+  ["copy", "teal", "Copy in one click", "Every skill has a page with its files and one install line."],
+  ["search", "indigo", "Find it fast", "Search by name or what it does, from any page."],
+  ["refresh-cw", "amber", "Always current", "Skills update in place. Your projects pick up the new version."],
+];
+const faq = [
+  ["Is it free?", "Yes. Every skill is MIT licensed and free to use in any project."],
+  ["Which agents does it work with?", "Claude Code and OpenCode today. Any agent that reads skill folders can use them."],
+  ["Can I share my own skills?", "Yes. Add a folder with a SKILL.md and it appears on the shelf."],
+];
+---
+<!DOCTYPE html>
+<html lang="en" data-lk-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example: landing page · Quiet · Lorekit</title>
+  <meta name="description" content="A landing page built only from the Quiet design system, as an example.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
+  <style is:inline set:html={quiet.tokens}></style>
+  <script is:inline>try { document.documentElement.setAttribute("data-lk-theme", localStorage.getItem("lk-theme") || "auto"); } catch (e) {}</script>
+</head>
+<body>
+  <div class="note"><p><b>Example, not a template.</b> A landing page built only from Quiet's rules and tokens. <a href={`${base}systems/quiet/`}>Back to Quiet</a></p></div>
+  <div class="page">
+    <header class="header">
+      <a class="brand" href="#top" id="top"><span class="brand__mark" aria-hidden="true"></span>Shelf</a>
+      <nav class="nav" aria-label="Example">
+        <a href="#features">Features</a>
+        <a href="#questions">Questions</a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="hero" aria-labelledby="hero-h">
+        <div class="wall" aria-hidden="true">
+          {wall.map((n, i) => <span class="tile" style={`color: var(--lk-tint-${tints[(i * 5) % 8]})`}><i data-lucide={n}></i></span>)}
+        </div>
+        <div class="stack">
+          <h1 id="hero-h" class="copy"><b>Your agent's skills, on one shelf.</b> Find a skill, copy it into your project, and get back to work.</h1>
+          <p class="copy"><b>Built for coding agents.</b> Ask for a skill and it lands where your agent can use it. <a href="#features">See what's inside</a>.</p>
+        </div>
+        <div class="actions">
+          <a class="button button--chip" href="#signup">Get started <span class="button__chip">Free</span></a>
+          <a class="button button--quiet" href="#features">Browse skills <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <p class="live"><span class="dot" aria-hidden="true"></span><span><b>1,681 installs</b> this week</span></p>
+      </section>
+
+      <section class="section" id="features" aria-labelledby="features-h">
+        <div class="section__head"><h2 id="features-h">Features</h2><span>3</span></div>
+        <div class="grid">
+          {features.map(([icon, tint, title, text]) => (
+            <article class="surface">
+              <span class="avatar" style={`color: var(--lk-tint-${tint})`}><i data-lucide={icon}></i></span>
+              <h3>{title}</h3>
+              <p class="muted">{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="install-h">
+        <div class="section__head"><h2 id="install-h">Install</h2><span>one line</span></div>
+        <div class="surface">
+          <ul class="rows">
+            <li class="row"><span class="row__label">Install</span><code>npx skills add git-commit-message</code></li>
+            <li class="row"><span class="row__label">Use</span><code>/git-commit-message</code></li>
+          </ul>
+          <p class="copy"><b>Works in Claude Code and OpenCode.</b> No account, nothing to configure.</p>
+        </div>
+      </section>
+
+      <section class="section" id="questions" aria-labelledby="questions-h">
+        <div class="section__head"><h2 id="questions-h">Questions</h2></div>
+        <div class="faq">
+          {faq.map(([q, a], i) => (
+            <details class="question" open={i === 0}>
+              <summary>{q}<span class="mark" aria-hidden="true"></span></summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="section" id="signup" aria-labelledby="signup-h">
+        <div class="section__head"><h2 id="signup-h">Stay in the loop</h2></div>
+        <form class="surface" id="signup-form" novalidate>
+          <p class="copy"><b>New skills, once a month.</b> No spam, unsubscribe in one click.</p>
+          <div class="field-row">
+            <div class="field">
+              <label class="hidden-label" for="email">Email</label>
+              <input class="input" id="email" type="email" placeholder="you@example.com" aria-describedby="email-msg">
+              <p class="error" id="email-msg" hidden>Enter an email address like you@example.com.</p>
+            </div>
+            <button class="button" type="submit">Subscribe</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true"></span>Shelf</a>
+      <p class="muted">Skills for coding agents. An example built with Lorekit · Quiet {quiet.version}.</p>
+    </footer>
+  </div>
+
+  <div class="toast" role="status" id="toast" hidden><span>You're subscribed</span></div>
+
+  <script is:inline src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script is:inline>
+    (function () {
+      var form = document.getElementById("signup-form"), input = document.getElementById("email"), msg = document.getElementById("email-msg"), toast = document.getElementById("toast");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var ok = /.+@.+\..+/.test(input.value);
+        input.setAttribute("aria-invalid", String(!ok));
+        msg.hidden = ok;
+        if (!ok) { input.focus(); return; }
+        input.value = "";
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 4000);
+      });
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  /* Base styles, from DESIGN.md section 1 */
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--lk-page); color: var(--lk-ink); font-family: var(--lk-font); font-size: var(--lk-size); font-weight: var(--lk-weight); line-height: var(--lk-leading-ui); letter-spacing: var(--lk-tracking); }
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, h2, h3, h4, h5, h6 { margin: 0; font-size: var(--lk-size); font-weight: var(--lk-weight-strong); text-wrap: balance; }
+  p { margin: 0; }
+  button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+  code, kbd, pre { font-family: var(--lk-font-mono); font-size: var(--lk-size); letter-spacing: var(--lk-tracking-code); }
+  :focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); border-radius: var(--lk-focus-radius); }
+  a { color: var(--lk-ink); text-decoration: underline; text-decoration-color: var(--lk-rule); text-underline-offset: 2px; transition: text-decoration-color var(--lk-duration-color) var(--lk-ease); }
+  a:hover { text-decoration-color: currentColor; }
+
+  .note { background: var(--lk-tile); padding: var(--lk-space-3) var(--lk-gutter); text-align: center; color: var(--lk-muted); font-size: var(--lk-size-caption); }
+  .note b { color: var(--lk-ink); font-weight: var(--lk-weight); }
+
+  /* Narrow column skeleton */
+  .page { max-width: calc(var(--lk-column) + 2 * var(--lk-gutter)); margin: 0 auto; padding: var(--lk-space-16) var(--lk-gutter); display: grid; gap: var(--lk-space-24); }
+  .main { display: grid; gap: var(--lk-space-24); }
+  .header { display: flex; align-items: center; justify-content: space-between; gap: var(--lk-space-3); }
+  .brand { display: inline-flex; align-items: center; gap: var(--lk-space-2); font-weight: var(--lk-weight-strong); text-decoration: none; }
+  .brand__mark { width: 20px; height: 20px; border-radius: var(--lk-radius-mark); background: var(--lk-ink); display: grid; place-items: center; }
+  .brand__mark::after { content: ""; width: 7px; height: 7px; border-radius: var(--lk-radius-pill); background: var(--lk-accent); }
+  .nav { display: flex; gap: var(--lk-space-5); }
+  .nav a { color: var(--lk-muted); text-decoration: none; transition: color var(--lk-duration-color) var(--lk-ease); }
+  .nav a:hover { color: var(--lk-ink); }
+
+  .hero { display: grid; gap: var(--lk-space-6); }
+  .stack { display: grid; gap: var(--lk-space-3); }
+  .wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--lk-space-1); }
+  .tile { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--lk-radius-tile); background: var(--lk-tile); }
+  .tile svg, .avatar svg { width: 20px; height: 20px; stroke-width: 1.75; fill: currentColor; fill-opacity: var(--lk-tint-fill); }
+  .copy { max-width: var(--lk-copy); color: var(--lk-muted); line-height: var(--lk-leading-copy); font-weight: var(--lk-weight); }
+  .copy b { color: var(--lk-ink); font-weight: var(--lk-weight); }
+  .muted { color: var(--lk-muted); line-height: var(--lk-leading-copy); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--lk-space-3); }
+  .live { display: flex; align-items: center; gap: var(--lk-space-2); color: var(--lk-muted); }
+  .live b { color: var(--lk-ink); font-weight: var(--lk-weight); }
+  .dot { width: 7px; height: 7px; border-radius: var(--lk-radius-pill); background: var(--lk-live); }
+
+  /* How the foundations combine */
+  .button { display: inline-flex; align-items: center; gap: var(--lk-space-3); min-height: var(--lk-control); padding: 0 var(--lk-space-5); border: 0; border-radius: var(--lk-radius-pill); background: var(--lk-button); color: var(--lk-on-button); letter-spacing: var(--lk-tracking-control); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--lk-duration-press) var(--lk-ease), transform var(--lk-duration-press) var(--lk-ease); }
+  .button:hover { background: var(--lk-button-hover); }
+  .button:active { transform: scale(var(--lk-press)); }
+  .button:focus-visible { border-radius: var(--lk-radius-pill); }
+  .button--chip { padding: 6px 6px 6px var(--lk-space-5); }
+  .button__chip { background: var(--lk-button-chip); color: var(--lk-on-button); border-radius: var(--lk-radius-pill); padding: 6px 13px; }
+  .button--quiet { background: var(--lk-quiet); color: var(--lk-ink); gap: var(--lk-space-2); }
+  .button--quiet:hover { background: var(--lk-quiet-hover); }
+  .arrow { display: inline-block; transition: transform var(--lk-duration-press) var(--lk-ease); }
+  .button:hover .arrow { transform: translateX(var(--lk-nudge)); }
+
+  .section { display: grid; gap: var(--lk-space-4); }
+  .section__head { display: flex; justify-content: space-between; gap: var(--lk-space-3); }
+  .section__head span { color: var(--lk-muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: var(--lk-space-2); }
+  .surface { display: grid; gap: var(--lk-gap-stack); align-content: start; padding: var(--lk-pad-card); border-radius: var(--lk-radius-card); background: var(--lk-tile); min-width: 0; }
+  .avatar { display: grid; place-items: center; width: var(--lk-icon-tile); height: var(--lk-icon-tile); border-radius: var(--lk-radius-avatar); background: var(--lk-inset); }
+  .rows { display: grid; gap: var(--lk-gap-rows); margin: 0; padding: 0; list-style: none; }
+  .row { display: flex; align-items: center; gap: var(--lk-space-4); padding: var(--lk-pad-row-y) var(--lk-pad-row-x); border-radius: var(--lk-radius-inset); background: var(--lk-inset); line-height: var(--lk-leading-copy); min-width: 0; }
+  .row__label { width: 5rem; flex: none; color: var(--lk-muted); }
+  .row code { min-width: 0; overflow-wrap: anywhere; }
+
+  .faq { display: grid; gap: var(--lk-space-2); }
+  .question { border-radius: var(--lk-radius-row); background: var(--lk-tile); }
+  .question summary { display: flex; align-items: center; justify-content: space-between; gap: var(--lk-space-4); padding: var(--lk-space-4) var(--lk-space-5); cursor: pointer; list-style: none; }
+  .question summary::-webkit-details-marker { display: none; }
+  .question summary:focus-visible { border-radius: var(--lk-radius-row); outline-offset: -2px; }
+  .question p { padding: 0 var(--lk-space-5) var(--lk-space-4); color: var(--lk-muted); line-height: var(--lk-leading-copy); }
+  .mark { position: relative; width: 12px; height: 12px; flex: none; color: var(--lk-faint); transition: color var(--lk-duration-color) var(--lk-ease); }
+  .mark::before, .mark::after { content: ""; position: absolute; inset: 5px 0 auto; height: 1.5px; border-radius: var(--lk-radius-pill); background: currentColor; transition: transform var(--lk-duration-lift) var(--lk-ease); }
+  .mark::after { transform: rotate(90deg); }
+  .question[open] .mark::after { transform: rotate(0deg); }
+  .question summary:hover .mark { color: var(--lk-ink); }
+
+  .field-row { display: flex; align-items: flex-start; gap: var(--lk-space-2); }
+  .field { display: grid; gap: var(--lk-space-2); flex: 1; min-width: 0; }
+  .hidden-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .input { width: 100%; min-height: var(--lk-control-field); padding: 0 18px; border: 0; border-radius: var(--lk-radius-pill); background: var(--lk-inset); }
+  .input::placeholder { color: var(--lk-faint); }
+  .input:focus-visible { border-radius: var(--lk-radius-pill); }
+  .input[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--lk-danger); }
+  .error { font-size: var(--lk-size-caption); color: var(--lk-danger-text); }
+  .field-row .button { min-height: var(--lk-control-field); }
+
+  .toast { position: fixed; bottom: var(--lk-space-6); right: var(--lk-space-6); z-index: var(--lk-layer-toast); padding: var(--lk-space-3) var(--lk-space-5); border-radius: var(--lk-radius-row); background: var(--lk-inset); box-shadow: var(--lk-shadow-overlay); }
+  .toast[hidden] { display: none; }
+  .footer { display: grid; gap: var(--lk-space-2); }
+
+  @media (max-width: 480px) /* --lk-bp-sm */ {
+    .page { padding-top: var(--lk-space-12); }
+    .wall { grid-template-columns: repeat(8, 1fr); gap: 3px; }
+    .wall .tile:nth-child(n+17) { display: none; }
+    .grid { grid-template-columns: 1fr; }
+    .field-row { flex-direction: column; align-items: stretch; }
+    .toast { left: var(--lk-space-4); right: var(--lk-space-4); bottom: var(--lk-space-4); text-align: center; }
+  }
+</style>

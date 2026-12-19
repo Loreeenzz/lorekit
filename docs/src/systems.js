@@ -2,6 +2,14 @@
 const designs = import.meta.glob("../../systems/*/DESIGN.md", { eager: true });
 const designsRaw = import.meta.glob("../../systems/*/DESIGN.md", { eager: true, query: "?raw", import: "default" });
 const tokens = import.meta.glob("../../systems/*/tokens.css", { eager: true, query: "?raw", import: "default" });
+// Example pages live at src/pages/systems/<name>/examples/<slug>.astro.
+const examplePages = Object.keys(import.meta.glob("./pages/systems/*/examples/*.astro"));
+const titleCase = (slug) => slug.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
+function examplesFor(name) {
+  return examplePages
+    .filter((p) => p.split("/").at(-3) === name)
+    .map((p) => { const slug = p.split("/").at(-1).replace(".astro", ""); return { slug, title: titleCase(slug) }; });
+}
 
 const folder = (path) => path.split("/").at(-2);
 
@@ -27,7 +35,7 @@ export const systems = Object.keys(designs)
     const name = folder(path);
     const raw = designsRaw[path];
     const css = tokens[path.replace("DESIGN.md", "tokens.css")] || "";
-    return { name, ...summarize(raw), Content: designs[path].Content, raw, tokens: css, light: lightValues(css) };
+    return { name, ...summarize(raw), Content: designs[path].Content, raw, tokens: css, light: lightValues(css), examples: examplesFor(name) };
   })
   .sort((a, b) => a.name.localeCompare(b.name));
 

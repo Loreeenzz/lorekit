@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-lk-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shelf</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230a0a0a'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23f25c45'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <a class="brand" href="./"><span class="brand__mark" aria-hidden="true"></span>Shelf</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#skills">Skills</a>
+        <a href="#add">Add</a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="hero" aria-labelledby="hero-h">
+        <h1 id="hero-h" class="copy"><b>Keep your skills on one shelf.</b> Find one, copy it, and get back to work.</h1>
+        <div class="wall" aria-hidden="true">
+          <span class="tile" style="--tint: var(--lk-tint-indigo)"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+          <span class="tile" style="--tint: var(--lk-tint-coral)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>
+          <span class="tile" style="--tint: var(--lk-tint-teal)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg></span>
+          <span class="tile" style="--tint: var(--lk-tint-amber)"><svg viewBox="0 0 24 24"><path d="m12 2 3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z"/></svg></span>
+          <span class="tile" style="--tint: var(--lk-tint-violet)"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 16 9 5 9-5"/></svg></span>
+        </div>
+        <div class="actions">
+          <a class="button" href="#skills">Browse skills</a>
+          <a class="button button--quiet" href="#add">Add a skill <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-h">
+        <div class="section__head"><h2 id="skills-h">Skills</h2><span>3</span></div>
+        <div class="surface">
+          <ul class="rows">
+            <li class="row"><span class="row__name">git-commit-message</span><span class="row__end">1,240 uses</span></li>
+            <li class="row"><span class="row__name">project-bootstrap</span><span class="row__end">312 uses</span></li>
+            <li class="row"><span class="row__name">prospect-standards-review</span><span class="row__end">88 uses</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="loading-h">
+        <div class="section__head"><h2 id="loading-h">Loading</h2><span>skeleton</span></div>
+        <div class="surface" aria-busy="true" aria-label="Loading skills">
+          <div class="rows"><div class="skeleton"></div><div class="skeleton"></div></div>
+          <p class="copy">Loading skills</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="empty-h">
+        <div class="section__head"><h2 id="empty-h">Favourites</h2><span>empty</span></div>
+        <div class="surface">
+          <div class="empty">
+            <span class="tile" style="--tint: var(--lk-tint-amber); background: var(--lk-inset)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z"/></svg></span>
+            <h3>No favourites yet</h3>
+            <p>Star a skill and it shows up here.</p>
+            <a class="button button--quiet" href="#skills">Browse skills</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="add" aria-labelledby="add-h">
+        <div class="section__head"><h2 id="add-h">Add a skill</h2></div>
+        <form class="surface" id="add-form" novalidate>
+          <div class="field">
+            <label for="skill-name">Name</label>
+            <div class="field-row">
+              <div class="field">
+                <input class="input" id="skill-name" type="text" value="My Skill" aria-invalid="true" aria-describedby="skill-name-error">
+                <p class="error" id="skill-name-error">Use lowercase letters and dashes, like my-skill.</p>
+              </div>
+              <button class="button" type="submit">Add skill</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" role="status" id="toast" hidden>
+    <span>Skill added</span>
+    <button class="button button--quiet" type="button" id="undo">Undo</button>
+  </div>
+
+  <script>
+    document.getElementById("add-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var toast = document.getElementById("toast");
+      toast.hidden = false;
+      setTimeout(function () { toast.hidden = true; }, 4000);
+    });
+    document.getElementById("undo").addEventListener("click", function () { document.getElementById("toast").hidden = true; });
+  </script>
+</body>
+</html>

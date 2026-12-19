@@ -32,6 +32,17 @@ const tracks = [["--lk-duration-press", "--lk-ease", "press · ease"], ["--lk-du
     <template id="raw-tokens">{system.tokens}</template>
   </section>
 
+  {system.examples.length > 0 && (
+    <section class="section" aria-labelledby="examples-h">
+      <div class="section-head"><h2 id="examples-h">Examples</h2><span>built only from the rules</span></div>
+      <ul class="rows surface">
+        {system.examples.map((ex) => (
+          <li><a class="row example" href={`examples/${ex.slug}/`}><span>Example</span><span>{ex.title}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <section class="section" aria-labelledby="glance-h">
     <div class="section-head"><h2 id="glance-h">At a glance</h2><span>live, from tokens.css</span></div>
     <div class="wall" aria-hidden="true">
@@ -145,6 +156,10 @@ const tracks = [["--lk-duration-press", "--lk-ease", "press · ease"], ["--lk-du
 
 <style>
   .quiet-link { color: var(--lk-muted); text-underline-offset: 3px; }
+  .rows.surface { list-style: none; margin: 0; }
+  .example { text-decoration: none; transition: background-color var(--lk-duration-press) var(--lk-ease); }
+  .example:hover { background: var(--lk-tile-hover); }
+  .example:focus-visible { border-radius: var(--lk-radius-inset); }
   .quiet-link:hover { color: var(--lk-ink); }
   .wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--lk-space-1); }
   .tile { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--lk-radius-tile); background: var(--lk-tile); }
@@ -188,19 +203,19 @@ const tracks = [["--lk-duration-press", "--lk-ease", "press · ease"], ["--lk-du
   .prose :global(li) { min-width: 0; }
   .prose :global(li::marker) { color: var(--lk-faint); }
   .prose :global(li > ul), .prose :global(li > pre) { margin-top: var(--lk-space-2); }
-  .prose :global(code) { color: var(--lk-ink); font-size: 0.93em; }
-  .prose :global(:not(pre) > code) { background: var(--lk-tile); border-radius: 6px; padding: 0.1em 0.35em; }
+  .prose :global(code) { color: var(--lk-ink); font-size: inherit; }
+  .prose :global(:not(pre) > code) { background: var(--lk-tile); border-radius: var(--lk-radius-mark); padding: 0.1em 0.35em; }
   .prose :global(pre) { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; margin: 0; padding: var(--lk-space-4) var(--lk-space-5); border-radius: var(--lk-radius-row); background: var(--lk-tile); overflow-x: auto; font-size: var(--lk-size-caption); line-height: 1.7; }
   .prose :global(table) { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-size: var(--lk-size-caption); display: block; overflow-x: auto; }
   .prose :global(thead th) { text-align: left; color: var(--lk-muted); font-weight: var(--lk-weight); padding: 0 var(--lk-space-3) var(--lk-space-1); white-space: nowrap; }
   .prose :global(tbody td) { background: var(--lk-tile); padding: var(--lk-space-2) var(--lk-space-3); color: var(--lk-ink); vertical-align: top; }
-  .prose :global(tbody td:first-child) { border-radius: 10px 0 0 10px; }
-  .prose :global(tbody td:last-child) { border-radius: 0 10px 10px 0; color: var(--lk-muted); }
+  .prose :global(tbody td:first-child) { border-radius: var(--lk-radius-tip) 0 0 var(--lk-radius-tip); }
+  .prose :global(tbody td:last-child) { border-radius: 0 var(--lk-radius-tip) var(--lk-radius-tip) 0; color: var(--lk-muted); }
   /* The review checklist is a printed list, not a form: draw the box, hide the input. */
   .prose :global(.contains-task-list) { list-style: none; padding-left: 0; }
   .prose :global(.task-list-item) { position: relative; padding-left: 28px; }
   .prose :global(.task-list-item input) { display: none; }
-  .prose :global(.task-list-item::before) { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--lk-line-strong); }
+  .prose :global(.task-list-item::before) { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: var(--lk-radius-mark); box-shadow: inset 0 0 0 1.5px var(--lk-line-strong); }
   .prose :global(a) { color: var(--lk-ink); }
 
   @media (max-width: 560px) {

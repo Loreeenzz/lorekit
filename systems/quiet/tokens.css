@@ -1,5 +1,5 @@
 /*
- * Quiet 1.0 · tokens (Lorekit collection)
+ * Quiet 1.1 · tokens (Lorekit collection)
  * One text size, hierarchy from grey, grey tiles instead of borders,
  * pill controls, color that lives in the icons, one shared easing.
  * Rules for using these values: DESIGN.md in this folder.
@@ -52,11 +52,27 @@
   --lk-tint-pink: #db2777;
   --lk-tint-fill: 0.3;
 
+  /* ---------- Charts: series colors in this order (hues alternate so neighbours differ) ---------- */
+  --lk-chart-1: var(--lk-tint-indigo);
+  --lk-chart-2: var(--lk-tint-coral);
+  --lk-chart-3: var(--lk-tint-teal);
+  --lk-chart-4: var(--lk-tint-amber);
+  --lk-chart-5: var(--lk-tint-violet);
+  --lk-chart-6: var(--lk-tint-lime);
+  --lk-chart-7: var(--lk-tint-sky);
+  --lk-chart-8: var(--lk-tint-pink);
+  --lk-chart-grid: var(--lk-rule);   /* gridlines */
+  --lk-chart-area: 0.14;             /* opacity of an area fill under a line */
+
   /* ---------- Status ---------- */
   --lk-live: #22c55e;              /* the small live dot */
   --lk-success-text: #15803d;      /* 4.6:1 on tile */
   --lk-danger: #d92d20;            /* error outlines and marks. 4.4:1 on tile */
   --lk-danger-text: #b42318;       /* error text. 6:1 on tile */
+
+  /* ---------- States ---------- */
+  --lk-skeleton: var(--lk-tile);   /* loading placeholders */
+  --lk-scrim: rgb(0 0 0 / 0.32);   /* behind dialogs and sheets */
 
   /* ---------- Type: one size, one font file ----------
    * Load ONLY Inter Medium (500). Titles at 600 are thickened by the browser
@@ -103,12 +119,35 @@
   --lk-radius-inset: 14px;    /* rows sitting inside a card */
   --lk-radius-avatar: 12px;   /* app icons and avatars */
   --lk-radius-tip: 10px;      /* tooltips */
+  --lk-radius-mark: 6px;      /* small marks: brand mark, inline code, keyboard keys, focus corners */
   --lk-radius-media: 24px;    /* video and large images */
   --lk-radius-pill: 999px;    /* buttons, inputs, chips */
 
   --lk-control: 2.875rem;     /* 46px: main pill height */
   --lk-control-sm: 2rem;      /* 32px: small floating pill */
   --lk-icon-tile: 2.75rem;    /* 44px */
+  --lk-control-field: 2.75rem;/* 44px: single-line field height */
+
+  /* ---------- Density: semantic spacing that compact mode tightens ---------- */
+  --lk-pad-card: var(--lk-space-5);   /* 20px inside a surface */
+  --lk-pad-row-y: var(--lk-space-3);  /* 12px above and below a row */
+  --lk-pad-row-x: var(--lk-space-4);  /* 16px left and right of a row */
+  --lk-gap-stack: var(--lk-space-4);  /* 16px between a surface's children */
+  --lk-gap-rows: var(--lk-space-2);   /* 8px between rows */
+
+  /* ---------- Layers: stacking order ---------- */
+  --lk-layer-base: 0;
+  --lk-layer-sticky: 10;      /* sticky headers and toolbars */
+  --lk-layer-menu: 20;        /* menus, popovers, dropdowns */
+  --lk-layer-overlay: 30;     /* dialogs, sheets and their scrim */
+  --lk-layer-toast: 40;       /* toasts */
+  --lk-layer-tooltip: 50;     /* tooltips, always on top */
+
+  /* ---------- Breakpoints (for JS and documentation; media queries need the literal values) ---------- */
+  --lk-bp-sm: 480px;          /* small phones stack rows below this */
+  --lk-bp-md: 768px;          /* tablets */
+  --lk-bp-lg: 1024px;         /* laptops: sidebars appear */
+  --lk-bp-xl: 1280px;         /* wide screens */
 
   /* ---------- Depth: almost none ---------- */
   --lk-shadow-float: 0 1px 3px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.05);
@@ -131,6 +170,21 @@
   --lk-focus: var(--lk-ink);
   --lk-focus-width: 2px;
   --lk-focus-offset: 3px;
+  --lk-focus-radius: var(--lk-radius-mark);
+}
+
+/* Compact density for tables, dashboards and dense tools. Put it on any container.
+ * Type stays 15px; only spacing, control heights and tile size tighten. */
+[data-lk-density="compact"] {
+  --lk-control: 2.25rem;       /* 36px */
+  --lk-control-field: 2.25rem; /* 36px */
+  --lk-control-sm: 1.75rem;    /* 28px */
+  --lk-icon-tile: 2.25rem;     /* 36px */
+  --lk-pad-card: var(--lk-space-4);
+  --lk-pad-row-y: var(--lk-space-2);
+  --lk-pad-row-x: var(--lk-space-3);
+  --lk-gap-stack: var(--lk-space-3);
+  --lk-gap-rows: var(--lk-space-1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -171,6 +225,7 @@
   --lk-success-text: #4ade80;
   --lk-danger: #ff6b5e;
   --lk-danger-text: #ff8a80;
+  --lk-scrim: rgb(0 0 0 / 0.6);
   --lk-shadow-float: 0 1px 3px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
   --lk-shadow-overlay: 0 12px 40px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
   --lk-tint-coral: #ff7a63;
@@ -211,6 +266,8 @@
     --lk-success-text: #4ade80;
     --lk-danger: #ff6b5e;
     --lk-danger-text: #ff8a80;
+    --lk-scrim: rgb(0 0 0 / 0.6);
+  --lk-scrim: rgb(0 0 0 / 0.6);
     --lk-shadow-float: 0 1px 3px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
     --lk-shadow-overlay: 0 12px 40px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
     --lk-tint-coral: #ff7a63;
